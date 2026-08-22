@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Nga Học HSK · Chinh phục HSK3 - Tiếng Trung sơ trung cấp</title>
+    <meta name="description" content="30 buổi chinh phục HSK3 cùng cô Nga. Học qua Game, lộ trình bài bản, tự tin giao tiếp cơ bản. Đăng ký học thử miễn phí!">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ghibli: {
+                            sky: '#d4eafc',
+                            grass: '#b0d9b1',
+                            leaf: '#4a8028',
+                            earth: '#b8905a',
+                            warm: '#f9e0ae',
+                            orange: '#d9661e',
+                            brown: '#6b3d17',
+                            text: '#1e1408',
+                        }
+                    },
+                    fontFamily: { body: ['Quicksand', 'sans-serif'] },
+                    borderRadius: {
+                        '4xl': '2rem', '5xl': '3rem',
+                        'blob': '60% 40% 40% 60% / 60% 30% 70% 40%',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --orange: #d9661e;
+            --brown: #6b3d17;
+            --leaf: #4a8028;
+            --warm: #f9e0ae;
+            --sky: #d4eafc;
+            --text: #1e1408;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f9f5e7;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ===== BACKGROUND ===== */
+        .ghibli-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            opacity: 0;
+            z-index: 0;
+            will-change: opacity;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(212, 234, 252, 0.82) 0%,
+                    rgba(249, 245, 231, 0.78) 20%,
+                    rgba(249, 245, 231, 0.90) 50%,
+                    rgba(249, 245, 231, 0.97) 75%,
+                    rgba(249, 245, 231, 1.00) 100%
+                ),
+                radial-gradient(ellipse at 10% 20%, rgba(244, 162, 97, 0.22) 0%, transparent 45%),
+                radial-gradient(ellipse at 90% 15%, rgba(149, 187, 114, 0.18) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 80%, rgba(249, 224, 174, 0.35) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 60%, rgba(176, 217, 177, 0.15) 0%, transparent 45%);
+        }
+
+        .bg-color-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(212,234,252,0.6) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 75%, rgba(176,217,177,0.4) 0%, transparent 55%),
+                radial-gradient(ellipse at 55% 45%, rgba(249,224,174,0.35) 0%, transparent 60%),
+                radial-gradient(ellipse at 5% 70%, rgba(244,162,97,0.18) 0%, transparent 45%);
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.8);
+            border-radius: 999px;
+            filter: blur(5px);
+            animation: cloudDrift linear infinite;
+            z-index: 2;
+        }
+        .cloud::after, .cloud::before {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .cloud1 { width: 220px; height: 70px; top: 8%;  animation-duration: 38s; left: -250px; }
+        .cloud1::after  { width: 90px;  height: 90px;  top: -32px; left: 25px; }
+        .cloud1::before { width: 110px; height: 110px; top: -42px; right: 22px; }
+        .cloud2 { width: 300px; height: 90px; top: 22%; animation-duration: 50s; animation-delay: -12s; left: -350px; }
+        .cloud2::after  { width: 110px; height: 110px; top: -38px; left: 35px; }
+        .cloud2::before { width: 130px; height: 130px; top: -48px; right: 28px; }
+        .cloud3 { width: 180px; height: 60px; top: 52%; animation-duration: 32s; animation-delay: -6s;  left: -220px; }
+        .cloud3::after  { width: 70px;  height: 70px;  top: -28px; left: 18px; }
+        .cloud3::before { width: 85px;  height: 85px;  top: -32px; right: 18px; }
+        .cloud4 { width: 260px; height: 80px; top: 72%; animation-duration: 44s; animation-delay: -22s; left: -310px; }
+        .cloud4::after  { width: 100px; height: 100px; top: -38px; left: 28px; }
+        .cloud4::before { width: 120px; height: 120px; top: -44px; right: 22px; }
+        .cloud5 { width: 150px; height: 48px; top: 38%; animation-duration: 28s; animation-delay: -18s; left: -190px;
+                  background: rgba(255,240,200,0.65); filter: blur(7px); }
+        .cloud5::after  { width: 58px; height: 58px; top: -22px; left: 14px; }
+        .cloud5::before { width: 68px; height: 68px; top: -26px; right: 14px; }
+
+        @keyframes cloudDrift {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 400px)); }
+        }
+
+        /* Floating Hanzi */
+        .han-char {
+            position: absolute;
+            font-family: serif;
+            font-weight: 900;
+            color: var(--brown);
+            opacity: 0.06;
+            user-select: none;
+            pointer-events: none;
+            animation: hanFloat linear infinite;
+            z-index: 2;
+        }
+        @keyframes hanFloat {
+            0%   { transform: translateY(0) rotate(0deg); }
+            33%  { transform: translateY(-30px) rotate(5deg); }
+            66%  { transform: translateY(-10px) rotate(-3deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Petals */
+        .petal {
+            position: absolute;
+            width: 10px; height: 10px;
+            border-radius: 50% 0 50% 0;
+            animation: petalFall linear infinite;
+            opacity: 0;
+            z-index: 2;
+        }
+        @keyframes petalFall {
+            0%   { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+            10%  { opacity: 0.85; }
+            90%  { opacity: 0.4; }
+            100% { opacity: 0; transform: translateY(100vh) rotate(720deg) translateX(80px); }
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .reveal-left  { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+        .reveal-right { opacity: 0; transform: translateX(40px);  transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+        .reveal-left.active, .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .reveal-scale { opacity: 0; transform: scale(0.85); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34,1.56,0.64,1); }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+        .delay-1 { transition-delay: 0.1s !important; }
+        .delay-2 { transition-delay: 0.2s !important; }
+        .delay-3 { transition-delay: 0.3s !important; }
+        .delay-4 { transition-delay: 0.4s !important; }
+        .delay-5 { transition-delay: 0.5s !important; }
+        .delay-6 { transition-delay: 0.6s !important; }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(235, 246, 255, 0.93);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1.5px solid rgba(139,94,60,0.18);
+            transition: background 0.3s;
+            box-shadow: 0 2px 16px -2px rgba(139,94,60,0.10);
+        }
+        header.scrolled {
+            background: rgba(253, 249, 238, 0.97);
+            box-shadow: 0 4px 24px -4px rgba(139,94,60,0.16);
+        }
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+            transition: color 0.2s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0; right: 0;
+            height: 2px;
+            background: var(--orange);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+            border-radius: 2px;
+        }
+        .nav-link:hover::after { transform: scaleX(1); }
+        .nav-link:hover { color: var(--orange); }
+
+        /* ===== BUTTONS ===== */
+        .btn-ghibli {
+            background: var(--orange);
+            color: white;
+            font-weight: 700;
+            padding: 0.8rem 1.9rem;
+            border-radius: 40px;
+            box-shadow: 0 8px 20px -4px rgba(244,162,97,0.45);
+            transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+            border: 2px solid rgba(255,243,224,0.7);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-ghibli::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.4s ease;
+        }
+        .btn-ghibli:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 16px 30px -4px rgba(244,162,97,0.55); }
+        .btn-ghibli:hover::before { left: 100%; }
+        .btn-ghibli:active { transform: translateY(-1px) scale(0.99); }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(8px);
+            color: var(--brown);
+            border: 2px solid rgba(210,180,140,0.5);
+            border-radius: 40px;
+            padding: 0.8rem 1.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px -2px rgba(139,94,60,0.14);
+        }
+        .btn-outline:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px -4px rgba(139,94,60,0.22);
+            border-color: rgba(210,180,140,0.8);
+        }
+
+        /* ===== CARDS ===== */
+        .card-ghibli {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(210,180,140,0.35);
+            border-radius: 2.25rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px -8px rgba(139,94,60,0.16), 0 2px 8px -2px rgba(139,94,60,0.08);
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
+                        box-shadow 0.3s ease,
+                        background 0.2s ease;
+        }
+        .card-ghibli:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 24px 50px -12px rgba(139,94,60,0.22);
+            background: rgba(255,255,255,1);
+        }
+
+        .tilt-card { transform-style: preserve-3d; }
+
+        /* ===== HERO ===== */
+        .hero-badge { animation: badgePop 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
+        @keyframes badgePop {
+            from { opacity: 0; transform: scale(0.7); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        .hero-title-line1 { animation: slideInLeft 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
+        .hero-title-line2 { animation: slideInLeft 0.8s cubic-bezier(0.22,1,0.36,1) 0.4s both; }
+        .hero-desc  { animation: fadeUp 0.7s ease 0.6s both; }
+        .hero-btns  { animation: fadeUp 0.7s ease 0.8s both; }
+        .hero-img   { animation: floatImg 6s ease-in-out infinite; }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-35px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatImg {
+            0%, 100% { transform: translateY(0) rotate(0.5deg); }
+            50%       { transform: translateY(-18px) rotate(-0.5deg); }
+        }
+
+        .hero-ring {
+            position: absolute;
+            inset: -14px;
+            border-radius: 60% 40% 40% 60% / 60% 30% 70% 40%;
+            border: 3px dashed rgba(244,162,97,0.4);
+            animation: ringRotate 20s linear infinite;
+            pointer-events: none;
+        }
+        .hero-ring2 {
+            position: absolute;
+            inset: -28px;
+            border-radius: 40% 60% 60% 40% / 40% 70% 30% 60%;
+            border: 2px solid rgba(149,187,114,0.25);
+            animation: ringRotate 30s linear infinite reverse;
+            pointer-events: none;
+        }
+        @keyframes ringRotate {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        /* ===== STATS STRIP ===== */
+        .stat-strip {
+            background: linear-gradient(135deg, var(--brown), #a0714f);
+            color: white;
+            border-radius: 2rem;
+            padding: 1.25rem 2rem;
+            box-shadow: 0 12px 30px -6px rgba(139,94,60,0.4);
+        }
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--warm);
+        }
+
+        /* ===== SECTION DIVIDERS ===== */
+        .wave-divider { width: 100%; overflow: hidden; line-height: 0; }
+        .wave-divider svg { display: block; width: 100%; }
+
+        /* ===== ICON CARDS ===== */
+        .goal-card { position: relative; overflow: hidden; }
+        .goal-card::before {
+            content: '';
+            position: absolute;
+            top: -40%; right: -20%;
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244,162,97,0.12), transparent 70%);
+            transition: transform 0.4s ease;
+        }
+        .goal-card:hover::before { transform: scale(1.4); }
+        .goal-icon-wrap {
+            width: 56px; height: 56px;
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 0.75rem;
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .card-ghibli:hover .goal-icon-wrap { transform: scale(1.15) rotate(-4deg); }
+
+        /* ===== TIMELINE ===== */
+        .timeline-wrapper { position: relative; }
+        .timeline-line {
+            position: absolute;
+            left: 50px; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--orange), var(--leaf));
+            border-radius: 2px;
+        }
+        .timeline-node {
+            position: relative;
+            padding-left: 90px;
+            padding-bottom: 2rem;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 38px; top: 8px;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--orange);
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px rgba(244,162,97,0.25), 0 4px 12px rgba(244,162,97,0.35);
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+        }
+        .timeline-node:hover .timeline-dot {
+            transform: scale(1.25);
+            box-shadow: 0 0 0 6px rgba(244,162,97,0.2), 0 6px 16px rgba(244,162,97,0.4);
+        }
+        .phase-badge {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: var(--orange); color: white;
+            padding: 0.25rem 0.9rem; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 700; margin-bottom: 0.5rem;
+            box-shadow: 0 4px 10px -2px rgba(244,162,97,0.4);
+        }
+
+        /* ===== TEACHER ===== */
+        .rounded-blob { border-radius: 60% 40% 40% 60% / 60% 30% 70% 40%; }
+        .teacher-glow {
+            position: absolute; inset: -20px; border-radius: inherit;
+            background: radial-gradient(ellipse at center, rgba(244,162,97,0.18), transparent 70%);
+            filter: blur(20px); z-index: -1;
+        }
+
+        .certificate-container {
+            display: flex; justify-content: center; gap: 1.25rem;
+            margin-top: 1.25rem; flex-wrap: wrap;
+        }
+        .cert-item {
+            text-align: center; background: rgba(255,255,240,0.85);
+            backdrop-filter: blur(6px); padding: 0.85rem 1rem;
+            border-radius: 1.5rem; border: 2px solid rgba(244,162,97,0.5);
+            transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); width: 155px;
+        }
+        .cert-item:hover { transform: scale(1.06) translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.12); background: white; }
+        .cert-img { width: 116px; height: auto; border-radius: 10px; border: 3px solid var(--orange); margin-bottom: 0.5rem; cursor: pointer; transition: 0.2s; }
+        .cert-img:hover { opacity: 0.9; }
+        .cert-label { font-weight: 800; color: var(--brown); font-size: 0.85rem; background: #fff0e0; display: inline-block; padding: 0.2rem 0.75rem; border-radius: 20px; }
+
+        .game-item {
+            display: flex; align-items: center; gap: 0.6rem;
+            padding: 0.5rem 0.75rem; border-radius: 12px;
+            background: rgba(255,255,255,0.5); border: 1px solid rgba(210,180,140,0.2);
+            transition: all 0.2s ease; font-size: 0.875rem;
+        }
+        .game-item:hover { background: rgba(255,255,255,0.85); transform: translateX(4px); }
+
+        /* ===== CAROUSEL ===== */
+        .swiper-pagination-bullet-active { background: var(--orange) !important; }
+        .lessonSwiper .swiper-slide { transition: transform 0.4s ease, opacity 0.4s ease; }
+        .slide-inner {
+            border-radius: 1.75rem; overflow: hidden;
+            box-shadow: 0 12px 32px -8px rgba(0,0,0,0.18);
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+            position: relative;
+        }
+        .slide-inner:hover { transform: scale(1.06) translateY(-6px); box-shadow: 0 24px 50px -12px rgba(0,0,0,0.25); }
+        .slide-inner::after {
+            content: '🔍'; position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            font-size: 2rem; background: rgba(255,255,255,0.9);
+            width: 56px; height: 56px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .slide-inner:hover::after { transform: translate(-50%, -50%) scale(1); }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonial-card { position: relative; overflow: hidden; }
+        .testimonial-card::before {
+            content: '"'; position: absolute;
+            top: -10px; right: 16px; font-size: 7rem;
+            color: rgba(244,162,97,0.12); font-family: Georgia, serif;
+            line-height: 1; pointer-events: none;
+        }
+        .star-row { color: var(--orange); font-size: 1.2rem; letter-spacing: 2px; }
+
+        /* ===== PERKS ===== */
+        .perk-card {
+            position: relative; overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .perk-card::after {
+            content: ''; position: absolute;
+            bottom: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--orange), var(--leaf));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        .perk-card:hover::after { transform: scaleX(1); }
+        .perk-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px -12px rgba(139,94,60,0.2); }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: linear-gradient(135deg, #f9e0ae, rgba(244,162,97,0.3));
+            border-radius: 3.5rem;
+            border: 2px solid rgba(255,255,255,0.8);
+            box-shadow: 0 30px 60px -15px rgba(244,162,97,0.25);
+            position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: '三';
+            position: absolute; right: -20px; top: -30px;
+            font-family: serif; font-size: 16rem; font-weight: 900;
+            color: rgba(244,162,97,0.07);
+            pointer-events: none; user-select: none;
+        }
+        .cta-section::after {
+            content: ''; position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 70% 30%, rgba(255,255,255,0.2), transparent 60%);
+            pointer-events: none;
+        }
+
+        /* ===== GYM QUOTE ===== */
+        .gym-quote {
+            background: rgba(255, 248, 225, 0.97);
+            backdrop-filter: blur(10px);
+            border: 2px dashed rgba(210,180,140,0.55);
+            border-radius: 3rem; padding: 2.5rem;
+            position: relative; overflow: hidden; text-align: center;
+            box-shadow: 0 8px 32px -8px rgba(139,94,60,0.14);
+        }
+        .gym-quote::before {
+            content: '💪'; position: absolute;
+            top: -20px; right: -20px;
+            font-size: 8rem; opacity: 0.08; pointer-events: none;
+        }
+
+        /* ===== DANH CHO AI ===== */
+        .fit-card { border-left: 4px solid var(--leaf); }
+        .nofit-card { border-left: 4px solid #f87171; }
+        .check-item, .cross-item {
+            display: flex; gap: 0.75rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(210,180,140,0.15);
+            transition: background 0.2s;
+            border-radius: 8px; padding-left: 4px;
+            font-weight: 600; color: #2e2010;
+        }
+        .check-item:last-child, .cross-item:last-child { border-bottom: none; }
+        .check-item:hover { background: rgba(149,187,114,0.08); }
+        .cross-item:hover { background: rgba(248,113,113,0.06); }
+
+        /* ===== MARQUEE ===== */
+        .marquee-track {
+            display: flex; gap: 1.5rem;
+            animation: marqueeScroll 22s linear infinite;
+            white-space: nowrap;
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+        @keyframes marqueeScroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .marquee-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(255,255,255,0.97);
+            border: 1.5px solid rgba(210,180,140,0.4);
+            border-radius: 999px; padding: 0.45rem 1rem;
+            font-weight: 700; font-size: 0.875rem; flex-shrink: 0;
+            backdrop-filter: blur(4px); color: #3a2c1b;
+            box-shadow: 0 2px 8px -2px rgba(139,94,60,0.12);
+        }
+
+        /* ===== THONG TIN LOP ===== */
+        .class-card { position: relative; overflow: hidden; text-align: center; }
+        .class-card-badge {
+            position: absolute; top: 14px; right: 14px;
+            background: var(--warm); border: 1.5px solid rgba(244,162,97,0.4);
+            border-radius: 20px; padding: 0.15rem 0.6rem;
+            font-size: 0.72rem; font-weight: 700; color: var(--brown);
+        }
+
+        #img-modal { backdrop-filter: blur(4px); }
+        footer { background: rgba(107,61,23,0.10); border-top: 1.5px solid rgba(107,61,23,0.18); color: #3a1e08; }
+
+        #scroll-top {
+            position: fixed; bottom: 28px; right: 24px;
+            width: 46px; height: 46px;
+            background: var(--orange); color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 6px 20px rgba(244,162,97,0.45);
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+            z-index: 50; border: none;
+        }
+        #scroll-top.show { opacity: 1; pointer-events: all; }
+        #scroll-top:hover { transform: scale(1.12) translateY(-3px); }
+
+        .pulse-ring {
+            position: absolute; inset: -6px; border-radius: 50px;
+            border: 2px solid rgba(244,162,97,0.5);
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing {
+            0%   { transform: scale(1);    opacity: 0.7; }
+            100% { transform: scale(1.15); opacity: 0; }
+        }
+
+        .counter { display: inline-block; }
+
+        .section-eyebrow {
+            display: inline-block; border-radius: 999px; padding: 0.3rem 1rem;
+            text-transform: uppercase; margin-bottom: 0.75rem; font-size: 0.82rem;
+            font-weight: 800; letter-spacing: 0.08em;
+            background: rgba(217, 102, 30, 0.18); color: #8f3900;
+            border: 1.5px solid rgba(217, 102, 30, 0.45);
+        }
+
+        .sunburst {
+            position: absolute; border-radius: 50%;
+            pointer-events: none; z-index: 1; filter: blur(60px);
+            animation: sunPulse 8s ease-in-out infinite alternate;
+        }
+        @keyframes sunPulse {
+            0%   { transform: scale(1) translate(0,0); opacity: 0.55; }
+            50%  { transform: scale(1.15) translate(10px, -10px); opacity: 0.75; }
+            100% { transform: scale(1) translate(0,0); opacity: 0.55; }
+        }
+
+        /* Text contrast */
+        h1, h2, h3 { text-shadow: 0 1px 6px rgba(255,255,255,0.8), 0 2px 14px rgba(255,255,255,0.6); }
+        .hero-title-line1, .hero-title-line2 { text-shadow: 0 2px 10px rgba(255,255,255,0.95), 0 4px 24px rgba(255,255,255,0.8) !important; }
+        .hero-text-wrap {
+            background: rgba(255,255,255,0.68); backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px); border-radius: 2.5rem;
+            padding: 2rem 2.25rem; border: 1.5px solid rgba(255,255,255,0.9);
+            box-shadow: 0 8px 40px -8px rgba(107,61,23,0.14);
+        }
+        .section-title-wrap {
+            background: rgba(255,255,255,0.72); backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); border-radius: 1.5rem;
+            padding: 1rem 1.75rem; display: inline-block; margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+        body { color: #1e1408; }
+        .marquee-badge { background: rgba(255,255,255,0.95) !important; border: 1.5px solid rgba(139,94,60,0.25) !important; color: #3a1e08 !important; }
+        .gym-quote { background: rgba(255,248,230,0.92) !important; backdrop-filter: blur(14px) !important; }
+        .card-ghibli p, .card-ghibli li, .card-ghibli span:not(.material-symbols-rounded):not(.class-card-badge):not(.phase-badge) { color: #2a1608 !important; opacity: 1 !important; }
+        .card-ghibli h3, .card-ghibli h4 { color: #3a1e08 !important; }
+        .timeline-node p { color: #2a1608 !important; }
+        .testimonial-card p { color: #1e1408 !important; font-weight: 600 !important; }
+        .phase-badge { color: #fff !important; }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero-title-line2 { font-size: 2.4rem !important; }
+            .hero-title-line1 { font-size: 1.1rem !important; }
+            .hero-text-wrap { padding: 1.5rem 1.25rem !important; }
+            .stat-strip { padding: 0.75rem 1rem !important; }
+            .stat-num { font-size: 1.5rem !important; }
+            .timeline-node { padding-left: 58px !important; }
+            .timeline-line { left: 28px !important; }
+            .timeline-dot { left: 16px !important; width: 22px !important; height: 22px !important; }
+            section { padding-top: 2.2rem !important; padding-bottom: 2.2rem !important; }
+            .cta-section { padding: 1.5rem 1rem !important; }
+            .gym-quote { padding: 1.5rem 1rem !important; }
+            h2 { font-size: 1.9rem !important; }
+            .section-title-wrap { padding: 0.75rem 1.25rem !important; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<div class="ghibli-bg">
+    <div class="bg-color-layer"></div>
+    <video id="bg-video" class="video-bg"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_083109_283f3553-e28f-428b-a723-d639c617eb2b.mp4"
+        muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="video-overlay"></div>
+    <div class="sunburst" style="width:420px;height:420px;top:-80px;left:-100px;background:rgba(244,162,97,0.32);"></div>
+    <div class="sunburst" style="width:380px;height:380px;top:30%;right:-80px;background:rgba(149,187,114,0.28);animation-delay:2s;animation-duration:10s;"></div>
+    <div class="sunburst" style="width:300px;height:300px;bottom:10%;left:20%;background:rgba(212,234,252,0.4);animation-delay:4s;animation-duration:12s;"></div>
+    <div class="cloud cloud1"></div><div class="cloud cloud2"></div><div class="cloud cloud3"></div><div class="cloud cloud4"></div><div class="cloud cloud5"></div>
+    <span class="han-char" style="font-size:9rem;top:8%;left:3%;">三</span>
+    <span class="han-char" style="font-size:7rem;top:25%;right:4%;">级</span>
+    <span class="han-char" style="font-size:10rem;top:55%;left:8%;">汉</span>
+    <span class="han-char" style="font-size:6rem;top:70%;right:10%;">语</span>
+    <span class="han-char" style="font-size:8rem;top:85%;left:40%;">考</span>
+    <div class="petal" style="background:#f4a261;top:-10px;left:8%;"></div>
+    <div class="petal" style="background:#ffb3b3;top:-10px;left:20%;"></div>
+    <div class="petal" style="background:#f9e0ae;top:-10px;left:35%;"></div>
+    <div class="petal" style="background:#b0d9b1;top:-10px;left:52%;"></div>
+</div>
+
+<header id="main-header" class="fixed w-full top-0 z-40 py-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        <a href="#" class="text-3xl font-bold text-ghibli-brown tracking-tight flex items-center gap-2"><span class="text-2xl">🌸</span> Nga Học HSK</a>
+        <nav class="hidden md:flex gap-7 font-medium items-center" style="color:#3a1e08;">
+            <a href="#danh-cho-ai" class="nav-link">Dành cho ai</a>
+            <a href="#thong-tin-lop" class="nav-link">Lớp học</a>
+            <a href="#lo-trinh" class="nav-link">Lộ trình</a>
+            <a href="#giang-vien" class="nav-link">Giảng viên</a>
+            <a href="#dang-ky" class="btn-ghibli !py-2 !px-5 text-sm relative"><div class="pulse-ring"></div>Học thử miễn phí</a>
+        </nav>
+        <button id="menu-btn" class="md:hidden text-ghibli-brown p-1 rounded-xl hover:bg-white/40"><span class="material-symbols-rounded text-3xl">menu</span></button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden bg-white/92 backdrop-blur-md px-4 py-4 space-y-1 border-t border-ghibli-earth/20">
+        <a href="#danh-cho-ai" class="block py-2.5 px-3 rounded-xl hover:bg-ghibli-warm/40">Dành cho ai</a>
+        <a href="#thong-tin-lop" class="block py-2.5 px-3 rounded-xl hover:bg-ghibli-warm/40">Lớp học</a>
+        <a href="#lo-trinh" class="block py-2.5 px-3 rounded-xl hover:bg-ghibli-warm/40">Lộ trình</a>
+        <a href="#giang-vien" class="block py-2.5 px-3 rounded-xl hover:bg-ghibli-warm/40">Giảng viên</a>
+        <a href="#dang-ky" class="block py-2.5 px-3 mt-2 text-center bg-ghibli-orange text-white rounded-full font-bold">Học thử ngay 🎉</a>
+    </div>
+</header>
+
+<main class="pt-24 md:pt-28">
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+        <div class="w-full lg:w-1/2">
+            <div class="hero-text-wrap space-y-5">
+                <div class="hero-badge"><span class="inline-flex items-center gap-2 bg-white/90 px-4 py-2 rounded-full text-sm font-bold text-ghibli-brown border border-ghibli-earth/40 shadow-sm">📘 Lớp sơ trung cấp HSK3</span></div>
+                <h1 class="text-ghibli-brown">
+                    <div class="text-2xl sm:text-3xl font-bold tracking-wide uppercase text-ghibli-orange hero-title-line1">Nâng tầm tiếng Trung cơ bản</div>
+                    <div class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight mt-2 text-ghibli-leaf hero-title-line2">30 buổi chinh phục HSK3</div>
+                </h1>
+                <p class="text-lg max-w-lg hero-desc font-semibold" style="color:#2a1608;">Từ nền tảng HSK2, phát triển toàn diện 4 kỹ năng, tự tin giao tiếp và thi chứng chỉ HSK3.</p>
+                <div class="flex flex-wrap gap-4 pt-2 hero-btns">
+                    <a href="#dang-ky" class="btn-ghibli gap-2 text-lg shadow-lg"><span class="material-symbols-rounded">rocket_launch</span> Bắt đầu ngay</a>
+                    <a href="#lo-trinh" class="btn-outline text-base"><span class="material-symbols-rounded">menu_book</span> Xem lộ trình</a>
+                </div>
+                <div class="stat-strip flex flex-wrap gap-6 justify-around mt-4 reveal delay-2">
+                    <div class="text-center"><div class="stat-num"><span class="counter" data-target="30">0</span></div><div class="text-white text-xs font-bold mt-1">buổi học</div></div>
+                    <div class="w-px bg-white/30 self-stretch"></div>
+                    <div class="text-center"><div class="stat-num"><span class="counter" data-target="600">0</span>+</div><div class="text-white text-xs font-bold mt-1">từ vựng</div></div>
+                    <div class="w-px bg-white/30 self-stretch"></div>
+                    <div class="text-center"><div class="stat-num"><span class="counter" data-target="60">0</span></div><div class="text-white text-xs font-bold mt-1">điểm ngữ pháp</div></div>
+                    <div class="w-px bg-white/30 self-stretch"></div>
+                    <div class="text-center"><div class="stat-num">7</div><div class="text-white text-xs font-bold mt-1">học viên/lớp</div></div>
+                </div>
+            </div>
+        </div>
+        <div class="w-full lg:w-1/2 flex justify-center">
+            <div class="relative" style="width:min(340px,80vw);">
+                <div class="hero-ring"></div><div class="hero-ring2"></div>
+                <div class="rounded-blob overflow-hidden border-4 border-white shadow-2xl hero-img relative z-10">
+                    <img src="images/co-nga.jpg.jpg" alt="Cô Nga" class="w-full h-full object-cover">
+                    <div class="teacher-glow"></div>
+                </div>
+                <div class="absolute -top-4 -right-2 bg-white rounded-2xl shadow-xl px-3 py-2 flex items-center gap-2 z-20 animate-bounce" style="animation-duration:2.5s;">
+                    <span class="text-2xl">🏆</span><div><div class="font-bold text-ghibli-brown text-xs">HSK6 3.0</div><div class="text-ghibli-orange text-xs font-semibold">259/300</div></div>
+                </div>
+                <div class="absolute -bottom-4 -left-3 bg-white rounded-2xl shadow-xl px-3 py-2 flex items-center gap-2 z-20" style="animation:fadeUp 1s ease 1s both;">
+                    <span class="text-2xl">🎮</span><div><div class="font-bold text-ghibli-brown text-xs">Học qua Game</div><div class="text-ghibli-leaf text-xs font-semibold">Độc quyền</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="overflow-hidden py-4 mb-4"><div class="flex gap-5" style="min-width:200%;"><div class="marquee-track">
+        <span class="marquee-badge">🎯 Yêu cầu đầu vào HSK2 hoặc tương đương</span>
+        <span class="marquee-badge">📖 Giáo trình chuẩn HSK3</span>
+        <span class="marquee-badge">🎮 Học qua Game độc quyền</span>
+        <span class="marquee-badge">✍️ Luyện viết đoạn văn ngắn</span>
+        <span class="marquee-badge">💬 Giao tiếp tự tin chủ đề quen thuộc</span>
+        <span class="marquee-badge">🏅 Thi chứng chỉ HSK3 dễ dàng</span>
+        <span class="marquee-badge">👥 Lớp tối đa 7 học viên</span>
+        <span class="marquee-badge">📱 Flashcard & game online miễn phí</span>
+        <span class="marquee-badge">🎯 Yêu cầu đầu vào HSK2 hoặc tương đương</span>
+        <span class="marquee-badge">📖 Giáo trình chuẩn HSK3</span>
+        <span class="marquee-badge">🎮 Học qua Game độc quyền</span>
+        <span class="marquee-badge">✍️ Luyện viết đoạn văn ngắn</span>
+        <span class="marquee-badge">💬 Giao tiếp tự tin chủ đề quen thuộc</span>
+        <span class="marquee-badge">🏅 Thi chứng chỉ HSK3 dễ dàng</span>
+        <span class="marquee-badge">👥 Lớp tối đa 7 học viên</span>
+        <span class="marquee-badge">📱 Flashcard & game online miễn phí</span>
+    </div></div></div>
+
+    <!-- GYM QUOTE -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 py-6 reveal">
+        <div class="gym-quote text-backdrop">
+            <span class="material-symbols-rounded text-5xl text-ghibli-orange mb-3 block">trending_up</span>
+            <p class="text-xl md:text-2xl text-ghibli-brown leading-relaxed font-bold" style="color:#3a1e08!important;">"HSK3 là bước đệm hoàn hảo để bạn bắt đầu <br class="hidden sm:block">giao tiếp thực sự bằng tiếng Trung."</p>
+            <p class="text-lg mt-4 font-bold" style="color:#5a3010;">— Tự tin hội thoại, sẵn sàng cho HSK4 —</p>
+        </div>
+    </section>
+
+    <!-- DANH CHO AI -->
+    <section id="danh-cho-ai" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10 reveal"><div class="section-title-wrap"><div class="section-eyebrow">Phù hợp với bạn?</div><h2 class="text-4xl md:text-5xl font-bold" style="color:#3a1e08;">Khóa học dành cho ai?</h2><p class="mt-2 font-semibold" style="color:#2a1608;">Kiểm tra xem bạn có phù hợp không nhé!</p></div></div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="card-ghibli fit-card reveal reveal-left">
+                <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-full bg-ghibli-leaf/20 flex items-center justify-center"><span class="material-symbols-rounded text-ghibli-leaf text-xl">check_circle</span></div><h3 class="text-2xl text-ghibli-brown font-bold">Bạn sẽ thuộc về lớp</h3></div>
+                <ul class="space-y-2">
+                    <li class="check-item"><span class="text-ghibli-leaf text-xl shrink-0">✔</span> Đã hoàn thành HSK2 hoặc có kiến thức nền tảng ~300 từ vựng.</li>
+                    <li class="check-item"><span class="text-ghibli-leaf text-xl shrink-0">✔</span> Muốn nâng cao khả năng giao tiếp trong các tình huống hàng ngày, du lịch, công việc cơ bản.</li>
+                    <li class="check-item"><span class="text-ghibli-leaf text-xl shrink-0">✔</span> Cần chứng chỉ HSK3 để xin học bổng, xét tốt nghiệp hoặc làm hồ sơ xin việc.</li>
+                    <li class="check-item"><span class="text-ghibli-leaf text-xl shrink-0">✔</span> Có thời gian luyện tập ít nhất 1-2 tiếng sau mỗi buổi học.</li>
+                </ul>
+            </div>
+            <div class="card-ghibli nofit-card bg-white/50 reveal reveal-right">
+                <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center"><span class="material-symbols-rounded text-red-400 text-xl">priority_high</span></div><h3 class="text-2xl font-bold" style="color:#5a3a1a;">Chưa phù hợp nếu</h3></div>
+                <ul class="space-y-2">
+                    <li class="cross-item"><span class="text-red-400 text-xl shrink-0">✖</span> Chưa từng học tiếng Trung hoặc chưa đạt trình độ HSK2 (hoặc tương đương).</li>
+                    <li class="cross-item"><span class="text-red-400 text-xl shrink-0">✖</span> Chỉ muốn học giao tiếp đơn thuần, không muốn học chữ Hán và ngữ pháp.</li>
+                    <li class="cross-item"><span class="text-red-400 text-xl shrink-0">✖</span> Không có thời gian làm bài tập và luyện tập thường xuyên.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- MUC TIEU -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12 reveal"><div class="section-title-wrap"><div class="section-eyebrow">Kết quả khóa học</div><h2 class="text-4xl md:text-5xl text-ghibli-brown">Sau 30 buổi, bạn sẽ</h2></div></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            <div class="card-ghibli goal-card reveal reveal-scale delay-1"><div class="goal-icon-wrap bg-orange-100"><span class="material-symbols-rounded text-3xl text-ghibli-orange">menu_book</span></div><h4 class="font-bold text-xl" style="color:#3a1e08;">600+ từ vựng</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">và 60+ cấu trúc ngữ pháp trọng điểm HSK3</p></div>
+            <div class="card-ghibli goal-card reveal reveal-scale delay-2"><div class="goal-icon-wrap bg-green-100"><span class="material-symbols-rounded text-3xl text-ghibli-leaf">record_voice_over</span></div><h4 class="font-bold text-xl" style="color:#3a1e08;">Phát âm chuẩn</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">tự tin hội thoại với ngữ điệu tự nhiên</p></div>
+            <div class="card-ghibli goal-card reveal reveal-scale delay-3"><div class="goal-icon-wrap bg-orange-100"><span class="material-symbols-rounded text-3xl text-ghibli-orange">draw</span></div><h4 class="font-bold text-xl" style="color:#3a1e08;">Viết đoạn văn</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">viết email, tin nhắn, đoạn văn ngắn đúng ngữ pháp</p></div>
+            <div class="card-ghibli goal-card reveal reveal-scale delay-4"><div class="goal-icon-wrap bg-green-100"><span class="material-symbols-rounded text-3xl text-ghibli-leaf">forum</span></div><h4 class="font-bold text-xl" style="color:#3a1e08;">Giao tiếp linh hoạt</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">hỏi đường, mua sắm, đặt phòng, trao đổi công việc cơ bản</p></div>
+            <div class="card-ghibli goal-card reveal reveal-scale delay-5"><div class="goal-icon-wrap bg-orange-100"><span class="material-symbols-rounded text-3xl text-ghibli-orange">import_contacts</span></div><h4 class="font-bold text-xl" style="color:#3a1e08;">Đọc hiểu văn bản</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">đọc biển báo, thông báo, bài đọc ngắn ~300 chữ</p></div>
+            <div class="card-ghibli goal-card reveal reveal-scale delay-6" style="background:linear-gradient(135deg,rgba(244,162,97,0.12),rgba(255,255,255,0.88));border-color:rgba(244,162,97,0.35);"><div class="goal-icon-wrap bg-amber-100"><span class="material-symbols-rounded text-3xl text-ghibli-brown">workspace_premium</span></div><h4 class="font-bold text-xl" style="color:#3a1e08;">Chứng chỉ HSK3</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">đạt điểm cao >240/300</p></div>
+        </div>
+    </section>
+
+    <!-- THONG TIN LOP -->
+    <section id="thong-tin-lop" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10 reveal"><div class="section-title-wrap"><div class="section-eyebrow">Hình thức</div><h2 class="text-4xl md:text-5xl text-ghibli-brown">Thông tin lớp học</h2></div></div>
+        <div class="text-center mb-10 reveal delay-1"><div class="inline-flex flex-col sm:flex-row items-center gap-4 bg-white/90 backdrop-blur-sm px-6 py-4 rounded-2xl shadow-md border border-ghibli-earth/30"><span class="flex items-center gap-2 font-bold text-ghibli-brown"><span class="material-symbols-rounded text-ghibli-orange">schedule</span>30 buổi × 90 phút · Học online</span><div class="w-px h-6 bg-ghibli-earth/40 hidden sm:block"></div><span class="text-sm font-semibold" style="color:#2a1608;">Ca tối linh động: 7h–8h30 · 8h30–10h · 10h–11h30</span></div></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="card-ghibli class-card reveal reveal-left"><span class="class-card-badge">Phổ biến nhất</span><span class="material-symbols-rounded text-4xl text-ghibli-orange">groups</span><h3 class="text-xl font-bold mt-3" style="color:#3a1e08;">👨‍👩‍👧‍👦 Lớp nhóm nhỏ</h3><p class="text-sm font-bold mt-1" style="color:#2a1608;">Tối đa 7 học viên</p><p class="text-sm mt-2 font-semibold" style="color:#2a1608;">Tương tác cao, sửa lỗi chi tiết, tạo động lực học tập.</p></div>
+            <div class="card-ghibli class-card reveal delay-2"><span class="class-card-badge">Chuyên sâu</span><span class="material-symbols-rounded text-4xl text-ghibli-orange">person</span><h3 class="text-xl font-bold mt-3" style="color:#3a1e08;">🧑‍🏫 Lớp 1-1</h3><p class="text-sm font-bold mt-1" style="color:#2a1608;">1 giáo viên – 1 học sinh</p><p class="text-sm mt-2 font-semibold" style="color:#2a1608;">Lộ trình riêng, tối ưu thời gian, chuyên sâu điểm yếu.</p></div>
+            <div class="card-ghibli class-card reveal reveal-right delay-3"><span class="class-card-badge">Tiết kiệm</span><span class="material-symbols-rounded text-4xl text-ghibli-orange">group</span><h3 class="text-xl font-bold mt-3" style="color:#3a1e08;">👥 Lớp 1-2</h3><p class="text-sm font-bold mt-1" style="color:#2a1608;">1 giáo viên – 2 học sinh</p><p class="text-sm mt-2 font-semibold" style="color:#2a1608;">Tiết kiệm chi phí, vẫn đảm bảo tương tác và sửa lỗi tận tình.</p></div>
+        </div>
+    </section>
+
+    <!-- LO TRINH 30 buổi -->
+    <section id="lo-trinh" class="py-20 bg-ghibli-grass/15 relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 80% 50%, rgba(176,217,177,0.2), transparent 60%);"></div>
+        <div class="absolute right-4 bottom-4 text-9xl opacity-15 select-none">🌾</div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="text-center mb-14 reveal"><div class="section-title-wrap"><div class="section-eyebrow">Chương trình học</div><h2 class="text-4xl md:text-5xl text-ghibli-brown">Lộ trình 30 buổi</h2></div></div>
+            <div class="timeline-wrapper"><div class="timeline-line"></div>
+                <div class="timeline-node reveal"><div class="timeline-dot"></div><div class="phase-badge"><span class="material-symbols-rounded" style="font-size:14px;">refresh</span> 4 buổi</div><div class="card-ghibli"><h3 class="text-2xl text-ghibli-brown font-bold">Giai đoạn 1 · Ôn tập & Củng cố</h3><p class="mt-1 font-semibold" style="color:#1e1408;">Hệ thống lại từ vựng và ngữ pháp HSK2, làm quen cấu trúc đề HSK3.</p><div class="flex gap-2 mt-3 flex-wrap"><span class="bg-ghibli-sky/70 text-ghibli-brown px-3 py-1 rounded-full text-xs font-semibold">Ôn HSK2</span><span class="bg-ghibli-sky/70 text-ghibli-brown px-3 py-1 rounded-full text-xs font-semibold">Làm quen HSK3</span></div></div></div>
+                <div class="timeline-node reveal delay-2"><div class="timeline-dot" style="background:var(--leaf);box-shadow:0 0 0 3px rgba(149,187,114,0.25),0 4px 12px rgba(149,187,114,0.35);"></div><div class="phase-badge" style="background:var(--leaf);"><span class="material-symbols-rounded" style="font-size:14px;">school</span> 22 buổi</div><div class="card-ghibli"><h3 class="text-2xl text-ghibli-brown font-bold">Giai đoạn 2 · Chinh phục HSK3</h3><p class="mt-1 font-semibold" style="color:#1e1408;">20 bài giáo trình HSK3, mỗi bài 1 buổi + 2 buổi ôn tập giữa kỳ. Mở rộng vốn từ, luyện 4 kỹ năng qua Game.</p><div class="flex gap-2 mt-3 flex-wrap"><span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">600 từ vựng</span><span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Game tương tác</span><span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Hội thoại thực tế</span></div></div></div>
+                <div class="timeline-node reveal delay-3" style="padding-bottom:0;"><div class="timeline-dot" style="background:var(--brown);box-shadow:0 0 0 3px rgba(139,94,60,0.2),0 4px 12px rgba(139,94,60,0.3);"></div><div class="phase-badge" style="background:var(--brown);"><span class="material-symbols-rounded" style="font-size:14px;">workspace_premium</span> 4 buổi</div><div class="card-ghibli" style="background:linear-gradient(135deg,rgba(249,224,174,0.6),rgba(255,255,255,0.8));border-color:rgba(244,162,97,0.3);"><h3 class="text-2xl text-ghibli-brown font-bold">Giai đoạn 3 · Luyện đề & Tổng kết</h3><p class="mt-1 font-semibold" style="color:#1e1408;">Luyện đề thi thật HSK3, rèn chiến lược làm bài, tự tin bước vào kỳ thi chính thức.</p><div class="flex gap-2 mt-3 flex-wrap"><span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-semibold">Đề thi mô phỏng</span><span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-semibold">Chứng chỉ HSK3</span></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GIANG VIEN -->
+    <section id="giang-vien" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row gap-12 items-center">
+            <div class="lg:w-2/5 reveal reveal-left flex flex-col items-center">
+                <div class="relative max-w-xs w-full mx-auto"><div class="rounded-blob overflow-hidden border-4 border-white shadow-2xl"><img src="images/co-nga.jpg.jpg" alt="Cô Nga" class="w-full object-cover"></div><div class="teacher-glow"></div><div class="absolute -top-3 -right-3 bg-ghibli-warm border-2 border-ghibli-orange/40 rounded-2xl px-3 py-2 shadow-lg z-10"><div class="text-xs font-bold text-ghibli-brown">Top 1 🇻🇳</div><div class="text-xs font-semibold" style="color:#3a1e08;">HSK6 3.0</div></div></div>
+                <div class="certificate-container"><div class="cert-item"><img src="images/chungchi-hsk6.jpg.jpg" alt="HSK6 3.0" class="cert-img" onclick="openModal(this.src)"><div class="cert-label">🏆 HSK6 3.0 - 259/300</div></div><div class="cert-item"><img src="images/chungchi-hskk.jpg.jpg" alt="HSKK Cao cấp" class="cert-img" onclick="openModal(this.src)"><div class="cert-label">🎤 HSKK Cao cấp - 76/100</div></div></div>
+            </div>
+            <div class="lg:w-3/5 space-y-5 reveal reveal-right">
+                <div class="section-eyebrow">Người đồng hành</div>
+                <h2 class="text-5xl font-bold leading-tight" style="color:#3a1e08;">Cô Nga<br><span class="text-3xl" style="color:#a84400;">(Nga Học HSK)</span></h2>
+                <ul class="space-y-3">
+                    <li class="flex gap-3 items-start"><span class="w-8 h-8 shrink-0 rounded-full bg-amber-100 flex items-center justify-center text-base">🏆</span><span style="color:#1e1408;font-weight:600;">HSK6 3.0: 259/300 – nắm vững toàn bộ hệ thống HSK</span></li>
+                    <li class="flex gap-3 items-start"><span class="w-8 h-8 shrink-0 rounded-full bg-amber-100 flex items-center justify-center text-base">🎤</span><span style="color:#1e1408;font-weight:600;">HSKK Cao cấp: 76/100 – phát âm chuẩn, ngữ điệu tự nhiên</span></li>
+                    <li class="flex gap-3 items-start"><span class="w-8 h-8 shrink-0 rounded-full bg-green-100 flex items-center justify-center text-base">🌟</span><span style="color:#1e1408;font-weight:600;">Kinh nghiệm dạy HSK3 thực chiến, giúp học viên vượt qua kỳ thi dễ dàng</span></li>
+                    <li class="flex gap-3 items-start"><span class="w-8 h-8 shrink-0 rounded-full bg-purple-100 flex items-center justify-center text-base">🎮</span><span style="color:#1e1408;font-weight:600;">Phương pháp "Học tiếng Trung qua Game" độc quyền, ghi nhớ từ vựng nhanh</span></li>
+                </ul>
+                <div class="bg-white/85 backdrop-blur-sm rounded-2xl p-5 mt-2 border border-ghibli-earth/25"><h3 class="font-bold text-xl mb-3" style="color:#3a1e08;">🎲 Học HSK3 qua Game như thế nào?</h3><div class="grid sm:grid-cols-2 gap-2"><div class="game-item"><span class="material-symbols-rounded text-ghibli-orange text-lg">match_word</span> Flashcard & ghép đôi từ vựng HSK3</div><div class="game-item"><span class="material-symbols-rounded text-ghibli-orange text-lg">hearing</span> Game luyện nghe hội thoại ngắn</div><div class="game-item"><span class="material-symbols-rounded text-ghibli-orange text-lg">edit_note</span> Game sắp xếp câu, viết đoạn văn</div><div class="game-item"><span class="material-symbols-rounded text-ghibli-orange text-lg">quiz</span> Ôn tập ngữ pháp qua câu hỏi trắc nghiệm</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAROUSEL -->
+    <section class="py-16 bg-ghibli-sky/25 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10"><div class="text-center mb-10 reveal"><div class="section-title-wrap"><div class="section-eyebrow">Xem trước nội dung</div><h2 class="text-4xl text-ghibli-brown font-bold">Minh họa bài giảng độc quyền</h2></div></div>
+            <div class="swiper lessonSwiper pb-12 reveal"><div class="swiper-wrapper">
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide1.jpg.jpg" class="w-full aspect-video object-cover" onclick="openModal(this.src)"></div></div>
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide2.jpg.png" class="w-full aspect-video object-cover" onclick="openModal(this.src)"></div></div>
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide3.jpg.png" class="w-full aspect-video object-cover" onclick="openModal(this.src)"></div></div>
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide4.jpg.png" class="w-full aspect-video object-cover" onclick="openModal(this.src)"></div></div>
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide5.jpg.png" class="w-full aspect-video object-cover" onclick="openModal(this.src)"></div></div>
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide6.jpg" class="w-full aspect-video object-cover" onerror="this.src='images/slide1.jpg.jpg'" onclick="openModal(this.src)"></div></div>
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide7.jpg" class="w-full aspect-video object-cover" onerror="this.src='images/slide2.jpg.png'" onclick="openModal(this.src)"></div></div>
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide8.jpg" class="w-full aspect-video object-cover" onerror="this.src='images/slide3.jpg.png'" onclick="openModal(this.src)"></div></div>
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide9.jpg" class="w-full aspect-video object-cover" onerror="this.src='images/slide4.jpg.png'" onclick="openModal(this.src)"></div></div>
+                <div class="swiper-slide w-72 md:w-96"><div class="slide-inner"><img src="images/slide10.jpg.png" class="w-full aspect-video object-cover" onclick="openModal(this.src)"></div></div>
+            </div><div class="swiper-pagination"></div></div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10 reveal"><div class="section-title-wrap"><div class="section-eyebrow">Học viên nói gì?</div><h2 class="text-4xl text-ghibli-brown font-bold">Cảm nhận học viên</h2></div></div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="card-ghibli testimonial-card reveal reveal-scale delay-1"><div class="star-row mb-3">★★★★★</div><p class="italic leading-relaxed font-semibold" style="color:#1e1408;">"Học cô Nga 2 tháng, mình thi HSK3 được 276 điểm. Game học từ vựng rất vui và dễ nhớ."</p><div class="mt-5 flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-ghibli-orange to-ghibli-warm flex items-center justify-center text-white font-bold text-sm">NT</div><div class="font-bold text-ghibli-brown">Ngọc Trâm <span class="text-xs font-semibold" style="color:#5a3a1a;">· HSK3 276</span></div></div></div>
+            <div class="card-ghibli testimonial-card reveal reveal-scale delay-2"><div class="star-row mb-3">★★★★★</div><p class="italic leading-relaxed font-semibold" style="color:#1e1408;">"Nhờ có cô Nga sửa phát âm kỹ, mình tự tin đi du lịch Trung Quốc và giao tiếp được cơ bản."</p><div class="mt-5 flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-ghibli-leaf to-ghibli-grass flex items-center justify-center text-white font-bold text-sm">HM</div><div class="font-bold text-ghibli-brown">Hải My <span class="text-xs font-semibold" style="color:#5a3a1a;">· HSK3 268</span></div></div></div>
+            <div class="card-ghibli testimonial-card reveal reveal-scale delay-3"><div class="star-row mb-3">★★★★★</div><p class="italic leading-relaxed font-semibold" style="color:#1e1408;">"Lộ trình 30 buổi rất hợp lý, bài tập về nhà vừa sức, sau khóa học mình đọc hiểu được nhiều biển báo và tin nhắn tiếng Trung."</p><div class="mt-5 flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-ghibli-sky to-blue-200 flex items-center justify-center text-ghibli-brown font-bold text-sm">QK</div><div class="font-bold text-ghibli-brown">Quang Khải <span class="text-xs font-semibold" style="color:#5a3a1a;">· HSK3 285</span></div></div></div>
+        </div>
+    </section>
+
+    <!-- PERKS -->
+    <section class="py-10 max-w-7xl mx-auto px-4 sm:px-6"><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card-ghibli perk-card reveal delay-1 text-center"><div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="material-symbols-rounded text-3xl text-ghibli-orange">book</span></div><h4 class="font-bold mt-1" style="color:#3a1e08;">Giáo trình chuẩn</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">HSK3 + bài giảng độc quyền</p></div>
+        <div class="card-ghibli perk-card reveal delay-2 text-center"><div class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="material-symbols-rounded text-3xl text-blue-500">style</span></div><h4 class="font-bold mt-1" style="color:#3a1e08;">Flashcard HSK3</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">600 từ · Tặng kèm khóa học</p></div>
+        <div class="card-ghibli perk-card reveal delay-3 text-center"><div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="material-symbols-rounded text-3xl text-ghibli-leaf">group</span></div><h4 class="font-bold mt-1" style="color:#3a1e08;">Group hỗ trợ</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">Zalo/Facebook xuyên suốt</p></div>
+        <div class="card-ghibli perk-card reveal delay-4 text-center"><div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="material-symbols-rounded text-3xl text-purple-500">sports_esports</span></div><h4 class="font-bold mt-1" style="color:#3a1e08;">Kho game ôn tập</h4><p class="text-sm mt-1 font-semibold" style="color:#2a1608;">Không giới hạn</p></div>
+    </div></section>
+
+    <!-- CTA -->
+    <section id="dang-ky" class="py-20 px-4 reveal"><div class="max-w-4xl mx-auto cta-section p-8 md:p-14 text-center">
+        <span class="inline-block bg-white/80 px-4 py-2 rounded-full text-sm font-bold mb-5 border border-ghibli-earth/40" style="color:#3a1e08;">⚠️ Lời khuyên từ cô Nga</span>
+        <h2 class="text-4xl md:text-5xl font-bold text-ghibli-brown mb-5 relative z-10">Đừng đăng ký khi chưa học thử!</h2>
+        <p class="text-lg mb-8 max-w-2xl mx-auto relative z-10 font-semibold" style="color:#2a1608;">Trải nghiệm 1 buổi 1-1 miễn phí để kiểm tra trình độ và cảm nhận phương pháp học qua Game độc quyền.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+            <a href="https://zalo.me/0979393427" class="btn-ghibli !bg-ghibli-brown gap-2 text-lg"><span class="material-symbols-rounded">chat</span> Zalo: 0979.393.427</a>
+            <a href="mailto:Ngabui94@gmail.com" class="btn-outline !bg-white/80 text-lg"><span class="material-symbols-rounded">mail</span> Gửi Email</a>
+        </div>
+    </div></section>
+</main>
+
+<footer class="py-10 text-center text-sm" style="color:#3a1e08;"><div class="flex justify-center gap-4 mb-4 text-xl"><span>🌸</span><span>🌿</span><span>🍃</span></div><p class="font-bold">© 2026 - Khu Vườn Của Nga 🌸 Học Thật - Thi Thật - Ứng Dụng Thật</p></footer>
+
+<div id="img-modal" class="fixed inset-0 z-[100] bg-black/85 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300"><button onclick="closeModal()" class="absolute top-6 right-6 text-white bg-white/15 hover:bg-white/30 p-2 rounded-full"><span class="material-symbols-rounded text-3xl">close</span></button><img id="modal-img" src="" class="max-w-full max-h-[90vh] object-contain rounded-2xl transition-all duration-400 scale-90 shadow-2xl"></div>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="material-symbols-rounded text-xl">arrow_upward</span></button>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // JS giống hệt các mẫu trước
+    const header=document.getElementById('main-header'); window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>60);document.getElementById('scroll-top').classList.toggle('show',window.scrollY>400)});
+    document.getElementById('menu-btn').addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('hidden'));
+    document.querySelectorAll('#mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobile-menu').classList.add('hidden')));
+    const revealObserver=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('active')})},{threshold:0.08});
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el=>revealObserver.observe(el));
+    function animateCounter(el){const t=parseInt(el.dataset.target);let c=0;const i=t/75;const tm=setInterval(()=>{c=Math.min(c+i,t);el.textContent=Math.floor(c);if(c>=t)clearInterval(tm)},16);}
+    const counterObserver=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.querySelectorAll('.counter').forEach(animateCounter);counterObserver.unobserve(en.target)}})},{threshold:0.3});
+    document.querySelectorAll('.stat-strip').forEach(el=>counterObserver.observe(el));
+    new Swiper('.lessonSwiper',{slidesPerView:'auto',spaceBetween:20,loop:true,centeredSlides:true,autoplay:{delay:2800,disableOnInteraction:false,pauseOnMouseEnter:true},pagination:{el:'.swiper-pagination',clickable:true},breakpoints:{320:{slidesPerView:1.2,spaceBetween:14},768:{slidesPerView:2.4,spaceBetween:22},1024:{slidesPerView:3.2,spaceBetween:28}}});
+    const modal=document.getElementById('img-modal'),modalImg=document.getElementById('modal-img');
+    window.openModal=(src)=>{modalImg.src=src;modal.classList.remove('hidden');setTimeout(()=>{modal.classList.remove('opacity-0');modalImg.classList.remove('scale-90');modalImg.classList.add('scale-100')},10);document.body.style.overflow='hidden'};
+    window.closeModal=()=>{modal.classList.add('opacity-0');modalImg.classList.remove('scale-100');modalImg.classList.add('scale-90');setTimeout(()=>{modal.classList.add('hidden');document.body.style.overflow=''},300)};
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal()}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))closeModal()});
+    document.querySelectorAll('.card-ghibli').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.transform=`translateY(-6px) rotateX(${-(e.clientY-r.top)/r.height*6+3}deg) rotateY(${(e.clientX-r.left)/r.width*6-3}deg) scale(1.01)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');const el=document.querySelector(id);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}})});
+    (function(){const v=document.getElementById('bg-video');if(!v)return;let raf,ended=false;function tick(){if(ended)return;const ct=v.currentTime,dur=v.duration;if(!isFinite(dur)||dur===0){raf=requestAnimationFrame(tick);return}let op=1;if(ct<0.5)op=ct/0.5;else if(ct>dur-0.5)op=(dur-ct)/0.5;v.style.opacity=Math.max(0,Math.min(1,op));raf=requestAnimationFrame(tick)} v.addEventListener('canplay',()=>{v.play().catch(()=>{});raf=requestAnimationFrame(tick)}); v.addEventListener('ended',()=>{ended=true;cancelAnimationFrame(raf);v.style.opacity=0;setTimeout(()=>{ended=false;v.currentTime=0;v.play().then(()=>{raf=requestAnimationFrame(tick)}).catch(()=>{})},120)}); v.addEventListener('error',()=>v.style.display='none'); v.load();})();
+</script>
+</body>
+</html>

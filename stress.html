@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Trọng Âm Tiếng Anh - Khu Vườn Của Nga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ghibli-green: #9dc183;
+            --ghibli-dark-green: #4f7942;
+            --ghibli-sky: #d0f0f7;
+            --ghibli-wood: #8b5a2b;
+            --ghibli-leaf: #7fb069;
+            --ghibli-pink: #ffb7c5;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+            --hover-shadow: 0 10px 25px rgba(79, 121, 66, 0.15);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--ghibli-sky);
+            background-image: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0.3)), url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-attachment: fixed;
+            color: #333; display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh;
+        }
+        .navbar {
+            position: sticky; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border-bottom: 3px solid var(--ghibli-green);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 12px 16px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo { 
+            font-family: 'Nunito', sans-serif; font-size: 1.5rem; font-weight: 800; 
+            color: var(--ghibli-dark-green); text-decoration: none; display: flex; align-items: center; gap: 8px;
+        }
+        .logo span { font-size: 1.8rem; }
+        .back-link {
+            color: var(--ghibli-dark-green); font-weight: 700; text-decoration: none;
+            padding: 8px 18px; border-radius: 25px; background: var(--ghibli-sky);
+            transition: 0.2s; font-size: 0.95rem;
+        }
+        .back-link:hover { background: var(--ghibli-green); color: white; }
+
+        .main-wrapper { width: 100%; max-width: 1200px; padding: 20px 16px 40px; }
+        .page-header {
+            text-align: center; margin-bottom: 25px;
+            background: var(--glass-bg); backdrop-filter: blur(8px);
+            padding: 20px 20px; border-radius: 24px; border: 2px solid white;
+        }
+        .page-header h1 { color: var(--ghibli-dark-green); font-family: 'Nunito', sans-serif; font-size: 2rem; margin-bottom: 6px; }
+        .page-header p { color: #555; font-size: 1rem; }
+
+        .section-card {
+            background: white; border-radius: 20px; padding: 20px; margin-bottom: 25px;
+            box-shadow: var(--shadow); border-left: 8px solid var(--ghibli-pink);
+        }
+        .section-title {
+            font-family: 'Nunito', sans-serif; font-size: 1.6rem; color: var(--ghibli-dark-green);
+            margin-bottom: 15px; display: flex; align-items: center; gap: 10px;
+        }
+        .rule-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px; margin-top: 15px;
+        }
+        .rule-item {
+            background: #f9fbf8; padding: 15px; border-radius: 16px;
+            border: 1px solid #e0f0d8;
+        }
+        .rule-item h4 { color: var(--ghibli-dark-green); margin-bottom: 8px; font-size: 1.2rem; }
+        .example {
+            background: var(--ghibli-sky); padding: 4px 12px; border-radius: 20px;
+            display: inline-block; margin: 3px; font-weight: 600;
+        }
+        .stress-highlight {
+            font-weight: 800; color: #d6336c; text-decoration: underline;
+        }
+        .ipa-trans {
+            font-family: 'Courier New', monospace; background: #f0f0f0;
+            padding: 2px 6px; border-radius: 8px; font-size: 0.9rem;
+            margin-left: 5px;
+        }
+
+        .filter-bar {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+        }
+        .filter-btn {
+            padding: 8px 18px; border-radius: 30px; border: 2px solid var(--ghibli-pink);
+            background: white; color: #d6336c; font-weight: 700; cursor: pointer;
+            transition: 0.2s; font-size: 0.9rem;
+        }
+        .filter-btn.active { background: #d6336c; color: white; border-color: #d6336c; }
+
+        .stress-table {
+            width: 100%; border-collapse: collapse; margin-top: 10px;
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .stress-table th {
+            background: var(--ghibli-green); color: white; padding: 12px 8px;
+            font-weight: 700; text-align: left;
+        }
+        .stress-table td {
+            padding: 10px 8px; border-bottom: 1px solid #e0e0e0;
+        }
+
+        /* Practice */
+        .quiz-container {
+            background: #fef8e7; border-radius: 20px; padding: 20px;
+            border: 2px dashed var(--ghibli-green);
+        }
+        .quiz-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;
+        }
+        .quiz-progress {
+            font-weight: 700; color: var(--ghibli-dark-green);
+        }
+        .quiz-question-text {
+            font-size: 1.3rem; font-weight: 700; margin-bottom: 20px;
+        }
+        .quiz-word-options {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0;
+        }
+        .quiz-word-option {
+            background: #f0f7ea; padding: 15px; border-radius: 30px; text-align: center;
+            cursor: pointer; border: 2px solid transparent; transition: 0.2s;
+            font-weight: 600; font-size: 1.1rem;
+        }
+        .quiz-word-option:hover { background: var(--ghibli-sky); }
+        .quiz-word-option.selected {
+            border-color: var(--ghibli-dark-green); background: #c8e0b0;
+        }
+        .quiz-word-option.correct-highlight {
+            background: #9dc183; color: white; border-color: #4f7942;
+        }
+        .quiz-word-option.wrong-highlight {
+            background: #ffb7c5; color: #a00; border-color: #d6336c;
+        }
+        .explanation-box {
+            background: #fff9e0; padding: 15px; border-radius: 16px;
+            margin: 20px 0; border-left: 6px solid var(--ghibli-pink);
+        }
+        .action-buttons {
+            display: flex; gap: 15px; justify-content: center; margin-top: 20px;
+        }
+        .btn {
+            background: var(--ghibli-dark-green); color: white; border: none;
+            padding: 12px 28px; border-radius: 40px; font-weight: 700; font-size: 1rem;
+            cursor: pointer; transition: 0.2s; box-shadow: 0 4px 0 #2d4d28;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn:hover { background: var(--ghibli-leaf); transform: translateY(-2px); box-shadow: 0 6px 0 #2d4d28; }
+        .btn-secondary {
+            background: #6c757d; box-shadow: 0 4px 0 #4a4e52;
+        }
+        .btn-secondary:hover { background: #5a6268; }
+        .result-summary {
+            margin-top: 20px; background: white; border-radius: 16px; padding: 20px;
+            text-align: center;
+        }
+
+        .footer { margin-top: 30px; text-align: center; color: var(--ghibli-dark-green); font-size: 0.9rem; }
+
+        @media (max-width: 600px) {
+            .stress-table { font-size: 0.85rem; }
+            .quiz-word-options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <span>🌿</span> Khu Vườn Của Nga
+        </a>
+        <a href="index.html" class="back-link">← Quay lại Trang Chủ</a>
+    </div>
+</nav>
+
+<div class="main-wrapper">
+    <div class="page-header">
+        <h1>📢 Trọng Âm Tiếng Anh (Word Stress)</h1>
+        <p>Nền tảng để nói tiếng Anh tự nhiên và dễ hiểu</p>
+    </div>
+
+    <!-- Quy tắc cơ bản -->
+    <div class="section-card">
+        <div class="section-title">📚 Quy tắc trọng âm cơ bản</div>
+        <div class="rule-grid">
+            <div class="rule-item">
+                <h4>📖 Danh từ 2 âm tiết</h4>
+                <p>Nhấn âm <strong>thứ nhất</strong><br>
+                <span class="example"><span class="stress-highlight">ta</span>ble <span class="ipa-trans">/ˈteɪ.bəl/</span></span>
+                <span class="example"><span class="stress-highlight">win</span>dow <span class="ipa-trans">/ˈwɪn.dəʊ/</span></span>
+                <span class="example"><span class="stress-highlight">fam</span>i·ly <span class="ipa-trans">/ˈfæm.əl.i/</span></span>
+                </p>
+            </div>
+            <div class="rule-item">
+                <h4>🏃 Động từ 2 âm tiết</h4>
+                <p>Nhấn âm <strong>thứ hai</strong><br>
+                <span class="example">be<span class="stress-highlight">gin</span> <span class="ipa-trans">/bɪˈɡɪn/</span></span>
+                <span class="example">for<span class="stress-highlight">get</span> <span class="ipa-trans">/fəˈɡet/</span></span>
+                <span class="example">en<span class="stress-highlight">joy</span> <span class="ipa-trans">/ɪnˈdʒɔɪ/</span></span>
+                </p>
+            </div>
+            <div class="rule-item">
+                <h4>🎨 Tính từ 2 âm tiết</h4>
+                <p>Nhấn âm <strong>thứ nhất</strong><br>
+                <span class="example"><span class="stress-highlight">hap</span>py <span class="ipa-trans">/ˈhæp.i/</span></span>
+                <span class="example"><span class="stress-highlight">bus</span>y <span class="ipa-trans">/ˈbɪz.i/</span></span>
+                <span class="example"><span class="stress-highlight">ea</span>sy <span class="ipa-trans">/ˈiː.zi/</span></span>
+                </p>
+            </div>
+            <div class="rule-item">
+                <h4>🔤 Hậu tố đặc biệt</h4>
+                <p>-ic, -tion, -sion → nhấn trước hậu tố<br>
+                -ee, -eer, -ese, -ique → nhấn chính hậu tố</p>
+            </div>
+        </div>
+        <p style="margin-top:15px; font-style:italic;">💡 Lưu ý: Một số từ 2 âm tiết vừa là danh từ vừa là động từ thay đổi trọng âm (record, present, export...).</p>
+    </div>
+
+    <!-- Bảng tổng hợp chi tiết -->
+    <div class="section-card">
+        <div class="section-title">📋 Bảng tổng hợp quy tắc trọng âm</div>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="Động từ">Động từ</button>
+            <button class="filter-btn" data-filter="Danh từ">Danh từ</button>
+            <button class="filter-btn" data-filter="Tính từ">Tính từ</button>
+            <button class="filter-btn" data-filter="Đa dạng">Đa dạng</button>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="stress-table" id="stressRulesTable">
+                <thead>
+                    <tr><th>Loại từ</th><th>Âm tiết</th><th>Dấu hiệu</th><th>Vị trí trọng âm</th><th>Ví dụ</th></tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Luyện tập: Chọn từ khác trọng âm (từng câu) -->
+    <div class="section-card">
+        <div class="section-title">✏️ Luyện tập: Chọn từ có trọng âm khác</div>
+        <div id="quizArea" class="quiz-container">
+            <!-- Nội dung quiz sẽ được render động -->
+        </div>
+        <div id="quizSummary" class="result-summary" style="display:none;"></div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 - Khu Vườn Của Nga 🌸 | Học Thật - Thi Thật - Ứng Dụng Thật</p>
+    </div>
+</div>
+
+<script>
+    (function(){
+        // ---------- DỮ LIỆU QUY TẮC TRỌNG ÂM (từ Excel) ----------
+        const stressRules = [
+            { type: "Động từ", syllables: "2", sign: "Hầu hết động từ 2 âm tiết", position: "Âm tiết thứ hai", example: "Assist /əˈsɪst/", note: "Ngoại lệ: visit, reply, promise." },
+            { type: "Danh từ", syllables: "2", sign: "Hầu hết danh từ 2 âm tiết", position: "Âm tiết thứ nhất", example: "Mountain /ˈmaʊn.tən/", note: "Ngoại lệ: reply (nhấn âm 2)." },
+            { type: "Tính từ", syllables: "2", sign: "Hầu hết tính từ 2 âm tiết", position: "Âm tiết thứ nhất", example: "Handsome /ˈhæn.səm/", note: "" },
+            { type: "Đa dạng", syllables: "3 trở lên", sign: "-ic, -ics, -ian, -tion, -sion", position: "Âm liền kề trước hậu tố", example: "Musician /mjuˈzɪʃ.ən/", note: "Ngoại lệ: politics." },
+            { type: "Đa dạng", syllables: "3 trở lên", sign: "-ade, -ee, -ese, -eer, -eete, -oo, -oon, -aire, -ique", position: "Chính các hậu tố này", example: "Japanese /ˌdʒæp.əˈniːz/", note: "Trọng âm rơi vào chính âm tiết chứa hậu tố." },
+            { type: "Đa dạng", syllables: "3 trở lên", sign: "-al, -ful, -y", position: "Âm tiết thứ 3 từ dưới lên", example: "Critical /ˈkrɪt.ɪ.kəl/", note: "" },
+            { type: "Đa dạng", syllables: "Đa dạng", sign: "Tiền tố và hậu tố (không nhận trọng âm)", position: "Âm thứ 2 tính từ tiền tố/âm trước hậu tố", example: "Unhappy /ʌnˈhæp.i/", note: "" },
+            { type: "Đa dạng", syllables: "Đa dạng", sign: "-ever", position: "Chính âm tiết đó (-ever)", example: "However /haʊˈev.ər/", note: "" },
+            { type: "Danh từ ghép", syllables: "Đa dạng", sign: "Danh từ ghép", position: "Âm tiết đầu tiên", example: "Greenhouse /ˈɡriːn.haʊs/", note: "" },
+            { type: "Tính từ ghép", syllables: "Đa dạng", sign: "Tính từ ghép (thông thường)", position: "Âm tiết đầu tiên", example: "Long-term /ˈlɒŋ.tɜːm/", note: "" },
+            { type: "Tính từ ghép", syllables: "Đa dạng", sign: "Tính từ/Trạng từ + Động từ đuôi -ed", position: "Âm tiết thứ hai", example: "Well-dressed /ˌwelˈdrest/", note: "" },
+            { type: "Động từ ghép", syllables: "Đa dạng", sign: "Động từ gốc + tiền tố", position: "Theo vị trí của động từ gốc", example: "Understand /ˌʌn.dəˈstænd/", note: "" }
+        ];
+
+        // Render bảng
+        const tbody = document.getElementById('tableBody');
+        function renderTable(filter = 'all') {
+            const filtered = filter === 'all' ? stressRules : stressRules.filter(r => r.type === filter);
+            tbody.innerHTML = filtered.map(r => `
+                <tr>
+                    <td>${r.type}</td>
+                    <td>${r.syllables}</td>
+                    <td>${r.sign}</td>
+                    <td>${r.position}</td>
+                    <td>${r.example} ${r.note ? `<br><small>${r.note}</small>` : ''}</td>
+                </tr>
+            `).join('');
+        }
+        renderTable();
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderTable(btn.dataset.filter);
+            });
+        });
+
+        // ---------- DỮ LIỆU LUYỆN TẬP (10 câu) ----------
+        const quizQuestions = [
+            {
+                words: [
+                    { word: "table", stress: 1, ipa: "/ˈteɪ.bəl/" },
+                    { word: "window", stress: 1, ipa: "/ˈwɪn.dəʊ/" },
+                    { word: "begin", stress: 2, ipa: "/bɪˈɡɪn/" },
+                    { word: "family", stress: 1, ipa: "/ˈfæm.əl.i/" }
+                ],
+                answerIndex: 2,
+                explanation: "Các từ 'table', 'window', 'family' đều nhấn âm đầu. 'begin' là động từ 2 âm tiết nhấn âm hai."
+            },
+            {
+                words: [
+                    { word: "happy", stress: 1, ipa: "/ˈhæp.i/" },
+                    { word: "enjoy", stress: 2, ipa: "/ɪnˈdʒɔɪ/" },
+                    { word: "forget", stress: 2, ipa: "/fəˈɡet/" },
+                    { word: "assist", stress: 2, ipa: "/əˈsɪst/" }
+                ],
+                answerIndex: 0,
+                explanation: "'happy' là tính từ 2 âm tiết nhấn âm đầu. Các từ còn lại là động từ nhấn âm hai."
+            },
+            {
+                words: [
+                    { word: "mountain", stress: 1, ipa: "/ˈmaʊn.tən/" },
+                    { word: "handsome", stress: 1, ipa: "/ˈhæn.səm/" },
+                    { word: "record", stress: 2, ipa: "/rɪˈkɔːd/ (động từ)" },
+                    { word: "present", stress: 1, ipa: "/ˈprez.ənt/ (danh từ)" }
+                ],
+                answerIndex: 2,
+                explanation: "'record' ở đây được dùng như động từ nên nhấn âm hai, các từ còn lại nhấn âm đầu."
+            },
+            {
+                words: [
+                    { word: "music", stress: 1, ipa: "/ˈmjuː.zɪk/" },
+                    { word: "hotel", stress: 2, ipa: "/həʊˈtel/" },
+                    { word: "guitar", stress: 2, ipa: "/ɡɪˈtɑːr/" },
+                    { word: "police", stress: 2, ipa: "/pəˈliːs/" }
+                ],
+                answerIndex: 0,
+                explanation: "'music' nhấn âm đầu, các từ còn lại nhấn âm hai."
+            },
+            {
+                words: [
+                    { word: "children", stress: 1, ipa: "/ˈtʃɪl.drən/" },
+                    { word: "teacher", stress: 1, ipa: "/ˈtiː.tʃər/" },
+                    { word: "become", stress: 2, ipa: "/bɪˈkʌm/" },
+                    { word: "student", stress: 1, ipa: "/ˈstjuː.dənt/" }
+                ],
+                answerIndex: 2,
+                explanation: "'become' là động từ nhấn âm hai, các từ còn lại là danh từ nhấn âm đầu."
+            },
+            {
+                words: [
+                    { word: "open", stress: 1, ipa: "/ˈəʊ.pən/" },
+                    { word: "visit", stress: 1, ipa: "/ˈvɪz.ɪt/" },
+                    { word: "promise", stress: 1, ipa: "/ˈprɒm.ɪs/" },
+                    { word: "reply", stress: 2, ipa: "/rɪˈplaɪ/" }
+                ],
+                answerIndex: 3,
+                explanation: "'reply' là ngoại lệ, nhấn âm hai dù là động từ 2 âm tiết. Các từ còn lại nhấn âm đầu."
+            },
+            {
+                words: [
+                    { word: "beautiful", stress: 1, ipa: "/ˈbjuː.tɪ.fəl/" },
+                    { word: "important", stress: 2, ipa: "/ɪmˈpɔː.tənt/" },
+                    { word: "expensive", stress: 2, ipa: "/ɪkˈspen.sɪv/" },
+                    { word: "dangerous", stress: 1, ipa: "/ˈdeɪn.dʒər.əs/" }
+                ],
+                answerIndex: 0,
+                explanation: "'beautiful' nhấn âm đầu (do hậu tố -ful không ảnh hưởng), các từ còn lại nhấn âm hai."
+            },
+            {
+                words: [
+                    { word: "television", stress: 1, ipa: "/ˈtel.ɪ.vɪʒ.ən/" },
+                    { word: "information", stress: 3, ipa: "/ˌɪn.fəˈmeɪ.ʃən/" },
+                    { word: "education", stress: 3, ipa: "/ˌedʒ.uˈkeɪ.ʃən/" },
+                    { word: "population", stress: 3, ipa: "/ˌpɒp.jəˈleɪ.ʃən/" }
+                ],
+                answerIndex: 0,
+                explanation: "'television' nhấn âm đầu (ngoại lệ), các từ đuôi -tion nhấn trước hậu tố (âm 3)."
+            },
+            {
+                words: [
+                    { word: "bedroom", stress: 1, ipa: "/ˈbed.ruːm/" },
+                    { word: "blackboard", stress: 1, ipa: "/ˈblæk.bɔːd/" },
+                    { word: "understand", stress: 3, ipa: "/ˌʌn.dəˈstænd/" },
+                    { word: "notebook", stress: 1, ipa: "/ˈnəʊt.bʊk/" }
+                ],
+                answerIndex: 2,
+                explanation: "'understand' là động từ ghép, giữ trọng âm của 'stand' (âm 3). Các từ còn lại là danh từ ghép nhấn âm đầu."
+            },
+            {
+                words: [
+                    { word: "elephant", stress: 1, ipa: "/ˈel.ɪ.fənt/" },
+                    { word: "computer", stress: 2, ipa: "/kəmˈpjuː.tər/" },
+                    { word: "banana", stress: 2, ipa: "/bəˈnɑː.nə/" },
+                    { word: "tomorrow", stress: 2, ipa: "/təˈmɒr.əʊ/" }
+                ],
+                answerIndex: 0,
+                explanation: "'elephant' nhấn âm đầu, các từ còn lại nhấn âm hai."
+            }
+        ];
+
+        const quizArea = document.getElementById('quizArea');
+        const summaryDiv = document.getElementById('quizSummary');
+        
+        let currentIndex = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let quizCompleted = false;
+
+        function renderQuestion(index) {
+            if (index >= quizQuestions.length) {
+                showSummary();
+                return;
+            }
+            const q = quizQuestions[index];
+            let html = `
+                <div class="quiz-header">
+                    <span class="quiz-progress">Câu ${index+1} / ${quizQuestions.length}</span>
+                </div>
+                <div class="quiz-question-text">Chọn từ có trọng âm khác với các từ còn lại:</div>
+                <div class="quiz-word-options" id="optionsContainer">
+            `;
+            q.words.forEach((w, wIdx) => {
+                html += `<div class="quiz-word-option" data-windex="${wIdx}">${w.word}</div>`;
+            });
+            html += `</div>`;
+            html += `<div id="explanationArea" class="explanation-box" style="display:none;"></div>`;
+            html += `<div class="action-buttons">
+                <button class="btn" id="checkAnswerBtn" disabled>Kiểm tra</button>
+                <button class="btn btn-secondary" id="nextQuestionBtn" style="display:none;">Câu tiếp theo →</button>
+            </div>`;
+            quizArea.innerHTML = html;
+
+            const options = document.querySelectorAll('.quiz-word-option');
+            const checkBtn = document.getElementById('checkAnswerBtn');
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            const expDiv = document.getElementById('explanationArea');
+
+            let selectedIndex = userAnswers[index];
+
+            options.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    if (quizCompleted) return;
+                    options.forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    selectedIndex = parseInt(opt.dataset.windex);
+                    checkBtn.disabled = false;
+                });
+            });
+
+            checkBtn.addEventListener('click', () => {
+                if (selectedIndex === null) return;
+                userAnswers[index] = selectedIndex;
+                const isCorrect = (selectedIndex === q.answerIndex);
+                
+                // Highlight đáp án
+                options.forEach((opt, idx) => {
+                    opt.style.pointerEvents = 'none';
+                    if (idx === q.answerIndex) {
+                        opt.classList.add('correct-highlight');
+                    } else if (idx === selectedIndex && !isCorrect) {
+                        opt.classList.add('wrong-highlight');
+                    }
+                });
+
+                // Hiển thị giải thích
+                let expText = `<strong>Kết quả:</strong> ${isCorrect ? '✅ Chính xác!' : '❌ Chưa đúng.'}<br>`;
+                expText += `<strong>Giải thích:</strong> `;
+                q.words.forEach((w, i) => {
+                    expText += `<br>• ${w.word} ${w.ipa} - nhấn âm ${w.stress}`;
+                    if (i === q.answerIndex) expText += ` (đáp án đúng)`;
+                });
+                expText += `<br><br>${q.explanation}`;
+                expDiv.innerHTML = expText;
+                expDiv.style.display = 'block';
+
+                checkBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-flex';
+            });
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex++;
+                if (currentIndex < quizQuestions.length) {
+                    renderQuestion(currentIndex);
+                } else {
+                    showSummary();
+                }
+            });
+
+            // Nếu đã có đáp án trước đó (do quay lại) thì tự động hiển thị kết quả
+            if (selectedIndex !== null) {
+                // Giả lập click vào option đã chọn
+                const selectedOpt = document.querySelector(`.quiz-word-option[data-windex="${selectedIndex}"]`);
+                if (selectedOpt) {
+                    selectedOpt.classList.add('selected');
+                    // Tự động kích hoạt kiểm tra
+                    setTimeout(() => checkBtn.click(), 50);
+                }
+            }
+        }
+
+        function showSummary() {
+            quizCompleted = true;
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === quizQuestions[idx].answerIndex) correctCount++;
+            });
+            quizArea.style.display = 'none';
+            summaryDiv.style.display = 'block';
+            summaryDiv.innerHTML = `
+                <h2 style="color: var(--ghibli-dark-green);">🎉 Kết quả luyện tập</h2>
+                <p style="font-size: 1.5rem; margin: 15px 0;">${correctCount} / ${quizQuestions.length} câu đúng</p>
+                <p>${correctCount === quizQuestions.length ? '🌟 Xuất sắc! Bạn nắm rất vững trọng âm.' : 'Hãy xem lại phần giải thích để hiểu rõ hơn nhé.'}</p>
+                <button class="btn" id="restartQuizBtn" style="margin-top:20px;">🔄 Làm lại từ đầu</button>
+            `;
+            document.getElementById('restartQuizBtn').addEventListener('click', () => {
+                currentIndex = 0;
+                userAnswers = new Array(quizQuestions.length).fill(null);
+                quizCompleted = false;
+                quizArea.style.display = 'block';
+                summaryDiv.style.display = 'none';
+                renderQuestion(0);
+            });
+        }
+
+        // Khởi động
+        renderQuestion(0);
+    })();
+</script>
+</body>
+</html>

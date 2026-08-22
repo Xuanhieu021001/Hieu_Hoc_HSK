@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Phiên Âm IPA - Khu Vườn Của Nga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ghibli-green: #9dc183;
+            --ghibli-dark-green: #4f7942;
+            --ghibli-sky: #d0f0f7;
+            --ghibli-wood: #8b5a2b;
+            --ghibli-leaf: #7fb069;
+            --ghibli-pink: #ffb7c5;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 35px rgba(79, 121, 66, 0.2);
+        }
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: var(--ghibli-sky);
+            background-image: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0.3)), url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-attachment: fixed;
+            color: #333; display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh;
+        }
+        .navbar {
+            position: sticky; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-bottom: 3px solid var(--ghibli-green);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo { 
+            font-family: 'Nunito', sans-serif; font-size: 1.8rem; font-weight: 800; 
+            color: var(--ghibli-dark-green); cursor: pointer; display: flex; align-items: center; gap: 10px;
+            text-decoration: none;
+        }
+        .logo:hover { transform: scale(1.02); }
+        .back-link {
+            color: var(--ghibli-dark-green); font-weight: 700; text-decoration: none;
+            padding: 10px 20px; border-radius: 25px; background: var(--ghibli-sky);
+            transition: 0.3s;
+        }
+        .back-link:hover { background: var(--ghibli-green); color: white; }
+
+        .main-wrapper { width: 100%; max-width: 1200px; padding: 30px 20px; box-sizing: border-box; }
+        .page-header {
+            text-align: center; margin-bottom: 30px;
+            background: var(--glass-bg); backdrop-filter: blur(10px);
+            padding: 30px; border-radius: 30px; border: 2px solid white;
+        }
+        .page-header h1 { color: var(--ghibli-dark-green); font-family: 'Nunito', sans-serif; font-size: 2.5rem; margin: 0 0 10px; }
+        .page-header p { color: #555; font-size: 1.2rem; margin: 0; }
+
+        .filter-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
+        .filter-btn { padding: 10px 24px; border-radius: 30px; border: 2px solid var(--ghibli-pink); background: white; color: #d6336c; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+        .filter-btn.active { background: #d6336c; color: white; border-color: #d6336c; }
+        .search-wrapper { position: relative; width: 100%; max-width: 500px; margin: 0 auto 30px; }
+        #searchInput { width: 100%; padding: 16px 20px 16px 50px; border-radius: 30px; border: 2px solid var(--ghibli-green); outline: none; font-family: 'Quicksand'; font-size: 1.1rem; background: white; }
+        .search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; }
+
+        .ipa-grid { display: flex; flex-direction: column; gap: 20px; }
+        .ipa-card {
+            background: white; border-radius: 24px; padding: 24px;
+            box-shadow: var(--shadow); border-left: 8px solid var(--ghibli-pink);
+            display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: start;
+            transition: 0.3s;
+        }
+        @media (max-width: 600px) { .ipa-card { grid-template-columns: 1fr; } }
+        .ipa-symbol { font-size: 3.5rem; font-weight: 800; color: var(--ghibli-dark-green); text-align: center; line-height: 1.2; }
+        .ipa-type { font-size: 1rem; font-weight: 700; color: #d6336c; background: #fff0f3; display: inline-block; padding: 4px 12px; border-radius: 20px; margin-top: 8px; }
+        .ipa-details { display: flex; flex-direction: column; gap: 8px; }
+        .ipa-desc { font-weight: 700; color: #333; font-size: 1.1rem; }
+        .ipa-mouth { color: #555; font-style: italic; margin-bottom: 5px; }
+        .ipa-examples { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; align-items: center; }
+        .example-word { background: var(--ghibli-sky); padding: 6px 14px; border-radius: 25px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+        .example-phrase { background: #f0f7ea; padding: 6px 14px; border-radius: 25px; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; }
+        .speaker-btn {
+            background: none; border: none; cursor: pointer; font-size: 1.2rem;
+            padding: 2px 6px; border-radius: 50%; transition: 0.2s;
+            color: var(--ghibli-dark-green);
+        }
+        .speaker-btn:hover { background: rgba(0,0,0,0.1); transform: scale(1.1); }
+        .footer { margin-top: 50px; text-align: center; color: var(--ghibli-dark-green); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <span>🌿</span> Khu Vườn Của Nga
+        </a>
+        <a href="index.html" class="back-link">← Quay lại Trang Chủ</a>
+    </div>
+</nav>
+
+<div class="main-wrapper">
+    <div class="page-header">
+        <h1>🔊 Bảng Phiên Âm IPA</h1>
+        <p>44 âm cơ bản trong tiếng Anh – Mô tả chi tiết, ví dụ và phát âm</p>
+    </div>
+
+    <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">Tất cả</button>
+        <button class="filter-btn" data-filter="Nguyên âm đơn">Nguyên âm đơn</button>
+        <button class="filter-btn" data-filter="Nguyên âm đôi">Nguyên âm đôi</button>
+        <button class="filter-btn" data-filter="Phụ âm">Phụ âm</button>
+    </div>
+
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="Tìm kiếm âm, từ ví dụ...">
+        <div class="search-icon">🔍</div>
+    </div>
+
+    <div id="ipaList" class="ipa-grid"></div>
+
+    <div class="footer">
+        <p>© 2026 - Khu Vườn Của Nga 🌸 | Học Thật - Thi Thật - Ứng Dụng Thật</p>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- DỮ LIỆU IPA (đầy đủ từ Excel) ----------
+        const ipaData = [
+            {stt:1, ipa:"/i:/", type:"Nguyên âm đơn", desc:"Âm i dài, kéo dài âm “i”, âm phát từ trong khoang miệng chứ không thổi hơi ra.", mouth:"Môi mở rộng hai bên như đang mỉm cười, lưỡi nâng cao lên.", ex:["sea /siː/","green /ɡriːn/","teacher /ˈtiːtʃər/"], phrase:"Green tea /gri:n ti:/ — I drink green tea."},
+            {stt:2, ipa:"/ɪ/", type:"Nguyên âm đơn", desc:"Âm i ngắn, phát âm giống âm “i” của tiếng Việt nhưng ngắn hơn, bật nhanh.", mouth:"Môi hơi mở , lưỡi hạ thấp.", ex:["sit /sɪt/","big /bɪɡ/","milk /mɪlk/"], phrase:"Pink pig /ˌpɪŋk 'pɪg/ — a pink pig"},
+            {stt:3, ipa:"/e/", type:"Nguyên âm đơn", desc:"Tương tự âm e tiếng Việt nhưng cách phát âm ngắn hơn.", mouth:"Môi mở rộng sang hai bên rộng hơn so với âm /ɪ/, lưỡi hạ thấp hơn âm /ɪ/.", ex:["pen /pen/","bed /bed/","ten /ten/"], phrase:"Red pen /red pen/ — A red pen."},
+            {stt:4, ipa:"/ɑ:/", type:"Nguyên âm đơn", desc:"Âm a đọc kéo dài, âm phát ra từ khoang miệng.", mouth:"Môi mở rộng, lưỡi hạ thấp.", ex:["car /kɑː/","far /fɑː/","star /stɑː/"], phrase:"Car park /kɑː pɑːk/ — Park the car."},
+            {stt:5, ipa:"/ʌ/", type:"Nguyên âm đơn", desc:"Âm lai giữa ă và ơ, phát âm phải bật hơi ra.", mouth:"Miệng thu hẹp lại, lưỡi hơi nâng lên cao.", ex:["cup /kʌp/","sun /sʌn/","bus /bʌs/"], phrase:"Sun light /sʌn laɪt/ — I see sun light."},
+            {stt:6, ipa:"/æ/", type:"Nguyên âm đơn", desc:"Âm a bẹt, hơi giống âm a và e, âm có cảm giác bị nén xuống.", mouth:"Miệng mở rộng, môi dưới hạ thấp, lưỡi hạ rất thấp.", ex:["cat /kæt/","bag /bæg/","apple /'æpəl/"], phrase:"Fat cat /fæt kæt/ — A fat cat."},
+            {stt:7, ipa:"/ɜ:/", type:"Nguyên âm đơn", desc:"Âm ơ dài, cong lưỡi lên, phát âm từ trong khoang miệng.", mouth:"Môi hơi mở rộng, lưỡi cong lên chạm vào vòm miệng khi kết thúc âm.", ex:["bird /bɜːd/","girl /gɜːl/","work /wɜːk/"], phrase:"Small bird /smɔːl bɜːd/ — A small bird."},
+            {stt:8, ipa:"/ə/", type:"Nguyên âm đơn", desc:"Âm ơ ngắn, phát như âm ơ tiếng Việt nhưng ngắn và nhẹ hơn.", mouth:"Môi hơi mở rộng, lưỡi thả lỏng.", ex:["teacher /'tiːtʃər/","about /ə'baʊt/","banana /bə'nɑ:nə/"], phrase:"Mother /'mʌðə/ — a teacher."},
+            {stt:9, ipa:"/ɒ/", type:"Nguyên âm đơn", desc:"Âm o ngắn, tương tự âm o tiếng Việt nhưng phát âm ngắn hơn.", mouth:"Môi hơi tròn, lưỡi hạ thấp.", ex:["dog /dɒg/","box /bɒks/","hot /hɒt/"], phrase:"Hot dog /hɒt dɒg/ — I like hot dog."},
+            {stt:10, ipa:"/ɔ:/", type:"Nguyên âm đơn", desc:"Phát âm như âm o tiếng Việt nhưng rồi cong lưỡi lên.", mouth:"Tròn môi, lưỡi cong lên chạm vào vòm miệng khi kết thúc âm.", ex:["ball /bɔːl/","door /dɔːr/","fork /fɔːrk/"], phrase:"Small ball /smɔːl bɔːl/ — A small ball."},
+            {stt:11, ipa:"/ʊ/", type:"Nguyên âm đơn", desc:"Âm u ngắn, khá giống âm ư tiếng Việt, đẩy hơi rất ngắn từ cổ họng.", mouth:"Môi hơi tròn, lưỡi hạ thấp.", ex:["foot /fʊt/","book /bʊk/","cook /kʊk/"], phrase:"Good book /gʊd bʊk/ — A good book."},
+            {stt:12, ipa:"/u:/", type:"Nguyên âm đơn", desc:"Âm u dài, âm phát ra từ khoang miệng nhưng không thổi hơi ra.", mouth:"Môi tròn, lưỡi nâng cao lên.", ex:["moon /muːn/","food /fuːd/","spoon /spuːn/"], phrase:"School bus /sku:l bʌs/ — Go to school."},
+            {stt:13, ipa:"/eɪ/", type:"Nguyên âm đôi", desc:"Phát âm bằng cách đọc âm /e/ rồi chuyển dần sang âm /ɪ/.", mouth:"Môi dẹt dần sang hai bên, lưỡi hướng dần lên trên.", ex:["cake /keɪk/","rain /reɪn/","day /deɪ/"], phrase:"Rainy day — /ˈreɪni deɪ/"},
+            {stt:14, ipa:"/aɪ/", type:"Nguyên âm đôi", desc:"Phát âm bằng cách đọc âm /ɑ:/ rồi chuyển dần sang âm /ɪ/.", mouth:"Môi dẹt dần sang hai bên, lưỡi nâng lên và hơi đẩy về trước.", ex:["bike /baɪk/","kite /kaɪt/","five /faɪv/"], phrase:"White rice — /waɪt raɪs/"},
+            {stt:15, ipa:"/ɔɪ/", type:"Nguyên âm đôi", desc:"Phát âm bằng cách đọc âm /ɔ:/ rồi chuyển dần sang âm /ɪ/.", mouth:"Môi dẹt dần sang hai bên, lưỡi nâng lên và đẩy về phía trước.", ex:["boy /bɔɪ/","toy /tɔɪ/","coin /kɔɪn/"], phrase:"Toy box — /tɔɪ bɒks/"},
+            {stt:16, ipa:"/ɪə/", type:"Nguyên âm đôi", desc:"Phát âm chuyển từ âm /ʊ/ rồi dần sang âm /ə/.", mouth:"Môi mở rộng dần, lưỡi đẩy dần ra về phía trước.", ex:["near /nɪə(r)/","beer /bɪə(r)/","ear /ɪə(r)/"], phrase:"Near here — /nɪə hɪə/"},
+            {stt:17, ipa:"/eə/", type:"Nguyên âm đôi", desc:"Phát âm bằng cách đọc âm /e/ rồi chuyển dần sang âm /ə/.", mouth:"Môi hơi thu hẹp, lưỡi thụt dần về phía sau.", ex:["hair /heə(r)/","chair /tʃeə(r)/","care /keə(r)/"], phrase:"Long hair — /lɒŋ heə/"},
+            {stt:18, ipa:"/ʊə/", type:"Nguyên âm đôi", desc:"Đọc như uo, chuyển từ âm sau /ʊ/ sang âm giữa /ə/.", mouth:"Môi bắt đầu tròn hướng ra ngoài, sau đó miệng hơi mở ra.", ex:["pure /pjʊə(r)/","cure /kjʊə(r)/","tour /tʊə(r)/"], phrase:"Sure — /ʃʊə/ — I am sure."},
+            {stt:19, ipa:"/aʊ/", type:"Nguyên âm đôi", desc:"Phát âm bằng cách đọc âm /ɑ:/ rồi chuyển dần sang âm /ʊ/.", mouth:"Môi tròn dần, lưỡi hơi thụt về phía sau.", ex:["house /haʊs/","out /aʊt/","now /naʊ/"], phrase:"Brown cow — /braʊn kaʊ/"},
+            {stt:20, ipa:"/əʊ/", type:"Nguyên âm đôi", desc:"Phát âm bằng cách đọc âm /ə/ rồi chuyển dần sang âm /ʊ/.", mouth:"Môi từ hơi mở đến hơi tròn, lưỡi lùi dần về phía sau.", ex:["old /əʊld/","go /ɡəʊ/","cold /kəʊld/"], phrase:"Old phone — /əʊld fəʊn/"},
+            // Phụ âm
+            {stt:21, ipa:"/p/", type:"Phụ âm", desc:"Đọc gần giống âm P tiếng Việt, hai môi chặn không khí rồi bật ra.", mouth:"Hai môi chạm nhau.", ex:["pen /pen/","pig /pɪɡ/","pack /pæk/"], phrase:"Cap /kæp/ — Map /mæp/"},
+            {stt:22, ipa:"/b/", type:"Phụ âm", desc:"Đọc tương tự âm B tiếng Việt, hai môi chặn khí rồi bật ra.", mouth:"Hai môi chạm nhau.", ex:["ben /ben/","big /bɪɡ/","back /bæk/"], phrase:"Job /dʒɒb/ — Lab /læb/"},
+            {stt:23, ipa:"/t/", type:"Phụ âm", desc:"Đọc giống âm T tiếng Việt nhưng bật hơi mạnh hơn.", mouth:"Đầu lưỡi dưới nướu, bật ra chạm răng cửa dưới.", ex:["two /tuː/","ten /ten/","tie /taɪ/"], phrase:"Cat /kæt/ — Hat /hæt/"},
+            {stt:24, ipa:"/d/", type:"Phụ âm", desc:"Phát âm giống âm /d/ tiếng Việt nhưng bật hơi mạnh hơn.", mouth:"Đầu lưỡi dưới nướu, bật ra chạm răng cửa dưới.", ex:["do /duː/","den /den/","die /daɪ/"], phrase:"Bad /bæd/ — Bed /bed/"},
+            {stt:25, ipa:"/k/", type:"Phụ âm", desc:"Bật hơi mạnh bằng cách nâng phần sau của lưỡi chạm ngạc mềm.", mouth:"Phần sau lưỡi chạm ngạc mềm.", ex:["key /kiː/","kitchen /ˈkɪtʃɪn/","keep /kiːp/"], phrase:"Duck /dʌk/ — Back /bæk/"},
+            {stt:26, ipa:"/g/", type:"Phụ âm", desc:"Phát âm như âm G của tiếng Việt.", mouth:"Phần sau lưỡi chạm ngạc mềm.", ex:["go /ɡəʊ/","gate /ɡeɪt/","girl /ɡɜːl/"], phrase:"Dog /dɒɡ/ — Bag /bæɡ/"},
+            {stt:27, ipa:"/t∫/", type:"Phụ âm", desc:"Cách đọc tương tự âm CH, môi hơi tròn chu ra phía trước.", mouth:"Môi tròn chu ra, lưỡi thẳng chạm hàm dưới.", ex:["chair /tʃeə/","child /tʃaɪld/","check /tʃek/"], phrase:"Watch /wɒtʃ/ — Match /mætʃ/"},
+            {stt:28, ipa:"/dʒ/", type:"Phụ âm", desc:"Phát âm giống âm /t∫/ nhưng có rung dây thanh quản.", mouth:"Môi tròn chu ra, lưỡi thẳng chạm hàm dưới.", ex:["job /dʒɒb/","jump /dʒʌmp/","juice /dʒuːs/"], phrase:"Age /eɪdʒ/ — Page /peɪdʒ/"},
+            {stt:29, ipa:"/f/", type:"Phụ âm", desc:"Đọc âm tương tự PH trong tiếng Việt.", mouth:"Hàm trên chạm nhẹ vào môi dưới.", ex:["fan /fæn/","fish /fɪʃ/","food /fuːd/"], phrase:"Leaf /liːf/ — Coffee /ˈkɒfi/"},
+            {stt:30, ipa:"/v/", type:"Phụ âm", desc:"Đọc như âm V trong tiếng Việt.", mouth:"Hàm trên chạm nhẹ vào môi dưới.", ex:["van /væn/","vote /vəʊt/","visit /ˈvɪzɪt/"], phrase:"Five /faɪv/ — Love /lʌv/"},
+            {stt:31, ipa:"/θ/", type:"Phụ âm", desc:"Đặt đầu lưỡi ở giữa hai hàm răng, luồng khí thoát ra giữa lưỡi và răng.", mouth:"Đầu lưỡi giữa hai hàm răng.", ex:["thin /θɪn/","three /θriː/","think /θɪŋk/"], phrase:"Bath /bɑːθ/ — Mouth /maʊθ/"},
+            {stt:32, ipa:"/ð/", type:"Phụ âm", desc:"Đặt đầu lưỡi ở giữa hai hàm răng, luồng khí thoát ra giữa lưỡi và răng.", mouth:"Đầu lưỡi giữa hai hàm răng.", ex:["this /ðɪs/","that /ðæt/","they /ðeɪ/"], phrase:"Mother /ˈmʌðə/ — Weather /ˈweðə/"},
+            {stt:33, ipa:"/s/", type:"Phụ âm", desc:"Lưỡi đặt nhẹ lên hàm trên, khí thoát từ giữa mặt lưỡi và lợi.", mouth:"Lưỡi đặt nhẹ lên hàm trên.", ex:["sun /sʌn/","bus /bʌs/","class /klɑːs/"], phrase:"The sun is hot."},
+            {stt:34, ipa:"/z/", type:"Phụ âm", desc:"Lưỡi đặt nhẹ lên hàm trên, khí thoát từ giữa mặt lưỡi và lợi.", mouth:"Lưỡi đặt nhẹ lên hàm trên.", ex:["zoo /zuː/","nose /nəʊz/","easy /ˈiːzi/"], phrase:"Go to the zoo."},
+            {stt:35, ipa:"/∫/", type:"Phụ âm", desc:"Môi chu ra, tròn môi, mặt lưỡi chạm lợi hàm trên.", mouth:"Môi chu ra tròn, mặt lưỡi chạm lợi hàm trên.", ex:["show /ʃəʊ/","fish /fɪʃ/","shop /ʃɒp/"], phrase:"It is show time."},
+            {stt:36, ipa:"/ʒ/", type:"Phụ âm", desc:"Môi chu ra, tròn môi, mặt lưỡi chạm lợi hàm trên.", mouth:"Môi chu ra tròn, mặt lưỡi chạm lợi hàm trên.", ex:["television /ˈtelɪvɪʒn/","pleasure /ˈpleʒə/","garage /ˈɡærɑːʒ/"], phrase:"Watch television."},
+            {stt:37, ipa:"/l/", type:"Phụ âm", desc:"Cong lưỡi từ từ chạm răng hàm trên.", mouth:"Đầu lưỡi cong chạm nướu hàm trên.", ex:["lamp /læmp/","love /lʌv/","leaf /liːf/"], phrase:"Ball /bɔːl/ — Tall /tɔːl/"},
+            {stt:38, ipa:"/r/", type:"Phụ âm", desc:"Cong lưỡi vào trong, môi tròn chu về phía trước, sau đó lưỡi thả lỏng.", mouth:"Lưỡi cong vào trong chạm ngạc cứng.", ex:["rice /raɪs/","rain /reɪn/","red /red/"], phrase:"I eat white rice."},
+            {stt:39, ipa:"/w/", type:"Phụ âm", desc:"Môi tròn chu về trước, khi khí phát ra thì môi mở rộng.", mouth:"Môi tròn chu về trước.", ex:["watch /wɒtʃ/","wait /weɪt/","water /ˈwɔːtə/"], phrase:"I watch a movie."},
+            {stt:40, ipa:"/j/", type:"Phụ âm", desc:"Nâng phần trước lưỡi lên gần ngạc cứng, đẩy khí thoát ra nhưng không ma sát.", mouth:"Phần trước lưỡi nâng gần ngạc cứng.", ex:["yes /jes/","you /juː/","yellow /ˈjeləʊ/"], phrase:"Yes, I am."},
+            {stt:41, ipa:"/m/", type:"Phụ âm", desc:"Đọc giống âm M trong tiếng Việt, hai môi ngậm lại, khí thoát ra bằng mũi.", mouth:"Hai môi ngậm lại.", ex:["man /mæn/","moon /muːn/","milk /mɪlk/"], phrase:"Home /həʊm/ — Swim /swɪm/"},
+            {stt:42, ipa:"/n/", type:"Phụ âm", desc:"Đọc như âm N, đầu lưỡi chạm lợi hàm trên, khí phát ra từ mũi.", mouth:"Môi hé, đầu lưỡi chạm lợi hàm trên.", ex:["name /neɪm/","no /nəʊ/","nose /nəʊz/"], phrase:"Sun /sʌn/ — Ten /ten/"},
+            {stt:43, ipa:"/ŋ/", type:"Phụ âm", desc:"Chặn khí ở lưỡi, phần sau lưỡi nâng lên chạm ngạc mềm, khí phát ra từ mũi.", mouth:"Phần sau lưỡi chạm ngạc mềm.", ex:["sing /sɪŋ/","song /sɒŋ/","long /lɒŋ/"], phrase:"She can sing."},
+            {stt:44, ipa:"/h/", type:"Phụ âm", desc:"Đọc như âm H tiếng Việt, khí thoát ra tự do.", mouth:"Môi hé nửa, lưỡi hạ thấp.", ex:["hat /hæt/","hot /hɒt/","house /haʊs/"], phrase:"Help me, please."}
+        ];
+
+        const ipaListEl = document.getElementById('ipaList');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+
+        let currentFilter = 'all';
+
+        // Hàm tạo HTML cho một thẻ IPA
+        function renderCard(item) {
+            const examplesHtml = item.ex.map(e => {
+                const word = e.split(' /')[0].trim();
+                return `<span class="example-word">${e} <button class="speaker-btn" data-text="${word}">🔊</button></span>`;
+            }).join('');
+            const phraseWord = item.phrase.split(' /')[0].split(' — ')[0].trim();
+            return `
+                <div class="ipa-card" data-type="${item.type}">
+                    <div style="text-align:center;">
+                        <div class="ipa-symbol">${item.ipa}</div>
+                        <div class="ipa-type">${item.type}</div>
+                    </div>
+                    <div class="ipa-details">
+                        <div class="ipa-desc">${item.desc}</div>
+                        <div class="ipa-mouth">👄 ${item.mouth}</div>
+                        <div class="ipa-examples">${examplesHtml}</div>
+                        <div class="example-phrase">💬 ${item.phrase} <button class="speaker-btn" data-text="${phraseWord}">🔊</button></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderList(filterType, searchTerm = '') {
+            let filtered = ipaData.filter(item => filterType === 'all' || item.type === filterType);
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(item => 
+                    item.ipa.toLowerCase().includes(term) ||
+                    item.desc.toLowerCase().includes(term) ||
+                    item.ex.some(e => e.toLowerCase().includes(term)) ||
+                    item.phrase.toLowerCase().includes(term)
+                );
+            }
+            ipaListEl.innerHTML = filtered.map(renderCard).join('');
+            attachSpeakerEvents();
+        }
+
+        // Gắn sự kiện click cho nút loa
+        function attachSpeakerEvents() {
+            document.querySelectorAll('.speaker-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const text = btn.dataset.text;
+                    if (text) {
+                        const utterance = new SpeechSynthesisUtterance(text);
+                        utterance.lang = 'en-US';
+                        utterance.rate = 0.9;
+                        window.speechSynthesis.cancel(); // Tránh chồng chéo
+                        window.speechSynthesis.speak(utterance);
+                    }
+                });
+            });
+        }
+
+        // Lọc
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderList(currentFilter, searchInput.value.trim());
+            });
+        });
+
+        // Tìm kiếm
+        searchInput.addEventListener('input', (e) => {
+            renderList(currentFilter, e.target.value.trim());
+        });
+
+        // Khởi tạo
+        renderList('all');
+
+        // Fallback cho trình duyệt không hỗ trợ speechSynthesis
+        if (!('speechSynthesis' in window)) {
+            document.querySelectorAll('.speaker-btn').forEach(btn => btn.style.display = 'none');
+            console.warn('Trình duyệt không hỗ trợ Web Speech API');
+        }
+    })();
+</script>
+</body>
+</html>

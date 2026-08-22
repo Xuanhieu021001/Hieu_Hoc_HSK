@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Nga Học HSK – Luyện Tập HSK1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@600;700;800;900&family=Varela+Round&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #8cb874; --dgreen: #4f7942; --leaf: #7fb069;
+      --sky: #e8f4f2; --wood: #8b5a2b;
+      --surface: rgba(255,255,255,0.95); --surface2: rgba(255,255,255,0.7);
+      --text: #3d4a3d; --muted: #6b7f6b; --border: rgba(140,184,116,0.3);
+      --shadow: 0 8px 30px rgba(0,0,0,0.06);
+      --cbg: #eaf5e1; --cborder: #7fb069; --ctext: #2d6a1f;
+      --wbg: #ffebee; --wborder: #e53935; --wtext: #b71c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100dvh; overflow: hidden; }
+    body {
+      font-family: 'Quicksand', 'Nunito', sans-serif; color: var(--text);
+      background: var(--sky);
+      background-image: linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(255,255,255,0.2)),
+        url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1350&q=80');
+      background-size: cover; background-attachment: fixed; background-position: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    
+    /* Hiệu ứng lá rơi */
+    #leaves { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .leaf { position: absolute; top: -10%; pointer-events: none; user-select: none; animation: fall linear infinite, sway ease-in-out infinite alternate; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1)); }
+    @keyframes fall { 0% { top: -10%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
+    @keyframes sway { 0% { transform: translateX(0) rotate(0); } 100% { transform: translateX(30px) rotate(35deg); } }
+
+    /* Navbar */
+    .navbar { position: sticky; top: 0; width: 100%; z-index: 1000; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 3px solid var(--green); flex-shrink: 0; }
+    .nav-container { max-width: 1250px; margin: 0 auto; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .logo { font-family: 'Nunito', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--dgreen); text-decoration: none; display: flex; align-items: center; gap: 7px; cursor: pointer; }
+    .mode-tabs { display: flex; gap: 4px; background: rgba(0,0,0,0.04); padding: 5px; border-radius: 20px; }
+    .tab-btn { padding: 7px 16px; border-radius: 15px; border: none; cursor: pointer; font-weight: 700; font-family: 'Quicksand', sans-serif; font-size: 0.85rem; background: transparent; color: var(--muted); transition: .3s; display: flex; align-items: center; gap: 5px; }
+    .tab-btn.active { background: var(--dgreen); color: white; box-shadow: 0 3px 10px rgba(79,121,66,0.3); }
+
+    /* Layout Chính */
+    .game-wrapper { width: 98%; max-width: 1250px; margin: 10px auto; z-index: 10; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+    
+    /* Dashboard */
+    .game-dashboard { background: var(--surface); border-radius: 20px; border: 2px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(10px); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-shrink: 0; flex-wrap: wrap; }
+    .dash-progress { flex: 1; min-width: 180px; }
+    .progress-header { display: flex; justify-content: space-between; font-weight: 700; color: var(--dgreen); font-size: 0.9rem; margin-bottom: 6px; }
+    .pbar { width: 100%; height: 12px; background: var(--border); border-radius: 12px; overflow: hidden; }
+    .pfill { height: 100%; background: linear-gradient(90deg, var(--leaf), var(--green)); width: 0%; border-radius: 12px; transition: width .5s ease; }
+    .dash-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .abtn { background: var(--green); color: white; border: none; padding: 8px 15px; border-radius: 16px; font-weight: 700; cursor: pointer; transition: all .2s; font-family: 'Quicksand', sans-serif; font-size: 0.85rem; display: flex; align-items: center; gap: 5px; box-shadow: 0 4px 12px rgba(140,184,116,.3); }
+    .abtn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(140,184,116,.45); }
+    .abtn.off { background: var(--surface2); color: var(--muted); box-shadow: none; border: 1px solid var(--border); }
+
+    /* Table Vocabulary */
+    .table-wrap { background: var(--surface); border-radius: 20px; border: 2px solid var(--border); box-shadow: var(--shadow); overflow: auto; flex: 1 1 auto; min-height: 0; }
+    table { width: 100%; border-collapse: collapse; min-width: 850px; }
+    thead { position: sticky; top: 0; z-index: 20; }
+    th { background: var(--dgreen); color: white; padding: 14px 12px; text-align: left; font-family: 'Nunito'; font-size: 0.95rem; }
+    
+    th:nth-child(1), td:nth-child(1) { width: 12%; } 
+    th:nth-child(2), td:nth-child(2) { width: 12%; } 
+    th:nth-child(3), td:nth-child(3) { width: 16%; } 
+    th:nth-child(4), td:nth-child(4) { width: 24%; text-align: center; } 
+    th:nth-child(5), td:nth-child(5) { width: 36%; } 
+
+    td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:nth-child(even) { background: rgba(140,184,116,0.03); }
+    tr:hover { background: rgba(140,184,116,0.08); }
+
+    .c-hz { font-family: 'Varela Round', 'PingFang SC', sans-serif; font-size: 1.6rem; font-weight: 700; color: #d84b72; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .c-py { color: var(--wood); font-weight: 700; font-size: 1.05rem; }
+    .c-vi { font-weight: 700; color: var(--text); }
+    
+    .tts { background: none; border: none; cursor: pointer; font-size: 1.1rem; opacity: .7; transition: .2s; border-radius: 8px; }
+    .tts:hover { opacity: 1; transform: scale(1.15); }
+    
+    /* Khung Input (Chung) */
+    .gi { padding: 10px; border: 2px solid var(--border); border-radius: 12px; font-family: 'Varela Round', 'PingFang SC', sans-serif; font-size: 1.1rem; outline: none; transition: all .3s; background: rgba(255,255,255,0.8); }
+    .gi:focus { border-color: var(--green); background: white; box-shadow: 0 0 0 3px rgba(140,184,116,.2); }
+    .gi.correct { 
+      background: var(--cbg) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%232d6a1f"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>') no-repeat right 10px center / 20px !important; 
+      color: var(--ctext) !important; border-color: var(--cborder) !important; font-weight: 700; padding-right: 35px; 
+    }
+    .gi.wrong { 
+      background: var(--wbg) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23b71c1c"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>') no-repeat right 10px center / 20px !important; 
+      color: var(--wtext) !important; border-color: var(--wborder) !important; padding-right: 35px; 
+    }
+
+    .inp-hz { width: 100%; text-align: left; padding-left: 15px; }
+    .inp-sent { width: 100%; min-width: 250px; text-align: left; }
+    .sentence-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+
+    .blur { filter: blur(6px); opacity: .5; user-select: none; transition: .3s; cursor: pointer; }
+    .blur:hover { filter: blur(0); opacity: 1; user-select: auto; }
+
+    /* Quiz Mode */
+    .quiz-wrap { display: none; flex: 1; flex-direction: column; overflow: auto; padding: 10px; -webkit-overflow-scrolling: touch; }
+    .quiz-wrap.active { display: flex; }
+    .q-card { background: var(--surface); border: 2px solid var(--border); border-radius: 20px; padding: 22px; margin-bottom: 20px; box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+    .q-title { font-family: 'Nunito', sans-serif; font-size: 1.15rem; color: var(--dgreen); font-weight: 800; margin-bottom: 16px; line-height: 1.5; }
+    
+    .q-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 650px) { .q-opts { grid-template-columns: 1fr; } }
+    
+    .q-opt-lbl { display: flex; align-items: center; padding: 14px; background: rgba(0,0,0,0.02); border: 2px solid transparent; border-radius: 14px; cursor: pointer; transition: all 0.2s; font-weight: 600; }
+    .q-opt-lbl:hover { background: rgba(140,184,116,0.1); border-color: var(--green); }
+    .q-opt-lbl input { margin-right: 12px; width: 18px; height: 18px; accent-color: var(--green); }
+    .q-opt-lbl.correct-ans { background: var(--cbg) !important; border-color: var(--cborder) !important; font-weight: bold; color: var(--ctext); }
+    .q-opt-lbl.wrong-ans { background: var(--wbg) !important; border-color: var(--wborder) !important; color: var(--wtext); opacity: 0.7; }
+    
+    .btn-submit-quiz { background: linear-gradient(135deg, var(--leaf), var(--dgreen)); color: white; border: none; padding: 18px; border-radius: 20px; font-size: 1.25rem; font-weight: 900; font-family: 'Nunito', sans-serif; cursor: pointer; box-shadow: 0 8px 25px rgba(79,121,66,0.3); transition: transform 0.2s; margin: 10px auto 40px; display: block; width: 100%; max-width: 400px; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-submit-quiz:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(79,121,66,0.4); }
+    
+    /* Result & Giải thích lỗi sai */
+    .quiz-result-box { display: none; background: var(--surface); border: 3px dashed var(--green); border-radius: 20px; padding: 30px; margin-bottom: 40px; text-align: center; }
+    .quiz-score { font-family: 'Nunito', sans-serif; font-size: 3.5rem; color: var(--dgreen); font-weight: 900; margin: 10px 0; }
+    .wrong-summary { margin-top: 25px; text-align: left; }
+    .wrong-item { background: #fff5f5; border-left: 5px solid #ff6b81; padding: 16px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .wrong-item-title { font-weight: 800; color: #d32f2f; margin-bottom: 8px; font-size: 1.05rem; }
+    .wrong-item-ans { margin-bottom: 5px; font-size: 0.95rem; }
+    .wrong-item-exp { color: #2d3436; font-size: 0.95rem; margin-top: 8px; background: rgba(0,0,0,0.04); padding: 10px; border-radius: 8px; font-style: italic; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 8px; }
+  </style>
+</head>
+<body>
+<div id="leaves"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo" onclick="location.reload()">🌿 Nga Học HSK</a>
+    <div class="nav-right">
+      <div class="mode-tabs">
+        <button class="tab-btn active" id="tab-table" onclick="switchMode('table')">📋 Bảng Từ HSK1</button>
+        <button class="tab-btn" id="tab-quiz" onclick="switchMode('quiz')">📝 Bài Kiểm Tra (100 Câu)</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="game-wrapper">
+  <!-- Top Menu Dashboard -->
+  <div class="game-dashboard" id="game-dash">
+    <div class="dash-progress" id="dash-prog">
+      <div class="progress-header"><span>📈 Tiến độ nhập liệu (Từ + Câu):</span><span id="prog-text">0 / 0</span></div>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    </div>
+    <div class="dash-btns" id="table-btns">
+      <button class="abtn" id="btn-hz" onclick="toggleCol('hz')">👁 Hán tự</button>
+      <button class="abtn" id="btn-py" onclick="toggleCol('py')">👁 Pinyin</button>
+      <button class="abtn" id="btn-vi" onclick="toggleCol('vi')">👁 Nghĩa</button>
+    </div>
+  </div>
+
+  <!-- Mode 1: Table -->
+  <div id="table-mode" style="display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hán tự</th><th>Pinyin</th><th>Nghĩa Việt</th><th>Nhập Hán tự</th><th>Viết lại câu (Gõ Hán tự)</th></tr></thead>
+        <tbody id="game-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Mode 2: Quiz -->
+  <div class="quiz-wrap" id="quiz-mode">
+    <div class="game-dashboard" id="quiz-dash" style="position: sticky; top: -5px; z-index: 20; margin-bottom: 15px; width: 100%;">
+      <div class="dash-progress" style="width: 100%;">
+        <div class="progress-header"><span>📝 Tiến độ làm bài:</span><span id="quiz-prog-text">0 / 100</span></div>
+        <div class="pbar"><div class="pfill" id="quiz-pfill"></div></div>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+    <button class="btn-submit-quiz" id="btn-submit-quiz" onclick="gradeQuiz()">Nộp Bài & Chấm Điểm 🌿</button>
+    
+    <div class="quiz-result-box" id="quiz-result">
+      <h2 style="font-family:'Nunito'; color:var(--dgreen); font-size: 1.8rem;">Kết Quả Của Bạn</h2>
+      <div class="quiz-score" id="quiz-score-text">0/100</div>
+      <p id="quiz-msg" style="color:var(--text); font-size:1.15rem; font-weight:700; margin-bottom:10px;"></p>
+      <button class="abtn" style="margin: 0 auto; display: inline-flex; padding: 12px 24px; font-size: 1rem;" onclick="resetQuiz()">Làm lại bài kiểm tra</button>
+      
+      <div class="wrong-summary" id="wrong-summary-container" style="display:none;">
+        <h3 style="color:var(--text); margin-bottom: 15px; border-bottom: 2px solid var(--border); padding-bottom: 8px;">📚 Phân tích các câu sai:</h3>
+        <div id="wrong-items-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const hsk1Data = [
+  {hz: "爱", py: "ài", vi: "Yêu, thích", exVi: "Tôi yêu mẹ tôi.", exZh: "我爱妈妈。"},
+  {hz: "八", py: "bā", vi: "Số 8", exVi: "Tôi mua tám quả táo.", exZh: "我买八个苹果。"},
+  {hz: "爸爸", py: "bàba", vi: "Bố, ba", exVi: "Bố tôi là bác sĩ.", exZh: "我爸爸是医生。"},
+  {hz: "杯子", py: "bēizi", vi: "Cái cốc", exVi: "Cái cốc này là của ai?", exZh: "这个杯子是谁的？"},
+  {hz: "北京", py: "Běijīng", vi: "Bắc Kinh", exVi: "Anh ấy đi Bắc Kinh rồi.", exZh: "他去北京了。"},
+  {hz: "本", py: "běn", vi: "Quyển, cuốn", exVi: "Tôi có ba quyển sách.", exZh: "我有三本书。"},
+  {hz: "不客气", py: "bú kèqi", vi: "Đừng khách sáo", exVi: "Cảm ơn bạn. Không có gì.", exZh: "谢谢你。不客气。"},
+  {hz: "不", py: "bù", vi: "Không", exVi: "Tôi không phải là giáo viên.", exZh: "我不是老师。"},
+  {hz: "菜", py: "cài", vi: "Món ăn, rau", exVi: "Tôi rất thích ăn món Trung Quốc.", exZh: "我很喜欢吃中国菜。"},
+  {hz: "茶", py: "chá", vi: "Trà", exVi: "Mời uống trà.", exZh: "请喝茶。"},
+  {hz: "吃", py: "chī", vi: "Ăn", exVi: "Bạn muốn ăn gì?", exZh: "你想吃什么？"},
+  {hz: "出租车", py: "chūzūchē", vi: "Xe taxi", exVi: "Chúng tôi ngồi taxi đi.", exZh: "我们坐出租车去。"},
+  {hz: "打电话", py: "dǎ diànhuà", vi: "Gọi điện thoại", exVi: "Anh ấy đang gọi điện thoại.", exZh: "他在打电话。"},
+  {hz: "大", py: "dà", vi: "To, lớn", exVi: "Quả táo này rất to.", exZh: "这个苹果很大。"},
+  {hz: "的", py: "de", vi: "Của (trợ từ)", exVi: "Đây là sách của tôi.", exZh: "这是我的书。"},
+  {hz: "点", py: "diǎn", vi: "Giờ (thời gian)", exVi: "Bây giờ là mấy giờ?", exZh: "现在几点？"},
+  {hz: "电脑", py: "diànnǎo", vi: "Máy tính", exVi: "Máy tính của tôi ở đâu?", exZh: "我的电脑在哪儿？"},
+  {hz: "电视", py: "diànshì", vi: "Tivi", exVi: "Buổi tối tôi xem tivi.", exZh: "我晚上看电视。"},
+  {hz: "电影", py: "diànyǐng", vi: "Phim điện ảnh", exVi: "Ngày mai chúng ta đi xem phim nhé.", exZh: "明天我们去看电影吧。"},
+  {hz: "东西", py: "dōngxi", vi: "Đồ vật", exVi: "Tôi đi cửa hàng mua đồ.", exZh: "我去商店买东西。"},
+  {hz: "都", py: "dōu", vi: "Đều", exVi: "Chúng tôi đều là học sinh.", exZh: "我们都是学生。"},
+  {hz: "读", py: "dú", vi: "Đọc", exVi: "Chữ Hán này đọc thế nào?", exZh: "这个汉字怎么读？"},
+  {hz: "对不起", py: "duìbuqǐ", vi: "Xin lỗi", exVi: "Xin lỗi. Không sao đâu.", exZh: "对不起。没关系。"},
+  {hz: "多", py: "duō", vi: "Nhiều", exVi: "Ở đây có rất nhiều người.", exZh: "这儿有很多人。"},
+  {hz: "多少", py: "duōshao", vi: "Bao nhiêu", exVi: "Cái cốc này bao nhiêu tiền?", exZh: "这个杯子多少钱？"},
+  {hz: "儿子", py: "érzi", vi: "Con trai", exVi: "Con trai tôi năm nay ba tuổi.", exZh: "我儿子今年三岁。"},
+  {hz: "二", py: "èr", vi: "Số 2", exVi: "Bây giờ là hai giờ.", exZh: "现在两点。"},
+  {hz: "饭馆", py: "fànguǎn", vi: "Quán ăn, nhà hàng", exVi: "Buổi trưa chúng tôi đi nhà hàng ăn cơm.", exZh: "中午我们去饭馆吃饭。"},
+  {hz: "飞机", py: "fēijī", vi: "Máy bay", exVi: "Tôi ngồi máy bay đi Bắc Kinh.", exZh: "我坐飞机去北京。"},
+  {hz: "分钟", py: "fēnzhōng", vi: "Phút", exVi: "Xin đợi tôi năm phút.", exZh: "请等我五分钟。"},
+  {hz: "高兴", py: "gāoxìng", vi: "Vui vẻ", exVi: "Rất vui được quen biết bạn.", exZh: "认识你很高兴。"},
+  {hz: "个", py: "gè", vi: "Cái, con, người (lượng từ)", exVi: "Tôi là một học sinh.", exZh: "我是一个学生。"},
+  {hz: "工作", py: "gōngzuò", vi: "Làm việc, công việc", exVi: "Bạn làm công việc gì?", exZh: "你做什么工作？"},
+  {hz: "狗", py: "gǒu", vi: "Con chó", exVi: "Con chó của tôi ở dưới bàn.", exZh: "我的狗在桌子下面。"},
+  {hz: "汉语", py: "Hànyǔ", vi: "Tiếng Hán", exVi: "Anh ấy đang học tiếng Hán.", exZh: "他在学习汉语。"},
+  {hz: "好", py: "hǎo", vi: "Tốt, khỏe", exVi: "Hôm nay thời tiết rất đẹp.", exZh: "今天天气很好。"},
+  {hz: "喝", py: "hē", vi: "Uống", exVi: "Tôi muốn uống nước.", exZh: "我想喝水。"},
+  {hz: "和", py: "hé", vi: "Và", exVi: "Tôi và bố tôi đều ở nhà.", exZh: "我和爸爸都在家。"},
+  {hz: "很", py: "hěn", vi: "Rất", exVi: "Cô ấy rất xinh đẹp.", exZh: "她很漂亮。"},
+  {hz: "后面", py: "hòumiàn", vi: "Phía sau", exVi: "Nhà tôi ở phía sau trường học.", exZh: "我家在学校后面。"},
+  {hz: "回", py: "huí", vi: "Về, trở về", exVi: "Mấy giờ bạn về nhà?", exZh: "你几点回家？"},
+  {hz: "会", py: "huì", vi: "Biết (kỹ năng)", exVi: "Tôi biết nói tiếng Hán.", exZh: "我会说汉语。"},
+  {hz: "火车站", py: "huǒchēzhàn", vi: "Ga tàu hỏa", exVi: "Tôi đi ga tàu hỏa mua vé.", exZh: "我去火车站买票。"},
+  {hz: "几", py: "jǐ", vi: "Mấy, vài", exVi: "Nhà bạn có mấy người?", exZh: "你家有几口人？"},
+  {hz: "家", py: "jiā", vi: "Nhà", exVi: "Mẹ tôi không có ở nhà.", exZh: "我妈妈不在家。"},
+  {hz: "叫", py: "jiào", vi: "Gọi, tên là", exVi: "Bạn tên là gì?", exZh: "你叫什么名字？"},
+  {hz: "今天", py: "jīntiān", vi: "Hôm nay", exVi: "Hôm nay bạn đi đâu?", exZh: "今天你去哪儿？"},
+  {hz: "九", py: "jiǔ", vi: "Số 9", exVi: "Hôm nay là ngày mùng chín.", exZh: "今天是九号。"},
+  {hz: "开", py: "kāi", vi: "Mở, lái", exVi: "Anh ấy biết lái xe.", exZh: "他会开车。"},
+  {hz: "看", py: "kàn", vi: "Nhìn, xem, đọc", exVi: "Tôi thích đọc sách.", exZh: "我喜欢看书。"},
+  {hz: "看见", py: "kànjiàn", vi: "Nhìn thấy", exVi: "Bạn có nhìn thấy con mèo của tôi không?", exZh: "你看见我的猫了吗？"},
+  {hz: "块", py: "kuài", vi: "Đồng (tiền)", exVi: "Quyển sách này ba mươi đồng.", exZh: "这本书三十块钱。"},
+  {hz: "来", py: "lái", vi: "Đến", exVi: "Ngày mai anh ấy sẽ đến nhà tôi.", exZh: "他明天来我家。"},
+  {hz: "老师", py: "lǎoshī", vi: "Giáo viên", exVi: "Cô ấy là giáo viên tiếng Hán của tôi.", exZh: "她是我的汉语老师。"},
+  {hz: "了", py: "le", vi: "Rồi (trợ từ)", exVi: "Hôm qua trời mưa rồi.", exZh: "昨天下雨了。"},
+  {hz: "冷", py: "lěng", vi: "Lạnh", exVi: "Thời tiết hôm nay rất lạnh.", exZh: "今天天气很冷。"},
+  {hz: "里", py: "lǐ", vi: "Bên trong", exVi: "Trong nhà có người không?", exZh: "家里有人吗？"},
+  {hz: "零", py: "líng", vi: "Số 0", exVi: "Năm nay là năm hai không hai sáu.", exZh: "今年是二零二六年。"},
+  {hz: "六", py: "liù", vi: "Số 6", exVi: "Hôm nay là thứ bảy.", exZh: "今天是星期六。"},
+  {hz: "妈妈", py: "māma", vi: "Mẹ", exVi: "Mẹ tôi đang làm cơm.", exZh: "我妈妈在做饭。"},
+  {hz: "吗", py: "ma", vi: "Không (câu hỏi)", exVi: "Bạn có thích tôi không?", exZh: "你喜欢我吗？"},
+  {hz: "买", py: "mǎi", vi: "Mua", exVi: "Tôi muốn mua một cái máy tính.", exZh: "我想买一个电脑。"},
+  {hz: "猫", py: "māo", vi: "Con mèo", exVi: "Con mèo của bạn ở đâu?", exZh: "你的猫在哪儿？"},
+  {hz: "没", py: "méi", vi: "Không, chưa", exVi: "Tôi không có tiền.", exZh: "我没有钱。"},
+  {hz: "没关系", py: "méi guānxi", vi: "Không sao đâu", exVi: "Xin lỗi. Không sao đâu.", exZh: "对不起。没关系。"},
+  {hz: "米饭", py: "mǐfàn", vi: "Cơm", exVi: "Tôi không muốn ăn cơm.", exZh: "我不想吃米饭。"},
+  {hz: "明天", py: "míngtiān", vi: "Ngày mai", exVi: "Ngày mai đi xem phim nhé.", exZh: "明天去看电影吧。"},
+  {hz: "名字", py: "míngzi", vi: "Tên", exVi: "Tên của bạn là gì?", exZh: "你的名字是什么？"},
+  {hz: "哪", py: "nǎ", vi: "Nào", exVi: "Bạn là người nước nào?", exZh: "你是哪国人？"},
+  {hz: "哪儿", py: "nǎr", vi: "Ở đâu", exVi: "Trường học của bạn ở đâu?", exZh: "你的学校在哪儿？"},
+  {hz: "那", py: "nà", vi: "Kia, đó", exVi: "Kia là cô giáo của tôi.", exZh: "那是我的老师。"},
+  {hz: "那儿", py: "nàr", vi: "Ở kia, chỗ đó", exVi: "Anh ấy sống ở đó.", exZh: "他住在那儿。"},
+  {hz: "呢", py: "ne", vi: "Nhỉ, còn... thì sao", exVi: "Tôi là học sinh, còn bạn thì sao?", exZh: "我是学生，你呢？"},
+  {hz: "能", py: "néng", vi: "Có thể", exVi: "Ngày mai tôi có thể đến.", exZh: "我明天能来。"},
+  {hz: "你", py: "nǐ", vi: "Bạn, anh, chị", exVi: "Rất vui được gặp bạn.", exZh: "很高兴认识你。"},
+  {hz: "年", py: "nián", vi: "Năm", exVi: "Tôi ở Trung Quốc một năm rồi.", exZh: "我在中国住了一年了。"},
+  {hz: "女儿", py: "nǚ'ér", vi: "Con gái", exVi: "Con gái cô ấy rất xinh đẹp.", exZh: "她女儿很漂亮。"},
+  {hz: "朋友", py: "péngyou", vi: "Bạn bè", exVi: "Anh ấy là bạn của tôi.", exZh: "他是我的朋友。"},
+  {hz: "漂亮", py: "piàoliang", vi: "Xinh đẹp", exVi: "Bộ quần áo này rất đẹp.", exZh: "这件衣服很漂亮。"},
+  {hz: "苹果", py: "píngguǒ", vi: "Quả táo", exVi: "Quả táo này bao nhiêu tiền?", exZh: "这个苹果多少钱？"},
+  {hz: "七", py: "qī", vi: "Số 7", exVi: "Bây giờ là bảy giờ.", exZh: "现在七点。"},
+  {hz: "钱", py: "qián", vi: "Tiền", exVi: "Cái này bao nhiêu tiền?", exZh: "这个多少钱？"},
+  {hz: "前面", py: "qiánmiàn", vi: "Phía trước", exVi: "Phía trước là trường của tôi.", exZh: "前面是我的学校。"},
+  {hz: "请", py: "qǐng", vi: "Mời, xin", exVi: "Mời ngồi, mời uống trà.", exZh: "请坐，请喝茶。"},
+  {hz: "去", py: "qù", vi: "Đi", exVi: "Bạn đi đâu đấy?", exZh: "你去哪儿啊？"},
+  {hz: "热", py: "rè", vi: "Nóng", exVi: "Hôm nay trời quá nóng!", exZh: "今天太热了！"},
+  {hz: "人", py: "rén", vi: "Người", exVi: "Người kia là ai?", exZh: "那个人是谁？"},
+  {hz: "认识", py: "rènshi", vi: "Quen biết", exVi: "Tôi không quen anh ấy.", exZh: "我不认识他。"},
+  {hz: "三", py: "sān", vi: "Số 3", exVi: "Tôi có ba người bạn.", exZh: "我有三个朋友。"},
+  {hz: "商店", py: "shāngdiàn", vi: "Cửa hàng", exVi: "Cô ấy đi cửa hàng mua đồ.", exZh: "她去商店买东西。"},
+  {hz: "上", py: "shàng", vi: "Bên trên", exVi: "Sách ở trên bàn.", exZh: "书在桌子上。"},
+  {hz: "上午", py: "shàngwǔ", vi: "Buổi sáng", exVi: "Sáng nay tôi không có ở nhà.", exZh: "今天上午我不在家。"},
+  {hz: "少", py: "shǎo", vi: "Ít", exVi: "Hôm nay rất ít người.", exZh: "今天人很少。"},
+  {hz: "谁", py: "shéi", vi: "Ai", exVi: "Kia là sách của ai?", exZh: "那是谁的书？"},
+  {hz: "什么", py: "shénme", vi: "Cái gì", exVi: "Bạn muốn mua cái gì?", exZh: "你想买什么？"},
+  {hz: "十", py: "shí", vi: "Số 10", exVi: "Hôm nay là mùng mười.", exZh: "今天是十号。"},
+  {hz: "时候", py: "shíhou", vi: "Lúc, khi", exVi: "Khi nào bạn đi Bắc Kinh?", exZh: "你什么时候去北京？"},
+  {hz: "是", py: "shì", vi: "Là", exVi: "Anh ấy là giáo viên tiếng Hán.", exZh: "他是汉语老师。"},
+  {hz: "书", py: "shū", vi: "Sách", exVi: "Tôi rất thích đọc sách.", exZh: "我很喜欢看书。"},
+  {hz: "水", py: "shuǐ", vi: "Nước", exVi: "Mời bạn uống nước.", exZh: "请你喝水。"},
+  {hz: "水果", py: "shuǐguǒ", vi: "Hoa quả", exVi: "Tôi đi mua một ít hoa quả.", exZh: "我去买一些水果。"},
+  {hz: "睡觉", py: "shuìjiào", vi: "Ngủ", exVi: "Con trai đang ngủ rồi.", exZh: "儿子在睡觉了。"},
+  {hz: "说话", py: "shuōhuà", vi: "Nói chuyện", exVi: "Họ đang nói chuyện.", exZh: "他们在说话。"},
+  {hz: "四", py: "sì", vi: "Số 4", exVi: "Gia đình chúng tôi có bốn người.", exZh: "我们家有四口人。"},
+  {hz: "岁", py: "suì", vi: "Tuổi", exVi: "Năm nay con gái tôi tám tuổi.", exZh: "我女儿今年八岁。"},
+  {hz: "他", py: "tā", vi: "Anh ấy", exVi: "Anh ấy là bác sĩ.", exZh: "他是医生。"},
+  {hz: "她", py: "tā", vi: "Cô ấy", exVi: "Cô ấy là bạn học của tôi.", exZh: "她是我的同学。"},
+  {hz: "太", py: "tài", vi: "Quá, lắm", exVi: "Bộ quần áo này đắt quá!", exZh: "这件衣服太贵了！"},
+  {hz: "天气", py: "tiānqì", vi: "Thời tiết", exVi: "Hôm nay thời tiết thế nào?", exZh: "今天天气怎么样？"},
+  {hz: "听", py: "tīng", vi: "Nghe", exVi: "Xin hãy nghe tôi nói.", exZh: "请听我说。"},
+  {hz: "同学", py: "tóngxué", vi: "Bạn học", exVi: "Các bạn học đều đi trường học rồi.", exZh: "同学们都去学校了。"},
+  {hz: "喂", py: "wèi", vi: "Alo", exVi: "Alo, xin hỏi thầy Vương có đó không?", exZh: "喂，请问王老师在吗？"},
+  {hz: "我", py: "wǒ", vi: "Tôi", exVi: "Tôi là người Việt Nam.", exZh: "我是越南人。"},
+  {hz: "我们", py: "wǒmen", vi: "Chúng tôi", exVi: "Chúng tôi là bạn tốt.", exZh: "我们是好朋友。"},
+  {hz: "五", py: "wǔ", vi: "Số 5", exVi: "Hôm nay là thứ sáu.", exZh: "今天是星期五。"},
+  {hz: "喜欢", py: "xǐhuan", vi: "Thích", exVi: "Tôi thích ăn táo.", exZh: "我喜欢吃苹果。"},
+  {hz: "下", py: "xià", vi: "Bên dưới", exVi: "Con mèo nhỏ ở dưới bàn.", exZh: "小猫在桌子下面。"},
+  {hz: "下午", py: "xiàwǔ", vi: "Buổi chiều", exVi: "Buổi chiều tôi đi xem phim.", exZh: "我下午去看电影。"},
+  {hz: "下雨", py: "xià yǔ", vi: "Trời mưa", exVi: "Hôm qua không có mưa.", exZh: "昨天没下雨。"},
+  {hz: "先生", py: "xiānsheng", vi: "Ngài, ông", exVi: "Xin chào, ngài Vương.", exZh: "你好，王先生。"},
+  {hz: "现在", py: "xiànzài", vi: "Bây giờ", exVi: "Bây giờ là mấy giờ rồi?", exZh: "现在几点了？"},
+  {hz: "想", py: "xiǎng", vi: "Muốn, nhớ", exVi: "Tôi muốn đi xem phim.", exZh: "我想去看电影。"},
+  {hz: "小", py: "xiǎo", vi: "Nhỏ, bé", exVi: "Cái cốc này nhỏ quá.", exZh: "这个杯子太小了。"},
+  {hz: "小姐", py: "xiǎojiě", vi: "Tiểu thư, chị", exVi: "Cô Vương có ở nhà không?", exZh: "王小姐在家吗？"},
+  {hz: "些", py: "xiē", vi: "Một vài, những", exVi: "Tôi đã mua một vài quả táo.", exZh: "我买了一些苹果。"},
+  {hz: "写", py: "xiě", vi: "Viết", exVi: "Chữ này viết thế nào?", exZh: "这个字怎么写？"},
+  {hz: "谢谢", py: "xièxie", vi: "Cảm ơn", exVi: "Cảm ơn bạn rất nhiều.", exZh: "谢谢你。"},
+  {hz: "星期", py: "xīngqī", vi: "Tuần, thứ", exVi: "Hôm nay là thứ ba.", exZh: "今天星期二。"},
+  {hz: "学生", py: "xuésheng", vi: "Học sinh", exVi: "Trường học của chúng tôi có rất nhiều học sinh.", exZh: "我们学校有很多学生。"},
+  {hz: "学习", py: "xuéxí", vi: "Học tập", exVi: "Tôi thích học tiếng Hán.", exZh: "我喜欢学习汉语。"},
+  {hz: "学校", py: "xuéxiào", vi: "Trường học", exVi: "Đây là trường học của tôi.", exZh: "这是我的学校。"},
+  {hz: "一", py: "yī", vi: "Số 1", exVi: "Tôi có một cái cốc.", exZh: "我有一个杯子。"},
+  {hz: "衣服", py: "yīfu", vi: "Quần áo", exVi: "Tôi đi mua quần áo.", exZh: "我去买衣服。"},
+  {hz: "医生", py: "yīshēng", vi: "Bác sĩ", exVi: "Anh ấy là một bác sĩ tốt.", exZh: "他是一个好医生。"},
+  {hz: "医院", py: "yīyuàn", vi: "Bệnh viện", exVi: "Tôi đến bệnh viện khám bác sĩ.", exZh: "我去医院看医生。"},
+  {hz: "椅子", py: "yǐzi", vi: "Cái ghế", exVi: "Con chó ở trên cái ghế.", exZh: "小狗在椅子上。"},
+  {hz: "有", py: "yǒu", vi: "Có", exVi: "Tôi có một người bạn Trung Quốc.", exZh: "我有一个中国朋友。"},
+  {hz: "月", py: "yuè", vi: "Tháng", exVi: "Hôm nay là ngày mùng một tháng tám.", exZh: "今天是八月一号。"},
+  {hz: "在", py: "zài", vi: "Ở, tại", exVi: "Bạn đang ở đâu?", exZh: "你在哪儿？"},
+  {hz: "再见", py: "zàijiàn", vi: "Tạm biệt", exVi: "Tạm biệt thầy cô.", exZh: "老师再见。"},
+  {hz: "怎么", py: "zěnme", vi: "Thế nào, làm sao", exVi: "Chữ Hán này đọc như thế nào?", exZh: "这个汉字怎么读？"},
+  {hz: "怎么样", py: "zěnmeyàng", vi: "Như thế nào", exVi: "Thời tiết Bắc Kinh thế nào?", exZh: "北京的天气怎么样？"},
+  {hz: "这", py: "zhè", vi: "Đây", exVi: "Đây là một cái cốc.", exZh: "这是一个杯子。"},
+  {hz: "这儿", py: "zhèr", vi: "Ở đây", exVi: "Tôi làm việc ở đây.", exZh: "我在这儿工作。"},
+  {hz: "中国", py: "Zhōngguó", vi: "Trung Quốc", exVi: "Tôi muốn đi Trung Quốc.", exZh: "我想去中国。"},
+  {hz: "中午", py: "zhōngwǔ", vi: "Buổi trưa", exVi: "Buổi trưa tôi không ở nhà ăn cơm.", exZh: "我中午不在家吃饭。"},
+  {hz: "住", py: "zhù", vi: "Sống, ở", exVi: "Bạn sống ở đâu?", exZh: "你住在哪儿？"},
+  {hz: "桌子", py: "zhuōzi", vi: "Cái bàn", exVi: "Máy tính ở trên bàn.", exZh: "电脑在桌子上。"},
+  {hz: "字", py: "zì", vi: "Chữ", exVi: "Chữ này viết thế nào?", exZh: "这个字怎么写？"},
+  {hz: "昨天", py: "zuótiān", vi: "Hôm qua", exVi: "Hôm qua là chủ nhật.", exZh: "昨天是星期天。"},
+  {hz: "坐", py: "zuò", vi: "Ngồi", exVi: "Mời ngồi, mời uống trà.", exZh: "请坐，请喝茶。"},
+  {hz: "做", py: "zuò", vi: "Làm", exVi: "Mẹ bạn làm công việc gì?", exZh: "你妈妈做什么工作？"}
+];
+
+const quizData = [
+  { q: "Từ nào sau đây mang ý nghĩa là 'Xin chào'?", opts: ["再见", "谢谢", "你好", "对不起"], ans: 2, exp: "你好 (nǐ hǎo) dùng để chào hỏi thông dụng nhất." },
+  { q: "Từ '爸爸' (bàba) tương ứng với nghĩa nào dưới đây?", opts: ["Mẹ", "Bố", "Anh trai", "Ông nội"], ans: 1, exp: "爸爸 (bàba) có nghĩa là Bố/Ba." },
+  { q: "Điền vào chỗ trống thích hợp: 我............越南人。", opts: ["是 (shì)", "有", "去", "在"], ans: 0, exp: "Dùng động từ 是 (là) để giới thiệu quốc tịch: 我是越南人 (Tôi là người Việt Nam)." },
+  { q: "Phiên âm chuẩn xác của chữ Hán '苹果' là gì?", opts: ["píngguǒ", "bīnggǔ", "bǐngguǒ", "píngguō"], ans: 0, exp: "苹果 (píngguǒ) nghĩa là quả táo." },
+  { q: "Từ '学校' dịch ra tiếng Việt nghĩa là:", opts: ["Bệnh viện", "Nhà ở", "Trường học", "Công ty"], ans: 2, exp: "学校 (xuéxiào) nghĩa là trường học." },
+  { q: "Điền đại từ thích hợp vào khoảng trống: 你叫 _ 名字 ?", opts: ["谁", "什么", "哪儿", "几"], ans: 1, exp: "Cấu trúc hỏi tên: 叫什么名字 (gọi tên là gì)." },
+  { q: "Từ phiên âm 'yìdiǎnr' tương ứng với chữ Hán nào?", opts: ["一下儿", "一点儿", "一些", "一共"], ans: 1, exp: "一点儿 (yìdiǎnr) nghĩa là một chút, một ít." },
+  { q: "Từ nào sau đây chỉ số '8'?", opts: ["六", "七", "八", "九"], ans: 2, exp: "八 (bā) là số 8. 六(6), 七(7), 九(9)." },
+  { q: "Nghĩa của từ '医生' (yīshēng) là gì?", opts: ["Học sinh", "Giáo viên", "Bác sĩ", "Đầu bếp"], ans: 2, exp: "医生 (yīshēng) nghĩa là bác sĩ." },
+  { q: "今天星期一，明天星期 ___ 。", opts: ["三", "二", "四", "天"], ans: 1, exp: "Hôm nay thứ Hai (一), ngày mai là thứ Ba (二)." },
+  { q: "Phiên âm của từ '谢谢' là:", opts: ["xiéxie", "xièxie", "xiexie", "xiěxiě"], ans: 1, exp: "谢谢 (xièxie) - Cảm ơn. Âm tiết thứ hai đọc thanh nhẹ." },
+  { q: "Chữ Hán nào có phiên âm là 'hē'?", opts: ["和", "喝", "河", "黑"], ans: 1, exp: "喝 (hē) nghĩa là uống." },
+  { q: "Chọn chữ Hán đúng cho từ 'bīngshuǐ':", opts: ["热水", "开水", "冰水", "茶水"], ans: 2, exp: "冰水 (bīngshuǐ) nghĩa là nước đá lạnh." },
+  { q: "Phiên âm của '高兴' là:", opts: ["gāoxìng", "gǎoxìng", "gãoxīng", "gáoxìng"], ans: 0, exp: "高兴 (gāoxìng) có nghĩa là vui vẻ." },
+  { q: "Chữ '猫' có nghĩa là con vật nào?", opts: ["Con chó", "Con mèo", "Con chim", "Con cá"], ans: 1, exp: "猫 (māo) là con mèo." },
+  { q: "Chọn phiên âm đúng cho từ '衣服':", opts: ["yīfù", "yīfu", "yífū", "yífú"], ans: 1, exp: "衣服 (yīfu) - quần áo. Âm thứ 2 đọc thanh nhẹ." },
+  { q: "Chữ Hán nào nghĩa là 'nghe'?", opts: ["听", "说", "读", "写"], ans: 0, exp: "听 (tīng) là nghe." },
+  { q: "Phiên âm của từ '中午' là:", opts: ["zhōngwǔ", "zhōngwén", "zhōngguó", "zhòngwù"], ans: 0, exp: "中午 (zhōngwǔ) là buổi trưa." },
+  { q: "Chọn chữ Hán tương ứng với phiên âm 'zuótiān':", opts: ["明天", "今天", "昨天", "后天"], ans: 2, exp: "昨天 (zuótiān) là hôm qua." },
+  { q: "Từ '杯子' có phiên âm là:", opts: ["bēizi", "bǎizi", "bèizi", "bēizǐ"], ans: 0, exp: "杯子 (bēizi) nghĩa là cái cốc." },
+  { q: "Chữ Hán nào chỉ người phụ nữ sinh ra mình?", opts: ["爸爸", "妈妈", "姐姐", "妹妹"], ans: 1, exp: "妈妈 (māma) là mẹ." },
+  { q: "Phiên âm đúng của từ '电影' là:", opts: ["diànyǐng", "diànhuà", "diànshì", "diànnǎo"], ans: 0, exp: "电影 (diànyǐng) phim điện ảnh." },
+  { q: "Điền phó từ phủ định vào câu: 我 _ 是老师，我是学生。", opts: ["没", "不", "别", "无"], ans: 1, exp: "Phủ định của 是 là 不是 (không phải)." },
+  { q: "Điền từ thích hợp: 我 _ 一只猫。", opts: ["是", "在", "有", "去"], ans: 2, exp: "有一只猫: Chỉ sự sở hữu (Có một con mèo)." },
+  { q: "Chọn phó từ chỉ mức độ: 上海 _ 大。", opts: ["太", "很", "都", "都很"], ans: 1, exp: "很大 (rất to). Nếu dùng 太 phải đi kèm với 了 (太大了)." },
+  { q: "Điền từ thích hợp: ____ 是中国人。", opts: ["她们", "都", "太", "没"], ans: 0, exp: "她们 (Các cô ấy) đóng vai trò chủ ngữ hợp lý nhất trong câu." },
+  { q: "Điền trợ từ nghi vấn: 你身体好 _ ?", opts: ["吗", "呢", "吧", "了"], ans: 0, exp: "好吗? dùng để tạo câu hỏi nghi vấn Có/Không." },
+  { q: "Điền từ vào chỗ trống: 现在 _ 点 ?", opts: ["几", "多少", "什么", "哪"], ans: 0, exp: "几点: Mấy giờ (Dùng 几 để hỏi số lượng thường nhỏ hơn 10)." },
+  { q: "Chọn câu đúng ngữ pháp:", opts: ["我不喝茶。", "我茶不喝。", "不我喝茶。", "喝茶我不。"], ans: 0, exp: "Cấu trúc S + 不 + V + O: 我不喝茶 (Tôi không uống trà)." },
+  { q: "Điền trợ từ ngữ khí: 我们去商店 _ 。", opts: ["吗", "吧", "呢", "了"], ans: 1, exp: "吧 (nhé, nha) dùng ở cuối câu cầu khiến, đề nghị." },
+  { q: "Điền từ thích hợp: 我想 _ 水。", opts: ["吃", "喝", "看", "听"], ans: 1, exp: "喝水: uống nước." },
+  { q: "Điền phó từ chỉ thời gian: 我 _ 去北京。", opts: ["昨天", "星期", "月", "年"], ans: 0, exp: "昨天 (hôm qua) là danh từ/phó từ chỉ thời gian phù hợp nhất." },
+  { q: "Cái bàn trong tiếng Trung là _ 。", opts: ["椅子", "桌子", "电脑", "电视"], ans: 1, exp: "桌子 (zhuōzi) là cái bàn." },
+  { q: "Điền từ thích hợp vào chỗ trống: 你的汉语 __ 好。", opts: ["不", "真", "吗", "没"], ans: 1, exp: "真好: Thật sự tốt (phó từ chỉ mức độ cảm thán)." },
+  { q: "Điền lượng từ thích hợp: 一 ______ 人。", opts: ["个", "只", "本", "块"], ans: 0, exp: "Lượng từ phổ biến dùng cho người là 个." },
+  { q: "Điền lượng từ cho sách: 三 ______ 书。", opts: ["个", "本", "张", "只"], ans: 1, exp: "Lượng từ của sách, vở là 本 (quyển, cuốn)." },
+  { q: "Điền lượng từ cho tiền: 五 ______ 钱。", opts: ["块", "本", "个", "岁"], ans: 0, exp: "块 (đồng) là lượng từ thường dùng của tiền trong khẩu ngữ." },
+  { q: "Điền giới từ thích hợp: 我 ______ 家吃饭。", opts: ["在", "去", "是", "有"], ans: 0, exp: "Cấu trúc: 在 + địa điểm + Động từ (在家吃饭: Ăn cơm ở nhà)." },
+  { q: "Điền lượng từ thích hợp: 这______ 杯子很漂亮。", opts: ["个", "只", "本", "些"], ans: 0, exp: "Lượng từ của cốc là 个." },
+  { q: "Điền lượng từ thích hợp: 我买了______ 衣服。", opts: ["件", "条", "个", "本"], ans: 0, exp: "件 (kiện/chiếc) là lượng từ chuyên dùng của quần áo (áo)." },
+  { q: "Điền lượng từ cho con vật nhỏ: 一______ 猫。", opts: ["个", "只", "本", "块"], ans: 1, exp: "只 là lượng từ của con vật nhỏ bé như mèo, chó, chim." },
+  { q: "Điền từ thích hợp: 他今年二十 ______ 。", opts: ["岁", "号", "点", "分"], ans: 0, exp: "岁 (tuổi)." },
+  { q: "电脑在桌子______ 。", opts: ["上", "前", "里", "下"], ans: 0, exp: "桌子上: Trên mặt bàn." },
+  { q: "那个商店 __ 有很多东西。", opts: ["里", "上", "下", "后"], ans: 0, exp: "商店里: Bên trong cửa hàng." },
+  { q: "儿子在女儿的 _ 面。", opts: ["前", "里", "上", "下"], ans: 0, exp: "前面: Phía trước (Con trai ở phía trước con gái)." },
+  { q: "50 đồng tiền Trung Quốc gọi là 五十 ___。", opts: ["块", "元", "Cả A và B đều đúng", "Cả A và B đều sai"], ans: 2, exp: "Tiền tệ dùng 块 (khẩu ngữ) hoặc 元 (văn viết) đều chính xác." },
+  { q: "Khi người khác nói '谢谢你！', bạn nên đáp lại như thế nào?", opts: ["不客气", "对不起", "再见", "没关系"], ans: 0, exp: "不客气 (Bú kèqi): Không có gì (đáp lại lời cảm ơn)." },
+  { q: "Khi làm phiền hoặc có lỗi với ai đó, bạn nói:", opts: ["没关系", "对不起", "谢谢", "不客气"], ans: 1, exp: "对不起 (Duìbuqǐ): Xin lỗi." },
+  { q: "Khi ai đó nói '对不起！', bạn đáp lại:", opts: ["谢谢", "没关系", "不客气", "再见"], ans: 1, exp: "没关系 (Méi guānxi): Không sao đâu (đáp lại lời xin lỗi)." },
+  { q: "Khi tạm biệt một người, bạn nói:", opts: ["你好", "再见", "谢谢", "没关系"], ans: 1, exp: "再见: Tạm biệt." },
+  { q: "Sắp xếp câu: 是 / 我 / 老师 / 不", opts: ["我不是老师", "我是不老师", "老师不是我", "不我是老师"], ans: 0, exp: "Chủ ngữ + 不 + 是 + Danh từ (Tôi không phải là giáo viên)." },
+  { q: "Sắp xếp câu: 喜欢 / 喝 / 他 / 茶", opts: ["他喜欢喝茶", "喜欢他喝茶", "他喝茶喜欢", "茶喜欢他喝"], ans: 0, exp: "Anh ấy thích uống trà: 他(S) + 喜欢(V1) + 喝(V2) + 茶(O)." },
+  { q: "Sắp xếp câu: 妈妈 / 在 / 商店 / 买 / 东西", opts: ["妈妈买东西在商店", "妈妈在商店买东西", "在商店妈妈买东西", "妈妈买在商店东西"], ans: 1, exp: "S + 在 + Địa điểm + V + O: 妈妈在商店买东西." },
+  { q: "Sắp xếp câu: 多少 / 这个 / 钱 / 杯子", opts: ["这个杯子多少钱", "这个多少钱杯子", "多少钱这个杯子", "杯子这个多少钱"], ans: 0, exp: "Cái cốc này bao nhiêu tiền: 这个杯子 + 多少钱." },
+  { q: "Sắp xếp câu: 汉语 / 谁 / 你的 / 老师 / 是", opts: ["谁是你的汉语老师", "你的老师汉语是谁", "谁是汉语你的老师", "你的汉语是谁老师"], ans: 0, exp: "Ai là giáo viên tiếng Hán của bạn: 谁 + 是 + 你的汉语老师." },
+  { q: "Sắp xếp câu: 天气 / 今天 / 非常 / 好", opts: ["今天天气非常好", "今天天气好非常", "非常今天天气好", "天气今天非常好"], ans: 0, exp: "Thời tiết hôm nay vô cùng tốt: 今天(Thời gian) + 天气(S) + 非常好(Adj)." },
+  { q: "Sắp xếp câu: 医院 / 他 / 在 / 工作 / 吗", opts: ["他在医院工作吗", "他工作在医院吗", "在医院他工作吗", "吗他在医院工作"], ans: 0, exp: "Cấu trúc địa điểm đứng trước động từ: 他在医院工作 + 吗?" },
+  { q: "Sắp xếp câu: 几点 / 现在 / 是 / 请问", opts: ["请问现在是几点", "请问现在几点是", "现在是几点请问", "几点请问现在是"], ans: 0, exp: "Xin hỏi bây giờ là mấy giờ: 请问 + 现在是几点." },
+  { q: "Sắp xếp câu: 三个 / 儿子 / 有 / 她", opts: ["她有三个儿子", "三个儿子她有", "她三个有儿子", "儿子有三个她"], ans: 0, exp: "Cô ấy có 3 người con trai: 她(S) + 有(V) + 三个儿子(O)." },
+  { q: "Sắp xếp câu: 桌子 / 电脑 / 上 / 在", opts: ["电脑在桌子上", "在桌子上电脑", "桌子上在电脑", "电脑桌子在上"], ans: 0, exp: "Máy tính ở trên bàn: 电脑 + 在 + 桌子上." },
+  { q: "Dịch sang tiếng Việt: 我会说汉语。", opts: ["Tôi biết nói tiếng Hán.", "Tôi đang học tiếng Hán.", "Tôi không biết tiếng Hán.", "Tiếng Hán của tôi rất tốt."], ans: 0, exp: "会 + Động từ: Chỉ khả năng biết làm gì đó qua quá trình học." },
+  { q: "Dịch sang tiếng Việt: 他在后面看书呢。", opts: ["Anh ấy đang xem sách ở phía sau.", "Anh ấy đọc sách xong rồi.", "Phía sau có sách.", "Anh ấy không đọc sách."], ans: 0, exp: "在...呢 biểu thị hành động đang diễn ra." },
+  { q: "Dịch sang tiếng Việt: 今天下雨了，我没去学校。", opts: ["Hôm nay trời mưa, tôi không đi học.", "Hôm nay trời mưa, tôi đã đi học.", "Ngày mai mưa nên tôi nghỉ học.", "Trời mưa to quá."], ans: 0, exp: "没去: Đã không đi (trong quá khứ)." },
+  { q: "Dịch sang tiếng Việt: 这个苹果多少钱一斤？", opts: ["Quả táo này bao nhiêu tiền một cân?", "Quả táo kia bao tiền?", "Mua một cân táo bao tiền?", "Táo này ngon không?"], ans: 0, exp: "多少钱一斤: Bao nhiêu tiền 1 cân." },
+  { q: "Dịch sang tiếng Việt: 请坐，请喝茶。", opts: ["Mời ngồi, mời uống trà.", "Mời vào uống nước.", "Mời bạn uống trà.", "Xin lỗi, tôi đang uống trà."], ans: 0, exp: "请: Mời." },
+  { q: "Dịch sang tiếng Trung: Ngày mai bạn có đi xem phim không?", opts: ["明天你去看电影吗？", "昨天你去电影吗？", "明天你看电影呢？", "你明天去电影吗？"], ans: 0, exp: "明天 (Ngày mai) + 你去看电影吗？" },
+  { q: "Dịch sang tiếng Trung: Cô ấy là bạn học của tôi.", opts: ["她是我的同学。", "她是我的朋友。", "她是我的老师。", "她同学是我。"], ans: 0, exp: "同学: Bạn học." },
+  { q: "Dịch sang tiếng Trung: Tôi không biết viết chữ Hán này.", opts: ["我不会写这个汉字。", "我不写这个汉字。", "这个汉字我没写。", "我不知汉字。"], ans: 0, exp: "不会写: Không biết viết (không có kỹ năng)." },
+  { q: "Dịch sang tiếng Trung: Con mèo của bạn ở đâu?", opts: ["你的猫在哪儿？", "猫在哪儿你的？", "你的猫在什么？", "你有猫在哪儿？"], ans: 0, exp: "在哪儿: Ở đâu?" },
+  { q: "Dịch sang tiếng Trung: Hôm nay trời nóng quá!", opts: ["今天太热了！", "今天冷极了！", "今天很热吗？", "今天不热！"], ans: 0, exp: "太...了: Quá ... rồi." },
+  { q: "Đoạn văn điền từ (1): 他的 ___ 今年不上学... (Điền từ A-E)", opts: ["C. 女儿", "A. 医生", "E. 饭店", "D. 喜欢"], ans: 0, exp: "Vế trước liệt kê '妻子和女儿' (vợ và con gái), vế sau chỉ người chưa đi học -> 女儿." },
+  { q: "Đoạn văn điền từ (2): 今年五 ___ 了", opts: ["B. 岁", "A. 医生", "E. 饭店", "D. 喜欢"], ans: 0, exp: "Đứng sau số từ chỉ năm/tuổi -> 岁 (tuổi)." },
+  { q: "Đoạn văn điền từ (3): 在一大 ___ 工作", opts: ["E. 饭店", "C. 女儿", "B. 岁", "A. 医生"], ans: 0, exp: "Nơi làm việc lớn -> 饭店 (nhà hàng/khách sạn)." },
+  { q: "Đoạn văn điền từ (4): 她很 ___ 听音乐", opts: ["D. 喜欢", "C. 女儿", "E. 饭店", "B. 岁"], ans: 0, exp: "Đứng trước động từ (nghe nhạc) -> 喜欢 (thích)." },
+  { q: "Đoạn văn điền từ (5): 大家都说李 ___ 是个好人。", opts: ["A. 医生", "E. 饭店", "C. 女儿", "D. 喜欢"], ans: 0, exp: "Danh xưng ghép với họ Lý -> 李医生 (Bác sĩ Lý)." },
+  { q: "Nối câu hỏi - đáp án: 你去哪儿？ (Bạn đi đâu?)", opts: ["我去医院。", "五十块。", "在椅子下面。", "昨天星期三。"], ans: 0, exp: "Hỏi địa điểm (哪儿) -> Đáp địa điểm (医院)." },
+  { q: "Nối câu: 现在几点？", opts: ["现在两点十分。", "五十块。", "我喜欢吃苹果。", "昨天星期三。"], ans: 0, exp: "Hỏi giờ -> 两点十分 (2 giờ 10 phút)." },
+  { q: "Nối câu: 这个多少钱？", opts: ["五十块。", "现在两点十分。", "我去医院。", "他在看书。"], ans: 0, exp: "Hỏi giá tiền -> 五十块 (50 đồng)." },
+  { q: "Nối câu: 你认识他吗？", opts: ["我不认识他。", "昨天星期三。", "我去医院。", "今天太热了。"], ans: 0, exp: "Hỏi quen biết -> 不认识 (Không quen)." },
+  { q: "Nối câu: 昨天星期几？", opts: ["昨天星期三。", "今天太热了。", "我去医院。", "他在看书。"], ans: 0, exp: "Hỏi thứ -> 星期三 (Thứ 4)." },
+  { q: "Nối câu: 你的猫在哪儿？", opts: ["在椅子下面。", "五十块。", "我去医院。", "他在看书。"], ans: 0, exp: "Hỏi vị trí con mèo -> 在椅子下面 (Dưới gầm ghế)." },
+  { q: "Nối câu: 他在做什么呢？", opts: ["他在看书。", "五十块。", "我喜欢吃苹果。", "昨天星期三。"], ans: 0, exp: "Hỏi hành động đang làm -> 看书 (Đọc sách)." },
+  { q: "Nối câu: 谁是你的汉语老师？", opts: ["王老师是我的汉语老师。", "他在看书。", "我喜欢吃苹果。", "五十块。"], ans: 0, exp: "Hỏi ai (谁) -> 王老师 (Thầy Vương)." },
+  { q: "Nối câu: 你喜欢吃什么？", opts: ["我喜欢吃苹果。", "昨天星期三。", "我去医院。", "在椅子下面。"], ans: 0, exp: "Hỏi món ăn yêu thích -> 吃苹果 (Ăn táo)." },
+  { q: "Nối câu: 今天天气怎么样？", opts: ["今天太热了。", "我喜欢吃苹果。", "五十块。", "昨天星期三。"], ans: 0, exp: "Hỏi thời tiết -> 太热了 (Quá nóng)." },
+  { q: "Phán đoán Đúng/Sai: 我爸爸是医生，他在医院工作。", opts: ["Đúng", "Sai", "Tùy ngữ cảnh", "Không dịch được"], ans: 0, exp: "Câu hoàn toàn đúng ngữ pháp và logic (Bố là bác sĩ, làm việc ở bệnh viện)." },
+  { q: "Phán đoán Đúng/Sai: 明天星期八。", opts: ["Sai", "Đúng", "Tùy", "Không xác định"], ans: 0, exp: "Sai thực tế. Một tuần chỉ có đến thứ 7 (星期六) và chủ nhật (星期天/日), không có 星期八." },
+  { q: "Phán đoán Đúng/Sai: 昨天天气很冷，我喝米饭。", opts: ["Sai", "Đúng", "Tùy", "Không xác định"], ans: 0, exp: "Sai logic từ vựng. Phải là '吃米饭' (ăn cơm), không phải '喝米饭' (uống cơm)." },
+  { q: "Phán đoán Đúng/Sai: 我的杯子在桌子上。", opts: ["Đúng", "Sai", "Tùy", "Không xác định"], ans: 0, exp: "Cấu trúc chỉ phương hướng vị trí hoàn toàn chính xác." },
+  { q: "Phán đoán Đúng/Sai: 他是一只漂亮的小狗。", opts: ["Sai", "Đúng", "Tùy", "Không xác định"], ans: 0, exp: "Sai đại từ. Con vật phải dùng đại từ '它' (Nó), không dùng '他' (Anh ấy)." },
+  { q: "Phán đoán Đúng/Sai: 我们坐出租车去北京。", opts: ["Đúng", "Sai", "Tùy", "Không xác định"], ans: 0, exp: "Câu diễn tả phương tiện di chuyển chính xác." },
+  { q: "Phán đoán Đúng/Sai: 三个苹果，十块钱。", opts: ["Đúng", "Sai", "Tùy", "Không xác định"], ans: 0, exp: "Câu đúng ngữ pháp và ngữ cảnh giao tiếp mua bán thực tế." },
+  { q: "Phán đoán Đúng/Sai: 妈妈没喜欢吃水果。", opts: ["Sai", "Đúng", "Tùy", "Không xác định"], ans: 0, exp: "Sai. Phủ định của 喜欢 (thích) ở hiện tại/thói quen phải là 不喜欢, không dùng 没." },
+  { q: "Phán đoán Đúng/Sai: 下雨了，天气很冷。", opts: ["Đúng", "Sai", "Tùy", "Không xác định"], ans: 0, exp: "Câu mô tả trạng thái tự nhiên đúng logic." },
+  { q: "Phán đoán Đúng/Sai: 我明天去买东西了。", opts: ["Sai", "Đúng", "Tùy", "Không xác định"], ans: 0, exp: "Sai. 明天 là sự việc tương lai chưa xảy ra, không thể dùng trợ từ hoàn tất '了' ở cuối." },
+  { q: "Hội thoại: 很高兴认识你！ -> Đáp lại: ___", opts: ["我也很高兴", "没关系", "谢谢", "不客气"], ans: 0, exp: "Đáp lại 'Rất vui được gặp bạn' -> 'Tôi cũng rất vui' (我也很高兴)." },
+  { q: "Hội thoại: ___？ -> 我今年二十岁。", opts: ["你多大", "你好吗", "你叫什么", "你在哪儿"], ans: 0, exp: "Câu trả lời là tuổi tác -> Hỏi 'Bạn bao nhiêu tuổi' (你多大)." },
+  { q: "Hội thoại: 你会说汉语吗？ -> ___。", opts: ["我不会", "我没做", "我不是", "我不好"], ans: 0, exp: "Phủ định của kỹ năng 会 -> 不会 (Tôi không biết)." },
+  { q: "Hội thoại: 昨天你去哪儿了？ -> ___。", opts: ["我去了饭店", "我不去饭店", "我想去饭店", "饭店很好"], ans: 0, exp: "Hỏi sự việc trong quá khứ (去了) -> Trả lời 去了饭店 (Đã đi nhà hàng)." },
+  { q: "Hội thoại: 你们班有多少学生？ -> ___。", opts: ["八十个", "八十岁", "八十块", "八十天"], ans: 0, exp: "Hỏi số lượng học sinh -> Lượng từ '个' (80 người)." }
+];
+
+let tState = {hz:true, py:true, vi:true};
+
+let _audioCtx = null;
+function getAudioCtx() { if (!_audioCtx || _audioCtx.state === 'closed') _audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return _audioCtx; }
+function ensureAudio() { const ctx = getAudioCtx(); if (ctx.state === 'suspended') ctx.resume(); }
+document.addEventListener('touchstart', ensureAudio, {once: true}); document.addEventListener('click', ensureAudio, {once: true});
+function playTing() { try { ensureAudio(); const ctx = getAudioCtx(); const o = ctx.createOscillator(), g = ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(880, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime+0.1); g.gain.setValueAtTime(0.12, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.3); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.3); } catch(e){} }
+function playBuzz() { try { ensureAudio(); const ctx = getAudioCtx(); const o = ctx.createOscillator(), g = ctx.createGain(); o.type='sawtooth'; o.frequency.setValueAtTime(220, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(110, ctx.currentTime+0.15); g.gain.setValueAtTime(0.07, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.2); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.2); } catch(e){} }
+function speakText(text) { if (!window.speechSynthesis) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=0.9; window.speechSynthesis.speak(u); }
+
+// Toggle Tabs
+function switchMode(mode) {
+  document.getElementById('tab-table').classList.toggle('active', mode==='table');
+  document.getElementById('tab-quiz').classList.toggle('active', mode==='quiz');
+  document.getElementById('table-mode').style.display = mode==='table' ? 'flex' : 'none';
+  document.getElementById('quiz-mode').classList.toggle('active', mode==='quiz');
+  document.getElementById('game-dash').style.display = mode==='table' ? 'flex' : 'none';
+  if (mode === 'quiz' && document.getElementById('quiz-container').innerHTML.trim() === '') renderQuiz();
+}
+
+function toggleCol(type) {
+  tState[type] = !tState[type];
+  document.getElementById('btn-'+type).classList.toggle('off', !tState[type]);
+  document.querySelectorAll('.js-'+type).forEach(c => c.classList.toggle('blur', !tState[type]));
+}
+
+// Render Table (Tự gõ)
+function renderTable() {
+  const tbody = document.getElementById('game-body');
+  tbody.innerHTML = hsk1Data.map((item) => {
+    const cleanSent = item.exZh.replace(/[。，！？、：；（）“”‘’"'\s]/g, '');
+    return `<tr>
+      <td class="c-hz js-hz"><button class="tts" onclick="event.stopPropagation();speakText('${item.hz}')">🔊</button><span>${item.hz}</span></td>
+      <td class="c-py js-py">${item.py}</td>
+      <td class="c-vi js-vi">${item.vi}</td>
+      <td>
+        <input type="text" class="gi inp-hz" data-correct="${item.hz}" placeholder="Viết...">
+      </td>
+      <td>
+        <div class="sentence-row">
+          <input type="text" class="gi inp-sent" data-correct="${cleanSent}" placeholder="Dịch: ${item.exVi}">
+          <button class="tts" onclick="event.stopPropagation();speakText('${item.exZh}')">🔊</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  
+  attachInputEvents();
+}
+
+function attachInputEvents() {
+  const inputs = Array.from(document.querySelectorAll('.gi'));
+  inputs.forEach((inp, idx) => {
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { 
+        e.preventDefault(); 
+        const checkedOnce = inp.classList.contains('correct') || inp.classList.contains('wrong');
+        validateInput(inp); 
+        
+        // Nếu đã được chấm điểm (có màu đúng/sai), bấm Enter lần nữa sẽ chuyển sang ô tiếp theo
+        if (checkedOnce) {
+          const nextInp = inputs[idx + 1];
+          if (nextInp) nextInp.focus();
+        }
+      }
+    });
+    inp.addEventListener('blur', (e) => {
+      if(e.target.value.trim() !== '') validateInput(e.target);
+    });
+  });
+}
+
+function validateInput(inp) {
+  const target = inp.dataset.correct;
+  const userVal = inp.value.replace(/[。，！？、：；（）“”‘’"'\s]/g, '');
+
+  if (userVal === target) {
+    if (!inp.classList.contains('correct')) {
+      inp.classList.remove('wrong'); inp.classList.add('correct'); playTing(); updateProgress();
+    }
+  } else {
+    if (inp.value.trim() !== '') {
+      inp.classList.remove('correct'); inp.classList.add('wrong'); playBuzz();
+    } else {
+      inp.classList.remove('correct', 'wrong');
+    }
+  }
+}
+
+function updateProgress() {
+  const total = hsk1Data.length * 2; 
+  const completed = document.querySelectorAll('.gi.correct').length;
+  document.getElementById('prog-text').textContent = `${completed} / ${total}`;
+  document.getElementById('pfill').style.width = `${(completed/total)*100}%`;
+  if (completed === total) { setTimeout(() => alert("Hoàn thành xuất sắc! Bạn đã nhập đúng toàn bộ bảng từ và câu. 🌿"), 500); }
+}
+
+function updateQuizProgress() {
+  const total = quizData.length;
+  const answered = document.querySelectorAll('#quiz-container input[type="radio"]:checked').length;
+  document.getElementById('quiz-prog-text').textContent = `${answered} / ${total}`;
+  document.getElementById('quiz-pfill').style.width = `${(answered/total)*100}%`;
+}
+
+// Render Quiz
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = quizData.map((item, index) => `
+    <div class="q-card" id="qcard-${index}">
+      <div class="q-title">Câu ${index + 1}: ${item.q}</div>
+      <div class="q-opts">
+        ${item.opts.map((opt, oi) => `
+          <label class="q-opt-lbl" id="lbl-q${index}-o${oi}">
+            <input type="radio" name="q${index}" value="${oi}" onchange="updateQuizProgress()"><span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>`).join('');
+  updateQuizProgress();
+}
+
+function gradeQuiz() {
+  let score = 0; let answered = 0; let wrongItemsHtml = '';
+  document.querySelectorAll('.q-opt-lbl').forEach(el => el.classList.remove('correct-ans','wrong-ans'));
+  
+  quizData.forEach((item, index) => {
+    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+    if (selected) {
+      answered++; const val = parseInt(selected.value);
+      const lblSel = document.getElementById(`lbl-q${index}-o${val}`);
+      const lblCor = document.getElementById(`lbl-q${index}-o${item.ans}`);
+      
+      if (val === item.ans) {
+        score++; lblSel.classList.add('correct-ans');
+      } else {
+        lblSel.classList.add('wrong-ans'); lblCor.classList.add('correct-ans');
+        wrongItemsHtml += `
+          <div class="wrong-item">
+            <div class="wrong-item-title">❌ Câu ${index + 1}: ${item.q}</div>
+            <div class="wrong-item-ans" style="color: #d32f2f">Bạn chọn: ${item.opts[val]}</div>
+            <div class="wrong-item-ans" style="color: #388e3c; font-weight: bold;">✅ Đáp án đúng: ${item.opts[item.ans]}</div>
+            <div class="wrong-item-exp">💡 <b>Giải thích:</b> ${item.exp}</div>
+          </div>`;
+      }
+    }
+  });
+
+  if (answered < quizData.length) {
+    alert(`Bạn mới làm được ${answered}/${quizData.length} câu. Hãy chọn đầy đủ đáp án trước khi nộp bài nhé! 🌿`);
+    return;
+  }
+
+  document.getElementById('btn-submit-quiz').style.display = 'none';
+  const resultBox = document.getElementById('quiz-result');
+  resultBox.style.display = 'block';
+  document.getElementById('quiz-score-text').textContent = `${score} / ${quizData.length}`;
+  
+  let msg = "Hãy ôn lại nhé! 🌱";
+  if (score === quizData.length) msg = "Tuyệt đỉnh! Trình độ của bạn quá xuất sắc! 🏆";
+  else if (score >= quizData.length * 0.8) msg = "Rất tốt! Bạn nắm vững kiến thức HSK1! 🌟";
+  else if (score >= quizData.length * 0.5) msg = "Khá ổn! Hãy cố gắng thêm một chút nữa! 💪";
+  document.getElementById('quiz-msg').textContent = msg;
+
+  const wrongContainer = document.getElementById('wrong-summary-container');
+  if (wrongItemsHtml !== '') {
+    wrongContainer.style.display = 'block';
+    document.getElementById('wrong-items-list').innerHTML = wrongItemsHtml;
+  } else {
+    wrongContainer.style.display = 'none';
+  }
+
+  document.querySelectorAll('.quiz-wrap input[type="radio"]').forEach(i => i.disabled = true);
+  resultBox.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-wrap input[type="radio"]').forEach(i => { i.checked = false; i.disabled = false; });
+  document.querySelectorAll('.q-opt-lbl').forEach(el => el.classList.remove('correct-ans','wrong-ans'));
+  document.getElementById('btn-submit-quiz').style.display = 'block';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('wrong-summary-container').style.display = 'none';
+  document.getElementById('quiz-mode').scrollTop = 0;
+  updateQuizProgress();
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{ 
+  renderTable(); 
+  updateProgress();
+});
+</script>
+</body>
+</html>
