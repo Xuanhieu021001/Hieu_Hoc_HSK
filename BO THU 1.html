@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Phân Loại Bộ Thủ 🍃✨ Khu Vườn Của Hiếu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#4f7942; --forest-dark:#375a2d; --forest-light:#8fbf7a;
+    --amber:#d9a441; --amber-dark:#b8802a; --amber-light:#f3d38a;
+    --cream:#fbf6e9; --ink:#2e3d24;
+    --danger:#c9503f; --ok:#3f8f5c; --sky:#4a72b8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+  html,body{margin:0;padding:0;height:100%;overscroll-behavior-y:none;}
+  body{
+    font-family:'Be Vietnam Pro',sans-serif; color:var(--ink); min-height:100vh; min-height:100dvh; overflow-x:hidden; position:relative;
+    background:radial-gradient(ellipse at top, #cfe6b8 0%, #a9cf8e 35%, #6f9e5e 75%, #4a7440 100%);
+    -webkit-text-size-adjust:100%;
+    padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
+  }
+  h1,h2,h3,.font-title{font-family:'Baloo 2',cursive;}
+  button{-webkit-appearance:none;appearance:none;user-select:none;-webkit-user-select:none;font-family:inherit;cursor:pointer;border:none;}
+  input{-webkit-appearance:none;appearance:none;font-family:inherit;}
+  .hanzi{font-family:'Noto Sans SC',sans-serif;}
+  .pinyin{font-family:'Noto Sans',sans-serif;}
+
+  #ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+  .leaf{position:absolute;top:-40px;font-size:22px;opacity:.75;animation:fall linear infinite;}
+  .firefly{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px 4px #ffe98a;animation:flicker 3.5s ease-in-out infinite, drift 12s linear infinite;}
+  @keyframes fall{0%{transform:translateY(-5vh) rotate(0deg);}100%{transform:translateY(105vh) rotate(360deg);}}
+  @keyframes flicker{0%,100%{opacity:.15;}50%{opacity:.9;}}
+  @keyframes drift{0%{margin-left:0;}50%{margin-left:40px;}100%{margin-left:0;}}
+
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:18px calc(16px + env(safe-area-inset-right)) 60px calc(16px + env(safe-area-inset-left));}
+  .card{background:var(--cream);border-radius:26px;box-shadow:0 14px 0 rgba(46,61,36,.18), 0 20px 40px rgba(46,61,36,.25);border:3px solid #eadfba;padding:24px 20px;position:relative;}
+  .badge{display:inline-block;background:var(--forest);color:#fff;padding:5px 14px;border-radius:999px;font-weight:700;font-size:.8rem;}
+  .title{text-align:center;font-size:1.9rem;color:var(--forest-dark);margin:6px 0 2px;text-shadow:2px 2px 0 #fff8e2;}
+  .subtitle{text-align:center;color:#5c6b4f;font-weight:600;margin-bottom:16px;}
+
+  .btn{background:var(--forest);color:#fff;font-weight:700;font-size:1rem;padding:14px 22px;border-radius:16px;box-shadow:0 5px 0 var(--forest-dark);transition:transform .08s;}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--forest-dark);}
+  .btn.amber{background:var(--amber);box-shadow:0 5px 0 var(--amber-dark);}
+  .btn.sky{background:var(--sky);box-shadow:0 5px 0 #2f4a78;}
+  .btn.ghost{background:#fff;color:var(--forest-dark);border:2px solid var(--forest-light);box-shadow:none;}
+  .btn.danger{background:var(--danger);box-shadow:0 5px 0 #8b3226;}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .btn.big{width:100%;font-size:1.1rem;padding:18px;}
+  input[type=text]{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--forest-light);font-size:16px;font-family:inherit;outline:none;background:#fff;}
+  input[type=text]:focus{border-color:var(--forest);}
+  label.field{display:block;font-weight:700;color:var(--forest-dark);margin-bottom:8px;}
+
+  .home-toggle{position:absolute;top:16px;left:16px;font-size:1.3rem;background:none;color:var(--forest-dark);}
+  .rules-toggle{position:absolute;top:16px;right:16px;font-size:1.3rem;background:none;color:var(--forest-dark);}
+  .you-tag{display:block;text-align:center;font-weight:700;color:var(--amber-dark);margin-bottom:10px;font-size:.9rem;}
+  .small{font-size:.8rem;color:#6b7a5c;text-align:center;margin-top:8px;}
+
+  /* menu */
+  .mode-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+  .mode-card{background:#fff;border-radius:20px;padding:18px;border:3px solid #eadfba;display:flex;align-items:center;gap:14px;transition:transform .1s;text-align:left;}
+  .mode-card:active{transform:translateY(3px);}
+  .mode-card .em{font-size:2.6rem;flex-shrink:0;}
+  .mode-card .mt{font-family:'Baloo 2';font-weight:700;color:var(--forest-dark);font-size:1.1rem;}
+  .mode-card .md{font-size:.82rem;color:#6b7a5c;margin-top:2px;}
+
+  /* sorting game */
+  .timerbar-wrap{background:#e6dfc4;border-radius:999px;height:14px;overflow:hidden;margin-bottom:10px;border:2px solid #d8cfa4;}
+  .timerbar{height:100%;background:linear-gradient(90deg,var(--forest-light),var(--danger));transition:width 1s linear;}
+  .score-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;color:var(--forest-dark);}
+  .combo-tag{background:var(--amber);color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;}
+  .spotlight{text-align:center;background:#fff;border-radius:24px;border:4px dashed var(--forest-light);padding:26px 10px;margin-bottom:16px;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .spotlight .hz{font-size:5rem;font-weight:700;color:var(--forest-dark);animation:dropIn .35s ease-out;}
+  @keyframes dropIn{0%{transform:translateY(-40px) scale(.7);opacity:0;}70%{transform:translateY(4px) scale(1.05);opacity:1;}100%{transform:translateY(0) scale(1);}}
+  .spotlight .py{margin-top:4px;font-weight:700;color:var(--amber-dark);font-size:1.1rem;}
+  .spotlight.flash-ok{animation:flashOk .4s;}
+  .spotlight.flash-bad{animation:flashBad .4s;}
+  @keyframes flashOk{0%{background:#e3f6e8;}100%{background:#fff;}}
+  @keyframes flashBad{0%{background:#fbe7e4;}100%{background:#fff;}}
+
+  .bucket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  @media(min-width:480px){.bucket-grid{grid-template-columns:repeat(4,1fr);}}
+  .bucket{border-radius:16px;padding:12px 6px;text-align:center;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s;}
+  .bucket:active{transform:translateY(3px);}
+  .bucket .sym{font-size:1.7rem;font-weight:700;}
+  .bucket .nm{font-size:.65rem;font-weight:700;opacity:.95;margin-top:2px;line-height:1.15;}
+  .bucket.correct-flash{animation:pulseOk .5s;}
+  .bucket.wrong-flash{animation:pulseBad .5s;}
+  .bucket.reveal{outline:3px solid #fff;outline-offset:2px;}
+  @keyframes pulseOk{0%{transform:scale(1);}40%{transform:scale(1.12);}100%{transform:scale(1);}}
+  @keyframes pulseBad{0%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}100%{transform:translateX(0);}}
+
+  /* flashcards */
+  .lesson-section{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;border:2px solid #eadfba;}
+  .lesson-section h3{margin:0 0 6px;color:var(--forest-dark);font-size:1.1rem;}
+  .lesson-section .rule-txt{font-size:.88rem;color:#4a4a3a;margin-bottom:10px;line-height:1.5;}
+  .char-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .char-chip{background:#f7f3e2;border-radius:14px;padding:10px 14px;text-align:center;min-width:64px;}
+  .char-chip .cz{font-size:1.8rem;font-weight:700;}
+  .char-chip .cp{font-size:.78rem;font-weight:700;color:var(--amber-dark);margin-top:2px;}
+
+  /* matching game */
+  .match-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  @media(min-width:480px){.match-grid{grid-template-columns:repeat(4,1fr);}}
+  .match-card{aspect-ratio:1/1;background:var(--forest);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--forest-dark);color:#fff;font-size:1.6rem;font-weight:700;padding:4px;text-align:center;transition:transform .15s;}
+  .match-card.flipped{background:#fff;color:var(--ink);box-shadow:0 4px 0 #cfd6bd;font-size:.72rem;}
+  .match-card.flipped.sym{font-size:2rem;color:var(--forest-dark);}
+  .match-card.matched{background:#e3f6e8;color:var(--ok);box-shadow:0 4px 0 #bfe0c8;}
+  .match-stats{display:flex;justify-content:center;gap:20px;margin:10px 0;font-weight:700;color:#5c6b4f;}
+
+  /* leaderboard */
+  .lb-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.08);}
+  .lb-row .medal{font-size:1.3rem;width:28px;text-align:center;}
+  .lb-row .nm{flex:1;font-weight:700;}
+  .lb-row .sc{font-family:'Baloo 2';color:var(--forest-dark);font-size:1.15rem;}
+  .lb-row .meta{font-size:.7rem;color:#8a8a7a;}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(46,61,36,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;}
+  .modal{background:var(--cream);border-radius:22px;padding:22px;max-width:460px;width:100%;max-height:80vh;overflow:auto;}
+  .modal ul{padding-left:20px;line-height:1.7;}
+  .final-trophy{font-size:4rem;text-align:center;}
+  .final-name{text-align:center;font-family:'Baloo 2';font-size:1.6rem;color:var(--forest-dark);}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;}
+  .stat-box{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.08);}
+  .stat-box .v{font-family:'Baloo 2';font-size:1.5rem;color:var(--forest-dark);}
+  .stat-box .l{font-size:.7rem;color:#6b7a5c;}
+  .confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:60;pointer-events:none;}
+  .footer-actions{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<div id="ambient"></div>
+<div class="wrap"><div class="card" id="app">Đang tải khu vườn...</div></div>
+
+<script>
+/* ============ DATA: 11 bộ thủ ============ */
+const GROUP_COLORS = ['#4f7942','#d9793f','#4a72b8','#b8802a','#8a5fb8','#3f8f8f','#c9503f','#5f8f3f','#a5551f','#4a5fb8','#7a5f3f'];
+const RADICALS = [
+  { symbol:'亻', name:'Nhân đứng', meaning:'liên quan đến con người', chars:[
+    {char:'你', pinyin:'nǐ'},{char:'他', pinyin:'tā'},{char:'们', pinyin:'men'} ]},
+  { symbol:'女', name:'Nữ', meaning:'liên quan đến phụ nữ, người thân nữ', chars:[
+    {char:'妈', pinyin:'mā'},{char:'奶', pinyin:'nǎi'},{char:'姐', pinyin:'jiě'} ]},
+  { symbol:'心', name:'Tâm', meaning:'liên quan đến tâm tư, cảm xúc', chars:[
+    {char:'恩', pinyin:'ēn'},{char:'想', pinyin:'xiǎng'},{char:'念', pinyin:'niàn'} ]},
+  { symbol:'忄', name:'Tâm đứng', meaning:'biến thể của Tâm, cảm xúc', chars:[
+    {char:'悦', pinyin:'yuè'},{char:'快', pinyin:'kuài'},{char:'情', pinyin:'qíng'} ]},
+  { symbol:'扌', name:'Thủ (Tay)', meaning:'liên quan đến hành động của tay', chars:[
+    {char:'打', pinyin:'dǎ'},{char:'提', pinyin:'tí'},{char:'拍', pinyin:'pāi'} ]},
+  { symbol:'目', name:'Mục', meaning:'liên quan đến mắt, nhìn', chars:[
+    {char:'眼', pinyin:'yǎn'},{char:'睛', pinyin:'jīng'},{char:'睡', pinyin:'shuì'} ]},
+  { symbol:'口', name:'Khẩu', meaning:'liên quan đến miệng, ăn uống, lời nói', chars:[
+    {char:'吃', pinyin:'chī'},{char:'喝', pinyin:'hē'},{char:'叫', pinyin:'jiào'} ]},
+  { symbol:'足', name:'Túc', meaning:'liên quan đến chân, đi lại', chars:[
+    {char:'跑', pinyin:'pǎo'},{char:'跳', pinyin:'tiào'},{char:'踢', pinyin:'tī'} ]},
+  { symbol:'力', name:'Lực', meaning:'liên quan đến sức mạnh, nỗ lực', chars:[
+    {char:'加', pinyin:'jiā'},{char:'动', pinyin:'dòng'},{char:'努', pinyin:'nǔ'} ]},
+  { symbol:'月', name:'Nguyệt (thân thể)', meaning:'liên quan đến cơ thể, bộ phận cơ thể', chars:[
+    {char:'肚', pinyin:'dù'},{char:'脚', pinyin:'jiǎo'},{char:'脸', pinyin:'liǎn'} ]},
+  { symbol:'身', name:'Thân', meaning:'liên quan đến thân thể, hành động của thân', chars:[
+    {char:'躺', pinyin:'tǎng'},{char:'躲', pinyin:'duǒ'},{char:'射', pinyin:'shè'} ]},
+];
+function allChars(){
+  const list = [];
+  RADICALS.forEach((r,ri)=>{ r.chars.forEach(c=> list.push({...c, radicalIdx:ri})); });
+  return list;
+}
+const ALL_CHARS = allChars();
+
+const FIREBASE_URL = 'https://pinyin-battle-default-rtdb.asia-southeast1.firebasedatabase.app';
+const SCORES_PATH = '/radical_sort_scores_v1.json';
+const GAME_SECONDS = 60;
+
+const MASCOT_GOOD = ["Nhanh và chuẩn! 🦊🔥","Đỉnh của chóp!","Mắt thần bộ thủ đây rồi!","Ngon lành cành đào! 🍃"];
+const MASCOT_BAD = ["Hụt xíu, để ý lại bộ thủ nha!","Không sao, tốc độ lên nào!"];
+
+/* ============ helpers ============ */
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function uid(){return 'p_'+Math.random().toString(36).slice(2)+Date.now().toString(36);}
+function escapeHtml(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ============ audio & confetti ============ */
+let audioCtx=null;
+function unlockAudio(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const b=audioCtx.createBuffer(1,1,22050), s=audioCtx.createBufferSource();
+    s.buffer=b; s.connect(audioCtx.destination); s.start(0);
+  }catch(e){}
+}
+function beep(freq=440,dur=0.12,type='sine',vol=0.18){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.value=freq; g.gain.value=vol;
+    o.connect(g); g.connect(audioCtx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+dur);
+    o.stop(audioCtx.currentTime+dur+0.02);
+  }catch(e){}
+}
+function playCorrect(){ beep(660,0.08); setTimeout(()=>beep(880,0.12),90); }
+function playWrong(){ beep(180,0.18,'sawtooth',0.14); }
+function playFlip(){ beep(500,0.05); }
+function playWin(){ beep(523,0.1); setTimeout(()=>beep(659,0.1),110); setTimeout(()=>beep(784,0.22),220); }
+function playTick(){ beep(320,0.04,'square',0.06); }
+function burstConfetti(colors){
+  for(let i=0;i<36;i++){
+    const el=document.createElement('div'); el.className='confetti';
+    el.style.left=Math.random()*100+'vw'; el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(el);
+    const dur=1800+Math.random()*1400;
+    el.animate([{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:`translateY(100vh) rotate(${360+Math.random()*360}deg)`,opacity:.9}],{duration:dur,easing:'ease-in'});
+    setTimeout(()=>el.remove(), dur+50);
+  }
+}
+function setupAmbient(){
+  const box=document.getElementById('ambient');
+  const leafEmoji=['🍃','🍂','🌿'];
+  for(let i=0;i<10;i++){const l=document.createElement('div');l.className='leaf';l.textContent=leafEmoji[i%leafEmoji.length];l.style.left=Math.random()*100+'vw';l.style.animationDuration=(10+Math.random()*10)+'s';l.style.animationDelay=(Math.random()*10)+'s';box.appendChild(l);}
+  for(let i=0;i<14;i++){const f=document.createElement('div');f.className='firefly';f.style.left=Math.random()*100+'vw';f.style.top=(10+Math.random()*80)+'vh';f.style.animationDelay=(Math.random()*4)+'s, '+(Math.random()*8)+'s';box.appendChild(f);}
+}
+function armAudioUnlock(){
+  const unlock=()=>{ unlockAudio(); document.removeEventListener('touchstart',unlock); document.removeEventListener('click',unlock); };
+  document.addEventListener('touchstart',unlock,{once:true,passive:true});
+  document.addEventListener('click',unlock,{once:true});
+}
+
+/* ============ Firebase leaderboard ============ */
+async function loadScores(){
+  try{
+    const res = await fetch(FIREBASE_URL+SCORES_PATH, {cache:'no-store'});
+    if(!res.ok) return [];
+    const data = await res.json();
+    if(!data) return [];
+    return Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+  }catch(e){ return []; }
+}
+async function saveScoreEntry(entry){
+  try{
+    const current = await loadScores();
+    current.push(entry);
+    current.sort((a,b)=>b.score-a.score);
+    const top = current.slice(0,30);
+    await fetch(FIREBASE_URL+SCORES_PATH, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(top) });
+  }catch(e){ console.error('save score failed', e); }
+}
+
+/* ============ app state ============ */
+const myId = uid();
+let myName = '';
+let joined = false;
+const app = document.getElementById('app');
+
+function render(){ renderRouter(); }
+let currentView = 'join';
+function renderRouter(){
+  if(!joined){ renderJoin(); return; }
+  if(currentView==='menu'){ renderMenu(); return; }
+  if(currentView==='study'){ renderStudy(); return; }
+  if(currentView==='sort'){ renderSortIntro(); return; }
+  if(currentView==='match'){ renderMatchIntro(); return; }
+  if(currentView==='leaderboard'){ renderLeaderboardScreen(); return; }
+  renderMenu();
+}
+
+/* ============ JOIN ============ */
+function renderJoin(){
+  app.innerHTML = `
+    <div class="badge">🍃 Khu Vườn Của Hiếu</div>
+    <h1 class="title">Phân Loại Bộ Thủ</h1>
+    <div class="subtitle">Nhìn chữ — nhớ bộ — nhanh tay xếp đúng!</div>
+    <label class="field">Tên của bạn</label>
+    <input type="text" id="nameInput" placeholder="Ví dụ: An, Bình..." maxlength="18" value="${myName}">
+    <button class="btn big" id="joinBtn" style="margin-top:14px;">🚀 Vào khu vườn</button>
+  `;
+  document.getElementById('nameInput').addEventListener('input', e=>{ myName=e.target.value; });
+  document.getElementById('joinBtn').addEventListener('click', ()=>{
+    const v = (myName||'').trim();
+    if(!v){ alert('Nhập tên trước đã nha! 😊'); return; }
+    myName=v; joined=true; currentView='menu'; render();
+  });
+}
+
+/* ============ MENU ============ */
+function renderMenu(){
+  app.innerHTML = `
+    <button class="rules-toggle" id="rulesBtn" title="Luật chơi">❓</button>
+    <div class="badge">🍃 Khu Vườn Của Hiếu</div>
+    <h1 class="title">Phân Loại Bộ Thủ</h1>
+    <span class="you-tag">Xin chào, ${escapeHtml(myName)}!</span>
+    <div class="mode-grid">
+      <button class="mode-card" data-go="study">
+        <div class="em">🗂️</div>
+        <div><div class="mt">Học bộ thủ</div><div class="md">Lật thẻ ghi nhớ 11 bộ thủ trước khi chơi</div></div>
+      </button>
+      <button class="mode-card" data-go="sort">
+        <div class="em">🎯</div>
+        <div><div class="mt">Phân loại tốc độ (${GAME_SECONDS}s)</div><div class="md">Chữ hiện lên — bấm đúng giỏ bộ thủ thật nhanh!</div></div>
+      </button>
+      <button class="mode-card" data-go="match">
+        <div class="em">🔗</div>
+        <div><div class="mt">Ghép cặp trí nhớ</div><div class="md">Lật thẻ tìm đúng cặp bộ thủ – ý nghĩa</div></div>
+      </button>
+      <button class="mode-card" data-go="leaderboard">
+        <div class="em">🏆</div>
+        <div><div class="mt">Bảng thành tích</div><div class="md">Xem điểm cao nhất của cả lớp</div></div>
+      </button>
+    </div>
+  `;
+  document.querySelectorAll('[data-go]').forEach(b=>{
+    b.addEventListener('click', ()=>{ currentView=b.dataset.go; render(); });
+  });
+  document.getElementById('rulesBtn').addEventListener('click', showRules);
+}
+
+function showRules(){
+  const bg=document.createElement('div'); bg.className='modal-bg';
+  bg.innerHTML = `<div class="modal">
+    <h2 class="font-title" style="color:var(--forest-dark);">📜 Hướng dẫn</h2>
+    <ul>
+      <li><b>🗂️ Học bộ thủ:</b> xem 11 bộ thủ, mỗi bộ có 3 chữ ví dụ, có màu riêng để dễ liên tưởng.</li>
+      <li><b>🎯 Phân loại tốc độ:</b> trong ${GAME_SECONDS} giây, chữ Hán hiện lên liên tục — bấm đúng giỏ bộ thủ tương ứng. Đúng liên tiếp có combo nhân điểm, sai sẽ mất combo.</li>
+      <li><b>🔗 Ghép cặp trí nhớ:</b> lật 2 thẻ mỗi lượt, tìm đúng cặp "bộ thủ – ý nghĩa".</li>
+      <li><b>🏆 Bảng thành tích:</b> điểm cao nhất của "Phân loại tốc độ" được lưu chung cho cả lớp xem.</li>
+    </ul>
+    <button class="btn" id="closeRules" style="width:100%;">Đã hiểu, chơi thôi!</button>
+  </div>`;
+  document.body.appendChild(bg);
+  bg.querySelector('#closeRules').addEventListener('click', ()=>bg.remove());
+  bg.addEventListener('click', e=>{ if(e.target===bg) bg.remove(); });
+}
+
+function homeBtnHtml(){ return `<button class="home-toggle" id="homeBtn" title="Về trang chính">🏠</button>`; }
+function wireHome(){ document.getElementById('homeBtn').addEventListener('click', ()=>{ currentView='menu'; render(); }); }
+
+/* ================================================================
+   HỌC BỘ THỦ (flashcards)
+================================================================ */
+function renderStudy(){
+  const groupsHtml = RADICALS.map((r,ri)=>{
+    const color = GROUP_COLORS[ri % GROUP_COLORS.length];
+    const charsHtml = r.chars.map(c=>`
+      <div class="char-chip">
+        <div class="cz hanzi" style="color:${color};">${c.char}</div>
+        <div class="cp pinyin">${escapeHtml(c.pinyin)}</div>
+      </div>`).join('');
+    return `
+    <div class="lesson-section" style="border-color:${color};">
+      <h3><span class="hanzi" style="color:${color};font-size:1.5rem;">${r.symbol}</span> Bộ ${escapeHtml(r.name)}</h3>
+      <div class="rule-txt">${escapeHtml(r.meaning)}</div>
+      <div class="char-row">${charsHtml}</div>
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `
+    ${homeBtnHtml()}
+    <h1 class="title" style="font-size:1.4rem;">🗂️ Học bộ thủ</h1>
+    <div class="subtitle">Mỗi bộ 1 màu riêng — nhìn màu là nhớ nhóm!</div>
+    ${groupsHtml}
+    <div class="footer-actions">
+      <button class="btn big" id="toSortBtn">🎯 Sẵn sàng chơi Phân loại tốc độ!</button>
+    </div>
+  `;
+  wireHome();
+  document.getElementById('toSortBtn').addEventListener('click', ()=>{ currentView='sort'; render(); });
+}
+
+/* ================================================================
+   PHÂN LOẠI TỐC ĐỘ (sorting arcade game)
+================================================================ */
+let sortPool = [], sortIdx = 0, sortScore = 0, sortCombo = 0, sortBestCombo = 0, sortCorrectCount = 0, sortTotalCount = 0;
+let sortTimeLeft = GAME_SECONDS, sortTimerHandle = null, sortLocked = false;
+
+function renderSortIntro(){
+  app.innerHTML = `
+    ${homeBtnHtml()}
+    <h1 class="title" style="font-size:1.4rem;">🎯 Phân loại tốc độ</h1>
+    <div class="subtitle">Chữ hiện lên — bấm đúng giỏ bộ thủ thật nhanh!</div>
+    <div class="lesson-section">
+      <div class="rule-txt">
+        • Có ${GAME_SECONDS} giây, càng nhiều câu đúng càng nhiều điểm.<br>
+        • Đúng liên tiếp sẽ có <b>combo nhân điểm</b> (combo càng cao, điểm mỗi câu càng nhiều).<br>
+        • Bấm sai sẽ mất combo, nhưng không sao — cứ tiếp tục thật nhanh!
+      </div>
+    </div>
+    <button class="btn big amber" id="startSortBtn">🚀 Bắt đầu!</button>
+  `;
+  wireHome();
+  document.getElementById('startSortBtn').addEventListener('click', startSortGame);
+}
+
+function startSortGame(){
+  sortPool = shuffle(ALL_CHARS);
+  sortIdx = 0; sortScore = 0; sortCombo = 0; sortBestCombo = 0; sortCorrectCount = 0; sortTotalCount = 0;
+  sortTimeLeft = GAME_SECONDS; sortLocked = false;
+  currentView = 'sort-playing';
+  renderSortPlay();
+  clearInterval(sortTimerHandle);
+  sortTimerHandle = setInterval(()=>{
+    sortTimeLeft -= 1;
+    const bar = document.getElementById('sortTimerBar');
+    if(bar) bar.style.width = Math.max(0,(sortTimeLeft/GAME_SECONDS)*100)+'%';
+    const tl = document.getElementById('sortTimeLeft');
+    if(tl) tl.textContent = sortTimeLeft+'s';
+    if(sortTimeLeft<=5 && sortTimeLeft>0) playTick();
+    if(sortTimeLeft<=0){ clearInterval(sortTimerHandle); endSortGame(); }
+  }, 1000);
+}
+
+function currentSortChar(){
+  if(sortIdx>=sortPool.length){ sortPool = shuffle(ALL_CHARS); sortIdx=0; }
+  return sortPool[sortIdx];
+}
+
+function renderSortPlay(){
+  const c = currentSortChar();
+  const buckets = shuffle(RADICALS.map((r,ri)=>({...r, ri})));
+  app.innerHTML = `
+    ${homeBtnHtml()}
+    <div class="timerbar-wrap"><div class="timerbar" id="sortTimerBar" style="width:${(sortTimeLeft/GAME_SECONDS)*100}%"></div></div>
+    <div class="score-row">
+      <span>⭐ ${sortScore} điểm</span>
+      <span id="sortTimeLeft">${sortTimeLeft}s</span>
+      <span class="combo-tag" style="visibility:${sortCombo>1?'visible':'hidden'};">🔥 Combo ${sortCombo}</span>
+    </div>
+    <div class="spotlight" id="spotlight">
+      <div class="hz hanzi">${c.char}</div>
+      <div class="py pinyin">${escapeHtml(c.pinyin)}</div>
+    </div>
+    <div class="bucket-grid" id="bucketGrid"></div>
+  `;
+  wireHome();
+  const grid = document.getElementById('bucketGrid');
+  buckets.forEach(r=>{
+    const b = document.createElement('button');
+    b.className='bucket';
+    b.style.background = GROUP_COLORS[r.ri % GROUP_COLORS.length];
+    b.innerHTML = `<div class="sym hanzi">${r.symbol}</div><div class="nm">${escapeHtml(r.name)}</div>`;
+    b.addEventListener('click', ()=>handleBucketTap(r.ri, b));
+    grid.appendChild(b);
+  });
+}
+
+function handleBucketTap(radicalIdx, btnEl){
+  if(sortLocked) return;
+  sortLocked = true;
+  const c = currentSortChar();
+  const correct = c.radicalIdx===radicalIdx;
+  sortTotalCount += 1;
+  const spotlight = document.getElementById('spotlight');
+  if(correct){
+    sortCorrectCount += 1;
+    sortCombo += 1;
+    sortBestCombo = Math.max(sortBestCombo, sortCombo);
+    const bonus = 10 + Math.min(sortCombo,10)*2;
+    sortScore += bonus;
+    btnEl.classList.add('correct-flash');
+    spotlight.classList.add('flash-ok');
+    playCorrect();
+    if(sortCombo>0 && sortCombo%5===0) burstConfetti(['#4f7942','#d9a441','#8fbf7a']);
+  } else {
+    sortCombo = 0;
+    btnEl.classList.add('wrong-flash');
+    spotlight.classList.add('flash-bad');
+    // chỉ ra giỏ đúng
+    document.querySelectorAll('.bucket').forEach((el,i)=>{});
+    const grid = document.getElementById('bucketGrid');
+    [...grid.children].forEach(el=>{});
+    playWrong();
+  }
+  // làm nổi bật giỏ đúng dù đúng hay sai
+  const grid = document.getElementById('bucketGrid');
+  [...grid.children].forEach(el=>{ if(el===btnEl) return; });
+  const correctSymbol = RADICALS[c.radicalIdx].symbol;
+  [...grid.children].forEach(el=>{
+    if(el.querySelector('.sym').textContent===correctSymbol) el.classList.add('reveal');
+  });
+
+  setTimeout(()=>{
+    sortIdx += 1;
+    sortLocked = false;
+    if(sortTimeLeft>0) renderSortPlay();
+  }, 380);
+}
+
+async function endSortGame(){
+  currentView = 'sort-result';
+  const accuracy = sortTotalCount>0 ? Math.round((sortCorrectCount/sortTotalCount)*100) : 0;
+  burstConfetti(['#4f7942','#d9a441','#d9793f','#8fbf7a']);
+  playWin();
+  app.innerHTML = `
+    ${homeBtnHtml()}
+    <div class="final-trophy">🎉</div>
+    <div class="final-name">Hết giờ rồi, ${escapeHtml(myName)}!</div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="v">${sortScore}</div><div class="l">Điểm</div></div>
+      <div class="stat-box"><div class="v">${accuracy}%</div><div class="l">Chính xác</div></div>
+      <div class="stat-box"><div class="v">🔥${sortBestCombo}</div><div class="l">Combo cao nhất</div></div>
+    </div>
+    <div class="footer-actions">
+      <button class="btn amber big" id="saveScoreBtn">💾 Lưu vào bảng thành tích</button>
+    </div>
+    <div class="footer-actions">
+      <button class="btn" id="playAgainBtn">🔁 Chơi lại</button>
+      <button class="btn ghost" id="toMenuBtn">🏠 Về trang chính</button>
+    </div>
+  `;
+  wireHome();
+  document.getElementById('saveScoreBtn').addEventListener('click', async (e)=>{
+    e.target.disabled = true; e.target.textContent = 'Đang lưu...';
+    await saveScoreEntry({ name: myName, score: sortScore, accuracy, combo: sortBestCombo, ts: Date.now() });
+    e.target.textContent = '✅ Đã lưu!';
+  });
+  document.getElementById('playAgainBtn').addEventListener('click', startSortGame);
+  document.getElementById('toMenuBtn').addEventListener('click', ()=>{ currentView='menu'; render(); });
+}
+
+// ghi đè router để xử lý 2 trạng thái phụ của sort (đang chơi / kết quả) không bị reset khi gọi render() lại
+const _origRouter = renderRouter;
+renderRouter = function(){
+  if(!joined){ renderJoin(); return; }
+  if(currentView==='sort-playing'){ renderSortPlay(); return; }
+  if(currentView==='sort-result'){ return; } // đã render tĩnh, không cần vẽ lại
+  _origRouter();
+};
+
+/* ================================================================
+   GHÉP CẶP TRÍ NHỚ (matching game): bộ thủ ↔ ý nghĩa
+================================================================ */
+let matchCards = [], matchFirst=null, matchSecond=null, matchMoves=0, matchMatched=0, matchLock=false;
+function renderMatchIntro(){
+  app.innerHTML = `
+    ${homeBtnHtml()}
+    <h1 class="title" style="font-size:1.4rem;">🔗 Ghép cặp trí nhớ</h1>
+    <div class="subtitle">Tìm đúng cặp "bộ thủ – ý nghĩa" trong 6 cặp ngẫu nhiên</div>
+    <button class="btn big amber" id="startMatchBtn">🚀 Bắt đầu!</button>
+  `;
+  wireHome();
+  document.getElementById('startMatchBtn').addEventListener('click', startMatchGame);
+}
+function startMatchGame(){
+  const chosen = shuffle(RADICALS.map((r,i)=>({...r,ri:i}))).slice(0,6);
+  const cards = [];
+  chosen.forEach((r,i)=>{
+    cards.push({ id:'s'+i, pairId:i, kind:'symbol', display:r.symbol, color:GROUP_COLORS[r.ri%GROUP_COLORS.length] });
+    cards.push({ id:'m'+i, pairId:i, kind:'meaning', display:r.meaning, color:GROUP_COLORS[r.ri%GROUP_COLORS.length] });
+  });
+  matchCards = shuffle(cards).map(c=>({...c, flipped:false, matched:false}));
+  matchFirst=null; matchSecond=null; matchMoves=0; matchMatched=0; matchLock=false;
+  currentView='match-playing';
+  renderMatchPlay();
+}
+function renderMatchPlay(){
+  app.innerHTML = `
+    ${homeBtnHtml()}
+    <h1 class="title" style="font-size:1.3rem;">🔗 Ghép cặp trí nhớ</h1>
+    <div class="match-stats"><span>🔄 Lượt lật: ${matchMoves}</span><span>✅ Đã ghép: ${matchMatched}/6</span></div>
+    <div class="match-grid" id="matchGrid"></div>
+  `;
+  wireHome();
+  const grid = document.getElementById('matchGrid');
+  matchCards.forEach((c,i)=>{
+    const el = document.createElement('div');
+    const shown = c.flipped||c.matched;
+    el.className = 'match-card'+(shown?' flipped':'')+(c.matched?' matched':'')+(shown&&c.kind==='symbol'?' sym hanzi':'');
+    el.style.background = shown ? '#fff' : '';
+    el.textContent = shown ? c.display : '❓';
+    if(c.matched) el.style.background = '#e3f6e8';
+    el.addEventListener('click', ()=>flipMatchCard(i));
+    grid.appendChild(el);
+  });
+}
+function flipMatchCard(i){
+  if(matchLock) return;
+  const c = matchCards[i];
+  if(c.flipped||c.matched) return;
+  c.flipped=true; playFlip();
+  if(!matchFirst){ matchFirst=i; renderMatchPlay(); return; }
+  matchSecond=i; matchMoves+=1; renderMatchPlay(); matchLock=true;
+  const a=matchCards[matchFirst], b=matchCards[matchSecond];
+  setTimeout(()=>{
+    if(a.pairId===b.pairId){ a.matched=true; b.matched=true; matchMatched+=1; playCorrect(); }
+    else { a.flipped=false; b.flipped=false; playWrong(); }
+    matchFirst=null; matchSecond=null; matchLock=false;
+    renderMatchPlay();
+    if(matchMatched===6){ setTimeout(endMatchGame, 400); }
+  }, 700);
+}
+function endMatchGame(){
+  currentView='match-result';
+  const stars = matchMoves<=8?3:(matchMoves<=13?2:1);
+  burstConfetti(['#4f7942','#d9a441','#8fbf7a']); playWin();
+  app.innerHTML = `
+    ${homeBtnHtml()}
+    <div class="final-trophy">🎉</div>
+    <div class="final-name">Xong rồi, ${escapeHtml(myName)}!</div>
+    <div style="text-align:center;font-size:2rem;margin:8px 0;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    <div class="small">Ghép xong 6 cặp trong ${matchMoves} lượt lật</div>
+    <div class="footer-actions">
+      <button class="btn" id="playAgainBtn2">🔁 Chơi lại</button>
+      <button class="btn ghost" id="toMenuBtn2">🏠 Về trang chính</button>
+    </div>
+  `;
+  wireHome();
+  document.getElementById('playAgainBtn2').addEventListener('click', startMatchGame);
+  document.getElementById('toMenuBtn2').addEventListener('click', ()=>{ currentView='menu'; render(); });
+}
+// mở rộng router cho các trạng thái của match
+const _router2 = renderRouter;
+renderRouter = function(){
+  if(!joined){ renderJoin(); return; }
+  if(currentView==='match-playing'){ renderMatchPlay(); return; }
+  if(currentView==='match-result'){ return; }
+  _router2();
+};
+
+/* ================================================================
+   BẢNG THÀNH TÍCH
+================================================================ */
+async function renderLeaderboardScreen(){
+  app.innerHTML = `${homeBtnHtml()}<h1 class="title" style="font-size:1.4rem;">🏆 Bảng thành tích</h1><div class="small">Đang tải...</div>`;
+  wireHome();
+  const scores = await loadScores();
+  const medals = ['🥇','🥈','🥉'];
+  app.innerHTML = `
+    ${homeBtnHtml()}
+    <h1 class="title" style="font-size:1.4rem;">🏆 Bảng thành tích</h1>
+    <div class="subtitle">Điểm cao nhất — Phân loại tốc độ</div>
+    ${scores.length===0 ? '<div class="small">Chưa có ai chơi cả, làm người đầu tiên nào! 🌱</div>' : scores.map((s,i)=>`
+      <div class="lb-row">
+        <div class="medal">${medals[i]||'🌿'}</div>
+        <div class="nm">${escapeHtml(s.name)}<div class="meta">🔥 combo ${s.combo||0} · chính xác ${s.accuracy||0}%</div></div>
+        <div class="sc">${s.score}đ</div>
+      </div>
+    `).join('')}
+    <div class="footer-actions">
+      <button class="btn" id="toSortBtn2">🎯 Chơi để lên bảng!</button>
+    </div>
+  `;
+  wireHome();
+  document.getElementById('toSortBtn2').addEventListener('click', ()=>{ currentView='sort'; render(); });
+}
+
+/* ============ init ============ */
+armAudioUnlock();
+setupAmbient();
+render();
+</script>
+</body>
+</html>

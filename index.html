@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -553,11 +553,26 @@
 
         // --- Data Definitions ---
         const challengeChunksData = {
-            3: generateChallengeChunks(3, 20),
-            4: generateChallengeChunks(4, 20),
-            5: generateChallengeChunks(5, 36, "HSK", "challenge-hsk", 6),
-            6: generateChallengeChunks(6, 40),
-            79: generateCustomChallengeParts(79, 12, "HSK 7-9", "challenge-hsk79")
+            3: [
+                { link: "challenge-hsk3-b1-5.html", icon: "⭐", title: "Thử Thách HSK 3", desc: "Kiểm tra Bài 1 - 5" },
+                { link: "challenge-hsk3-b6-10.html", icon: "⭐", title: "Thử Thách HSK 3", desc: "Kiểm tra Bài 6 - 10" },
+                { link: "javascript:alert('Các bài tiếp theo của HSK 3 đang được Thầy Hiếu cập nhật! 🚧')", icon: "⭐", title: "Thử Thách HSK 3 (Bài 11-20)", desc: "Đang cập nhật 🚧" }
+            ],
+            4: [
+                { link: "challenge-hsk4-b1-5.html", icon: "🌟", title: "Thử Thách HSK 4", desc: "Kiểm tra Bài 1 - 5" },
+                { link: "javascript:alert('Các bài tiếp theo của HSK 4 đang được Thầy Hiếu cập nhật! 🚧')", icon: "🌟", title: "Thử Thách HSK 4 (Bài 6-20)", desc: "Đang cập nhật 🚧" }
+            ],
+            5: [
+                { link: "challenge-hsk5-b1-6.html", icon: "🏆", title: "Thử Thách HSK 5", desc: "Kiểm tra Bài 1 - 6" },
+                { link: "javascript:alert('Các bài tiếp theo của HSK 5 đang được Thầy Hiếu cập nhật! 🚧')", icon: "🏆", title: "Thử Thách HSK 5 (Bài 7-36)", desc: "Đang cập nhật 🚧" }
+            ],
+            6: [
+                { link: "javascript:alert('Thử thách HSK 6 đang được Thầy Hiếu cập nhật sớm nhất! 🚧')", icon: "👑", title: "Thử Thách HSK 6", desc: "Đang cập nhật 🚧" }
+            ],
+            79: [
+                { link: "HSK79-U1-L1.html", icon: "🐉", title: "HSK 7-9 Bài 1", desc: "Đỉnh cao từ vựng" },
+                { link: "HSK79-U1-L2.html", icon: "🐉", title: "HSK 7-9 Bài 2", desc: "Đỉnh cao từ vựng" }
+            ]
         };
 
         const hsk30ChunksData = {

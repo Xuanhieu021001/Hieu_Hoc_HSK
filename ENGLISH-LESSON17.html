@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 17: Thì Quá Khứ Hoàn Thành (Past Perfect)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e1a;--bg-card:rgba(22,26,42,.75);--text:#f1f3f8;--text2:#9aa3bb;--text3:#5c6478;
+  --blue:#3b82f6;--purple:#8b5cf6;--pink:#ec4899;--green:#10b981;--orange:#f59e0b;--red:#ef4444;--cyan:#06b6d4;
+  --g1:linear-gradient(135deg,#3b82f6,#8b5cf6);--g2:linear-gradient(135deg,#ec4899,#8b5cf6);
+  --g3:linear-gradient(135deg,#10b981,#06b6d4);--g4:linear-gradient(135deg,#f59e0b,#ef4444);
+  --glass:rgba(255,255,255,.08);--r:14px;--rl:22px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;
+  background-image:radial-gradient(circle at 20% 40%,rgba(59,130,246,.08),transparent 30%),radial-gradient(circle at 80% 20%,rgba(139,92,246,.08),transparent 30%);background-attachment:fixed}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding:20px;padding-bottom:90px}
+
+/* Header */
+.hdr{text-align:center;margin-bottom:28px}
+.hdr h1{font-size:2rem;font-weight:900;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr p{color:var(--text2);font-size:.9rem}
+
+/* Nav */
+.nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:26px;background:rgba(0,0,0,.25);padding:10px;border-radius:var(--rl);border:1px solid var(--glass)}
+.nb{background:none;border:none;color:var(--text3);padding:8px 14px;border-radius:12px;font-family:inherit;font-weight:700;font-size:.8rem;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:5px}
+.nb:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nb.on{background:var(--g1);color:#fff;box-shadow:0 4px 14px rgba(59,130,246,.35)}
+
+/* Sections */
+.sec{display:none;animation:fi .35s ease}.sec.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Glass card */
+.gc{background:var(--bg-card);backdrop-filter:blur(14px);border:1px solid var(--glass);border-radius:var(--rl);padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.2);margin-bottom:20px}
+
+/* Stats */
+.stats{display:flex;gap:14px;margin-bottom:20px}
+.st{flex:1;background:rgba(255,255,255,.02);border:1px solid var(--glass);border-radius:var(--r);padding:14px;text-align:center;transition:.3s}
+.st:hover{transform:translateY(-2px);background:rgba(255,255,255,.04)}
+.st .sv{font-size:1.7rem;font-weight:900;background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'JetBrains Mono',monospace}
+.st .sl{font-size:.7rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+
+/* Home grid */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mc{background:rgba(255,255,255,.02);border:1px solid var(--glass);border-radius:var(--r);padding:18px;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.mc:hover{transform:translateY(-3px);border-color:var(--purple);background:rgba(139,92,246,.05)}
+.mc .ci{font-size:2.2rem;margin-bottom:10px}
+.mc h3{font-size:1rem;font-weight:800;margin-bottom:4px}
+.mc p{font-size:.78rem;color:var(--text2);margin-bottom:10px}
+.mc .badge{position:absolute;top:14px;right:14px;font-size:.6rem;padding:3px 8px;border-radius:16px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:var(--g1);color:#fff}
+
+/* Buttons */
+.btn{font-family:inherit;font-weight:700;border:none;border-radius:10px;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bp{background:var(--g1);color:#fff;padding:12px 22px;box-shadow:0 4px 12px rgba(59,130,246,.3)}
+.bp:hover{box-shadow:0 6px 18px rgba(59,130,246,.5);transform:translateY(-1px)}
+.bs{background:var(--g3);color:#fff;padding:12px 22px;box-shadow:0 4px 12px rgba(16,185,129,.3)}
+.bsm{padding:8px 14px;font-size:.78rem}
+.blg{padding:14px 30px;font-size:1.05rem;border-radius:12px}
+
+/* Section title */
+.stitle{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--glass)}
+.stitle h2{font-size:1.3rem;font-weight:800}
+.bbk{background:rgba(255,255,255,.05);border:1px solid var(--glass);color:var(--text);padding:5px 10px;border-radius:7px;cursor:pointer;font-weight:600;font-size:.78rem;transition:.2s}
+.bbk:hover{background:rgba(255,255,255,.1)}
+
+/* Score bar */
+.sbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.02);border-radius:var(--r);margin-bottom:14px;border:1px solid var(--glass);flex-wrap:wrap}
+.sbar .st2{font-size:.82rem;font-weight:700}
+.ptrk{flex:1;min-width:80px;height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.pfill{height:100%;border-radius:4px;background:var(--g3);transition:width .4s}
+
+/* Flashcard */
+.fcc{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0}
+.fc{width:100%;max-width:400px;min-height:240px;perspective:1000px;cursor:pointer}
+.fci{position:relative;width:100%;min-height:240px;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;width:100%;min-height:240px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--rl);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.fcf{background:var(--g1);color:#fff;box-shadow:0 8px 24px rgba(59,130,246,.25)}
+.fcb{background:var(--bg-card);color:var(--text);transform:rotateY(180deg);box-shadow:0 8px 24px rgba(0,0,0,.3);border:1px solid var(--glass)}
+.fcw{font-size:2.4rem;font-weight:900;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.fcipa{font-size:1rem;opacity:.85;font-family:'JetBrains Mono',monospace}
+.fcctrl{display:flex;gap:10px;align-items:center}
+
+/* Wordlist table */
+.wt{width:100%;border-collapse:collapse;font-size:.85rem}
+.wt th,.wt td{padding:10px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.04)}
+.wt th{color:var(--text3);font-weight:700;text-transform:uppercase;font-size:.7rem;letter-spacing:1px}
+.wt tr:hover td{background:rgba(255,255,255,.02)}
+.abtn{background:rgba(59,130,246,.12);border:none;color:var(--blue);width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;font-size:.95rem}
+.abtn:hover{background:var(--blue);color:#fff;transform:scale(1.1)}
+
+/* Lesson */
+.lbl{margin-bottom:22px}
+.lbl h3{font-size:1.05rem;font-weight:800;margin-bottom:10px}
+.rbox{background:rgba(255,255,255,.02);border:1px solid var(--glass);border-radius:var(--r);padding:14px;margin-bottom:10px;border-left:4px solid var(--blue)}
+.rbox.neg{border-left-color:var(--red)}.rbox.ques{border-left-color:var(--purple)}.rbox.warn{border-left-color:var(--orange)}
+.rbox .form{font-size:1.05rem;font-family:'JetBrains Mono',monospace;font-weight:700;margin-bottom:4px}
+.exl{list-style:none;display:flex;flex-direction:column;gap:6px}
+.exl li{padding:8px 12px;background:rgba(255,255,255,.02);border-radius:7px;font-size:.85rem;line-height:1.5}
+.exl li strong{color:var(--cyan)}
+.exl li em{color:var(--text2);font-size:.82rem}
+
+/* Speed game */
+.sgame{text-align:center;padding:20px 0}
+.sgame .sw{font-size:2rem;font-weight:900;color:var(--cyan);margin-bottom:6px}
+.sgame .smn{font-size:.9rem;color:var(--text2);margin-bottom:14px}
+.sgame .stmr{font-size:2.5rem;font-weight:900;margin-bottom:14px;font-family:'JetBrains Mono',monospace}
+.sgame .stmr.urg{color:var(--red);animation:pls .5s infinite}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.4}}
+.sopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto}
+.sopt{padding:14px;border:2px solid var(--glass);border-radius:var(--r);cursor:pointer;transition:.2s;font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:700;background:rgba(255,255,255,.02)}
+.sopt:hover{border-color:var(--cyan);background:rgba(6,182,212,.08);transform:scale(1.02)}
+.sopt.ok{border-color:var(--green);background:rgba(16,185,129,.12);color:var(--green)}
+.sopt.no{border-color:var(--red);background:rgba(239,68,68,.12);color:var(--red)}
+.sopt.off{pointer-events:none;opacity:.55}
+
+/* Passage */
+.ptxt{font-size:.95rem;line-height:2.3;padding:20px;background:rgba(255,255,255,.02);border-radius:var(--r);border:1px solid var(--glass)}
+.ptxt .bg{display:inline-flex;gap:3px;margin:0 3px;vertical-align:middle;background:rgba(0,0,0,.2);padding:3px;border-radius:7px;border:1px solid rgba(255,255,255,.04)}
+.ptxt .bo{padding:3px 10px;border:1px solid transparent;border-radius:5px;cursor:pointer;font-size:.82rem;font-weight:700;transition:.2s;font-family:'JetBrains Mono',monospace;color:var(--text2)}
+.ptxt .bo:hover{color:var(--blue);background:rgba(59,130,246,.1)}
+.ptxt .bo.ch{background:var(--blue);color:#fff;box-shadow:0 2px 6px rgba(59,130,246,.4)}
+.ptxt .bo.pok{background:var(--green);color:#fff}
+.ptxt .bo.pno{background:var(--red);color:#fff;text-decoration:line-through}
+.ptxt .bn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--text3);color:#fff;font-size:.65rem;font-weight:800;margin-right:3px;vertical-align:middle}
+
+/* Timeline game */
+.tl-card{background:rgba(255,255,255,.02);border:1px solid var(--glass);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.tl-card .tl-q{font-size:1rem;margin-bottom:14px;line-height:1.5}
+.tl-card .tl-q strong{color:var(--orange)}
+.tl-opts{display:flex;gap:10px;flex-wrap:wrap}
+.tl-opt{padding:10px 16px;border:2px solid var(--glass);border-radius:var(--r);cursor:pointer;transition:.2s;font-size:.88rem;font-weight:700;background:rgba(255,255,255,.02);flex:1;min-width:120px;text-align:center}
+.tl-opt:hover{border-color:var(--blue);background:rgba(59,130,246,.06)}
+.tl-opt.tok{border-color:var(--green);background:rgba(16,185,129,.12);color:var(--green)}
+.tl-opt.tno{border-color:var(--red);background:rgba(239,68,68,.12);color:var(--red)}
+.tl-opt.tdis{pointer-events:none;opacity:.6}
+.tl-fb{margin-top:10px;font-size:.85rem;font-weight:600;display:none}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(0,0,0,.85);color:#fff;padding:10px 22px;border-radius:28px;font-weight:600;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);transition:transform .4s cubic-bezier(.4,.2,.2,1);z-index:9999;font-size:.88rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Conjugation drill */
+.cj-card{background:rgba(255,255,255,.02);border:1px solid var(--glass);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.cj-card .cj-q{font-size:1rem;line-height:1.7;margin-bottom:12px}
+.cj-card .cj-q strong{color:var(--orange)}
+.cj-card .cj-q em{color:var(--text3);font-size:.85rem}
+.cj-inp{width:100%;padding:10px 14px;border:2px solid var(--glass);border-radius:8px;background:rgba(255,255,255,.04);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.95rem;outline:none;transition:border .3s}
+.cj-inp:focus{border-color:var(--blue)}
+.cj-inp.inp-ok{border-color:var(--green);background:rgba(16,185,129,.08)}
+.cj-inp.inp-no{border-color:var(--red);background:rgba(239,68,68,.08)}
+.cj-fb{margin-top:8px;font-size:.85rem;font-weight:600;display:none}
+/* Sentence writing */
+.sw-card{background:rgba(255,255,255,.02);border:1px solid var(--glass);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.sw-card .sw-prompt{margin-bottom:14px}
+.sw-card .sw-action{display:inline-block;padding:5px 12px;border-radius:8px;font-weight:700;font-size:.9rem;margin:3px}
+.sw-card .sw-a1{background:rgba(6,182,212,.12);color:var(--cyan);border:1px solid rgba(6,182,212,.2)}
+.sw-card .sw-a2{background:rgba(245,158,11,.12);color:var(--orange);border:1px solid rgba(245,158,11,.2)}
+.sw-card .sw-conn{display:inline-block;padding:3px 10px;border-radius:16px;background:var(--g2);color:#fff;font-weight:700;font-size:.78rem;margin:0 4px}
+.sw-ta{width:100%;min-height:60px;padding:12px 14px;border:2px solid var(--glass);border-radius:10px;background:rgba(255,255,255,.04);color:var(--text);font-family:'Inter',sans-serif;font-size:.92rem;outline:none;transition:border .3s;resize:vertical;line-height:1.6}
+.sw-ta:focus{border-color:var(--purple)}
+.sw-ta.ta-ok{border-color:var(--green);background:rgba(16,185,129,.06)}
+.sw-ta.ta-no{border-color:var(--red);background:rgba(239,68,68,.06)}
+.sw-ans{margin-top:8px;padding:10px 14px;border-radius:8px;font-size:.88rem;display:none}
+@media(max-width:600px){.hdr h1{font-size:1.5rem}.nb{padding:6px 10px;font-size:.68rem}.sopts{grid-template-columns:1fr}.ptxt{padding:14px;font-size:.88rem}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<div class="hdr">
+  <h1>📘 BÀI 17: PAST PERFECT TENSE</h1>
+  <p>Thì "Tiền Quá Khứ" — Hành động xảy ra TRƯỚC một hành động khác trong quá khứ</p>
+  <p style="font-size:.78rem;color:var(--text3);margin-top:4px">👨‍🏫 Biên soạn: Hiếu Học HSK</p>
+</div>
+
+<nav class="nav">
+  <button class="nb on" data-s="home"><span>🏠</span>Tổng quan</button>
+  <button class="nb" data-s="lesson"><span>📖</span>Lý thuyết</button>
+  <button class="nb" data-s="vocab"><span>📚</span>Từ vựng</button>
+  <button class="nb" data-s="conjugate"><span>✍️</span>Chia động từ</button>
+  <button class="nb" data-s="passage"><span>📝</span>Đọc & Điền</button>
+  <button class="nb" data-s="writing"><span>✒️</span>Tự viết câu</button>
+  <button class="nb" data-s="trap"><span>🚨</span>Bẫy sai</button>
+</nav>
+
+<!-- ==================== HOME ==================== -->
+<div class="sec on" id="sec-home">
+  <div class="stats">
+    <div class="st"><div class="sv" id="xpVal">0</div><div class="sl">Điểm XP</div></div>
+    <div class="st"><div class="sv" id="skVal">0</div><div class="sl">Chuỗi Đúng</div></div>
+    <div class="st"><div class="sv">15</div><div class="sl">Từ Vựng</div></div>
+    <div class="st"><div class="sv">3</div><div class="sl">Cách Dùng</div></div>
+  </div>
+  <div class="hgrid">
+    <div class="mc" onclick="go('lesson')"><div class="ci">📖</div><h3>Lý Thuyết Ngữ Pháp</h3><p>S + had + V3, 3 cách dùng cốt lõi: before/after, because, never/ever.</p><span class="badge">Nền tảng</span></div>
+    <div class="mc" onclick="go('vocab')"><div class="ci">📚</div><h3>Từ Vựng Unit 17</h3><p>7 động từ (V1→V2→V3) + 8 danh từ chủ đề Công Sở & Rắc Rối.</p><span class="badge">15 Từ</span></div>
+    <div class="mc" onclick="go('conjugate')"><div class="ci">✍️</div><h3>Chia Động Từ</h3><p>Tự gõ had/hadn't + V3. Luyện chia động từ trong ngữ cảnh câu.</p><span class="badge">Gõ tự do</span></div>
+    <div class="mc" onclick="go('passage')"><div class="ci">📝</div><h3>Đọc & Điền (Passage)</h3><p>Câu chuyện văn phòng thực tế. Luyện had + V3 vs Past Simple.</p><span class="badge">Tổng hợp</span></div>
+    <div class="mc" onclick="go('writing')"><div class="ci">✒️</div><h3>Tự Viết Câu</h3><p>Cho 2 hành động + từ nối, tự viết câu hoàn chỉnh. Tự chia động từ!</p><span class="badge">Sáng tạo</span></div>
+    <div class="mc" onclick="go('trap')"><div class="ci">🚨</div><h3>Bẫy Sai Thường Gặp</h3><p>Phân biệt Past Perfect vs Past Simple. Sai ở đâu?</p><span class="badge">Nâng cao</span></div>
+  </div>
+</div>
+
+<!-- ==================== LESSON ==================== -->
+<div class="sec" id="sec-lesson">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>📖 Bài Học: Thì Quá Khứ Hoàn Thành</h2></div>
+
+  <div class="gc lbl">
+    <h3>💡 Ý Tưởng Chủ Đạo</h3>
+    <div class="rbox" style="border-left-color:var(--cyan)">
+      <p style="font-size:.95rem">Bạn đang kể chuyện ngày hôm qua → Việc xảy ra <strong style="color:var(--cyan)">TRƯỚC</strong> dùng <strong>Past Perfect (had + V3)</strong>, việc xảy ra <strong style="color:var(--orange)">SAU</strong> dùng <strong>Past Simple (V2)</strong>.</p>
+      <p style="font-size:.82rem;color:var(--text2);margin-top:6px">💡 Điểm dễ nhất: Trợ động từ "had" luôn giữ nguyên cho TẤT CẢ chủ ngữ!</p>
+    </div>
+  </div>
+
+  <div class="gc lbl">
+    <h3>🟢 1. Khẳng Định (+)</h3>
+    <div class="rbox"><div class="form">S + <span style="color:var(--green)">had</span> + <span style="color:var(--purple)">V<sub>3/ed</sub></span></div></div>
+    <ul class="exl">
+      <li>✅ The boss <strong>had checked</strong> the emails before the meeting started. <em>(Sếp đã kiểm tra email trước khi họp.)</em></li>
+      <li>✅ I <strong>had saved</strong> the document before the laptop broke. <em>(Tôi đã lưu tài liệu trước khi laptop hỏng.)</em></li>
+      <li>✅ Someone <strong>had stolen</strong> his laptop before he called the police. <em>(Ai đó đã lấy trộm laptop.)</em></li>
+      <li>✅ She <strong>had sent</strong> the email to the customer early in the morning. <em>(Cô ấy đã gửi email từ sáng sớm.)</em></li>
+    </ul>
+  </div>
+
+  <div class="gc lbl">
+    <h3>🔴 2. Phủ Định (-)</h3>
+    <div class="rbox neg"><div class="form">S + <span style="color:var(--red)">hadn't</span> + <span style="color:var(--purple)">V<sub>3/ed</sub></span></div>
+    <p style="font-size:.82rem;color:var(--text2);margin-top:4px">had not = hadn't</p></div>
+    <ul class="exl">
+      <li>❌ I couldn't print the report because I <strong>hadn't saved</strong> it. <em>(Tôi chưa hề lưu nó.)</em></li>
+      <li>❌ The boss was angry because we <strong>hadn't sent</strong> the email. <em>(Chúng tôi đã không gửi email.)</em></li>
+      <li>❌ The printer didn't work because the technician <strong>hadn't fixed</strong> it. <em>(Thợ kỹ thuật chưa sửa.)</em></li>
+      <li>❌ They <strong>hadn't deleted</strong> the password, so I could still log in. <em>(Họ chưa xóa mật khẩu.)</em></li>
+    </ul>
+  </div>
+
+  <div class="gc lbl">
+    <h3>🔵 3. Nghi Vấn (?)</h3>
+    <div class="rbox ques"><div class="form"><span style="color:var(--purple)">Had</span> + S + <span style="color:var(--purple)">V<sub>3/ed</sub></span> ...?</div>
+    <p style="font-size:.82rem;color:var(--text2);margin-top:4px">✅ Yes, S + had. / ❌ No, S + hadn't.</p></div>
+    <ul class="exl">
+      <li>❓ <strong>Had</strong> you <strong>saved</strong> the report before the laptop broke? — Yes, I had. <em>(Bạn đã lưu chưa? — Lưu rồi.)</em></li>
+      <li>❓ <strong>Had</strong> the boss <strong>sent</strong> the email before the meeting? <em>(Sếp đã gửi email chưa?)</em></li>
+      <li>❓ <strong>Had</strong> someone <strong>stolen</strong> the documents? <em>(Có ai lấy trộm tài liệu chưa?)</em></li>
+    </ul>
+  </div>
+
+  <div class="gc lbl">
+    <h3>🎯 4. Ba Cách Dùng Quan Trọng Nhất</h3>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="padding:12px;background:rgba(255,255,255,.02);border-radius:8px;border-left:3px solid var(--orange)">
+        <div style="font-weight:700;margin-bottom:4px;color:var(--orange)">CÁCH 1: Trước / Sau một hành động khác</div>
+        <p style="font-size:.85rem;color:var(--text2)"><strong>After</strong> she <strong>had checked</strong> the report, she <strong>sent</strong> it to the customer.</p>
+        <div style="font-size:.72rem;margin-top:4px;color:var(--text3)">Từ nối: before, after, by the time, when</div>
+      </div>
+      <div style="padding:12px;background:rgba(255,255,255,.02);border-radius:8px;border-left:3px solid var(--blue)">
+        <div style="font-weight:700;margin-bottom:4px;color:var(--blue)">CÁCH 2: Giải thích Nguyên Nhân (Because)</div>
+        <p style="font-size:.85rem;color:var(--text2)">I was stressed <strong>because</strong> I <strong>had deleted</strong> the wrong report.</p>
+      </div>
+      <div style="padding:12px;background:rgba(255,255,255,.02);border-radius:8px;border-left:3px solid var(--pink)">
+        <div style="font-weight:700;margin-bottom:4px;color:var(--pink)">CÁCH 3: Trải nghiệm tính đến mốc quá khứ (Never / Ever)</div>
+        <p style="font-size:.85rem;color:var(--text2)">I <strong>had never</strong> used this printer before I worked here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VOCABULARY ==================== -->
+<div class="sec" id="sec-vocab">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>📚 Từ Vựng: Công Sở & Rắc Rối</h2></div>
+
+  <div class="fcc">
+    <div class="sbar"><span class="st2" id="vocProg">1 / 15</span><div class="ptrk"><div class="pfill" id="vocBar" style="width:7%"></div></div></div>
+    <div class="fc" id="vocFC" onclick="flipV()">
+      <div class="fci">
+        <div class="fcf"><div class="fcw" id="vFw"></div><div class="fcipa" id="vFipa"></div><div style="font-size:.78rem;opacity:.6;margin-top:10px" id="vFtype"></div><div style="font-size:.72rem;opacity:.4;margin-top:8px">Nhấn để xem nghĩa →</div></div>
+        <div class="fcb"><div class="fcw" id="vBmn" style="font-size:1.8rem;color:var(--blue)"></div><div class="fcipa" id="vBv3" style="color:var(--green)"></div></div>
+      </div>
+    </div>
+    <div class="fcctrl">
+      <button class="btn bsm" style="background:rgba(255,255,255,.05);color:var(--text)" onclick="prevV()">← Trước</button>
+      <button class="btn bsm" style="background:none;border:1px solid var(--blue);color:var(--blue)" onclick="speakW(VOCAB[vIdx].word)">🔊 Phát âm</button>
+      <button class="btn bp bsm" onclick="nextV()">Tiếp →</button>
+    </div>
+  </div>
+
+  <div class="gc" style="margin-top:16px">
+    <h3 style="font-size:.95rem;margin-bottom:10px">📋 Bảng từ V1 → V2 → V3</h3>
+    <div style="overflow-x:auto;border:1px solid var(--glass);border-radius:var(--r)">
+      <table class="wt"><thead><tr><th>Từ</th><th>IPA</th><th>V2</th><th>V3</th><th>Nghĩa</th><th>🔊</th></tr></thead><tbody id="vocTbl"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONJUGATION DRILL ==================== -->
+<div class="sec" id="sec-conjugate">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>✍️ Chia Động Từ — Tự Gõ Đáp Án</h2></div>
+  <div class="sbar"><span class="st2" id="cjScore">0 / 10</span><div class="ptrk"><div class="pfill" id="cjBar" style="width:0"></div></div></div>
+  <div class="gc">
+    <p style="font-size:.88rem;color:var(--text2);margin-bottom:16px">Đọc ngữ cảnh và <strong>tự gõ</strong> dạng đúng: <span style="color:var(--green)">had + V3</span>, <span style="color:var(--red)">hadn't + V3</span>, hoặc <span style="color:var(--purple)">Had ... V3?</span><br>💡 Gợi ý: Chú ý từ nối (before, after, because, by the time) để xác định thì!</p>
+    <div id="cjArea"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn bp" onclick="initCJ()">🔄 Làm lại</button></div>
+  </div>
+</div>
+
+<!-- ==================== PASSAGE ==================== -->
+<div class="sec" id="sec-passage">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>📝 Đọc & Điền: Chuyện Ở Văn Phòng</h2></div>
+  <div class="sbar"><span class="st2" id="psScore">0 / 12</span><div class="ptrk"><div class="pfill" id="psBar" style="width:0"></div></div></div>
+  <div class="gc">
+    <h3 style="font-size:1rem;font-weight:800;margin-bottom:6px">📖 The Worst Monday Ever</h3>
+    <p style="font-size:.82rem;color:var(--text2);margin-bottom:14px">Chọn chia thì đúng: Past Perfect (had + V3) cho hành động xảy ra TRƯỚC, Past Simple (V2) cho hành động xảy ra SAU.</p>
+    <div class="ptxt" id="psArea"></div>
+    <div style="text-align:center;margin-top:18px">
+      <button class="btn bs blg" id="psSub" onclick="subPass()">📊 Chấm điểm</button>
+      <button class="btn bp" onclick="initPass()" style="margin-left:8px">🔄 Làm lại</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SENTENCE WRITING ==================== -->
+<div class="sec" id="sec-writing">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>✒️ Tự Viết Câu — Ghép 2 Hành Động</h2></div>
+  <div class="sbar"><span class="st2" id="swScore">0 / 8</span><div class="ptrk"><div class="pfill" id="swBar" style="width:0"></div></div></div>
+  <div class="gc">
+    <p style="font-size:.88rem;color:var(--text2);margin-bottom:6px">Cho 2 sự việc và từ nối. Bạn phải <strong>tự viết câu hoàn chỉnh</strong>: tự xác định sự việc nào xảy ra trước, tự chia động từ (Past Perfect / Past Simple).</p>
+    <p style="font-size:.78rem;color:var(--text3);margin-bottom:16px">💡 Lưu ý viết hoa đầu câu, dấu chấm cuối câu. Chấm linh hoạt: chấp nhận viết tắt (hadn't) hoặc đầy đủ (had not).</p>
+    <div id="swArea"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn bp" onclick="initSW()">🔄 Đề mới</button></div>
+  </div>
+</div>
+
+<!-- ==================== TRAP ==================== -->
+<div class="sec" id="sec-trap">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🚨 Bẫy Sai Thường Gặp</h2></div>
+  <div class="sbar"><span class="st2" id="trScore">0 / 10</span><div class="ptrk"><div class="pfill" id="trBar" style="width:0"></div></div></div>
+  <div class="gc">
+    <p style="font-size:.88rem;color:var(--text2);margin-bottom:16px">Câu nào đúng? Câu nào sai? Luyện phân biệt Past Perfect vs Past Simple!</p>
+    <div id="trArea"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn bp" onclick="initTrap()">🔄 Làm lại</button></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const VOCAB=[
+  {word:"save",v2:"saved",v3:"saved",mn:"lưu (tài liệu)",type:"v.",ipa:"/seɪv/"},
+  {word:"delete",v2:"deleted",v3:"deleted",mn:"xóa",type:"v.",ipa:"/dɪˈliːt/"},
+  {word:"check",v2:"checked",v3:"checked",mn:"kiểm tra",type:"v.",ipa:"/tʃek/"},
+  {word:"fix",v2:"fixed",v3:"fixed",mn:"sửa chữa",type:"v.",ipa:"/fɪks/"},
+  {word:"send",v2:"sent",v3:"sent",mn:"gửi đi",type:"v. BQT",ipa:"/send/"},
+  {word:"break",v2:"broke",v3:"broken",mn:"làm hỏng, làm vỡ",type:"v. BQT",ipa:"/breɪk/"},
+  {word:"steal",v2:"stole",v3:"stolen",mn:"ăn cắp, lấy trộm",type:"v. BQT",ipa:"/stiːl/"},
+  {word:"report",v2:"-",v3:"-",mn:"bản báo cáo",type:"n.",ipa:"/rɪˈpɔːrt/"},
+  {word:"email",v2:"-",v3:"-",mn:"thư điện tử",type:"n.",ipa:"/ˈiːmeɪl/"},
+  {word:"laptop",v2:"-",v3:"-",mn:"máy tính xách tay",type:"n.",ipa:"/ˈlæptɒp/"},
+  {word:"printer",v2:"-",v3:"-",mn:"máy in",type:"n.",ipa:"/ˈprɪntər/"},
+  {word:"password",v2:"-",v3:"-",mn:"mật khẩu",type:"n.",ipa:"/ˈpæswɜːrd/"},
+  {word:"boss",v2:"-",v3:"-",mn:"sếp",type:"n.",ipa:"/bɒs/"},
+  {word:"customer",v2:"-",v3:"-",mn:"khách hàng",type:"n.",ipa:"/ˈkʌstəmər/"},
+  {word:"meeting",v2:"-",v3:"-",mn:"cuộc họp",type:"n.",ipa:"/ˈmiːtɪŋ/"}
+];
+
+const PASSAGE=[
+  {t:"Last Monday was the worst day at the office. When I "},
+  {blank:true,answer:"arrived",opts:["arrived","had arrived","arrive"],id:1},
+  {t:" at work, my boss "},
+  {blank:true,answer:"had already started",opts:["had already started","already started","starts"],id:2},
+  {t:" the meeting without me. I was very embarrassed.\n\nThe meeting was about an important report. Unfortunately, someone "},
+  {blank:true,answer:"had deleted",opts:["had deleted","deleted","deletes"],id:3},
+  {t:" the file from the computer the night before. Nobody "},
+  {blank:true,answer:"had saved",opts:["had saved","saved","saves"],id:4},
+  {t:" a backup copy, so all the data was lost.\n\nAfter the meeting "},
+  {blank:true,answer:"ended",opts:["ended","had ended","ends"],id:5},
+  {t:", I went to the IT room. The technician told me that a thief "},
+  {blank:true,answer:"had stolen",opts:["had stolen","stole","steals"],id:6},
+  {t:" two laptops the previous weekend. He "},
+  {blank:true,answer:"hadn't fixed",opts:["hadn't fixed","didn't fix","doesn't fix"],id:7},
+  {t:" the security system yet.\n\nI tried to print a new report, but the printer "},
+  {blank:true,answer:"had broken",opts:["had broken","broke","breaks"],id:8},
+  {t:" down that morning. By the time the technician "},
+  {blank:true,answer:"checked",opts:["checked","had checked","checks"],id:9},
+  {t:" the printer, it was already 5 p.m.\n\nBefore I "},
+  {blank:true,answer:"left",opts:["left","had left","leave"],id:10},
+  {t:" the office, I finally "},
+  {blank:true,answer:"sent",opts:["sent","had sent","send"],id:11},
+  {t:" the email to the customer. But I later realized I "},
+  {blank:true,answer:"hadn't checked",opts:["hadn't checked","didn't check","don't check"],id:12},
+  {t:" the attachment. What a terrible Monday!"}
+];
+
+const TRAP_QS=[
+  {q:"The boss was angry because we _____ the email to the customer.",correct:"hadn't sent",wrong:"didn't sent",opts:["hadn't sent","didn't sent","hasn't sent"],explain:"Hành động 'chưa gửi email' xảy ra TRƯỚC nên dùng Past Perfect: hadn't + V3 (sent)."},
+  {q:"I _____ the document before the laptop broke.",correct:"had saved",wrong:"have saved",opts:["had saved","have saved","saved"],explain:"Hành động 'lưu' xảy ra TRƯỚC 'laptop hỏng' → dùng Past Perfect: had saved."},
+  {q:"After she _____ the report, she sent it to the customer.",correct:"had checked",wrong:"has checked",opts:["had checked","has checked","checked"],explain:"'After + had V3' diễn tả hành động xảy ra TRƯỚC. Đáp án: had checked."},
+  {q:"By the time I arrived, someone _____ the password.",correct:"had deleted",wrong:"deleted",opts:["had deleted","deleted","has deleted"],explain:"'By the time' + Past Simple → vế kia dùng Past Perfect: had deleted."},
+  {q:"The printer didn't work because the technician _____ it.",correct:"hadn't fixed",wrong:"didn't fix",opts:["hadn't fixed","didn't fix","hasn't fixed"],explain:"Nguyên nhân xảy ra TRƯỚC kết quả → dùng Past Perfect: hadn't fixed."},
+  {q:"_____ you saved the report before the laptop broke?",correct:"Had",wrong:"Did",opts:["Had","Did","Have"],explain:"Câu hỏi Past Perfect: Had + S + V3? → Had you saved...?"},
+  {q:"She _____ the email to the customer early in the morning.",correct:"had sent",wrong:"has sent",opts:["had sent","has sent","sended"],explain:"Kể lại sự việc trong quá khứ, trước mốc khác → had sent. 'has sent' là Present Perfect!"},
+  {q:"I couldn't log in because they _____ the password.",correct:"had changed",wrong:"changed",opts:["had changed","changed","have changed"],explain:"Nguyên nhân (đổi mật khẩu) xảy ra TRƯỚC kết quả (không đăng nhập được) → had changed."},
+  {q:"He _____ never used this computer before he worked here.",correct:"had",wrong:"has",opts:["had","has","was"],explain:"'Never' + Past Perfect → had never used. 'Has' là Present Perfect!"},
+  {q:"Someone _____ two laptops from the office last week.",correct:"stole",wrong:"had stolen",opts:["stole","had stolen","steal"],explain:"Chỉ kể 1 sự kiện đơn lẻ trong quá khứ (last week) → dùng Past Simple: stole."}
+];
+
+// ============================================================
+// UTILS
+// ============================================================
+let xp=0,streak=0;
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function showToast(m){const t=document.getElementById('toast');t.innerHTML=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function updateXP(){document.getElementById('xpVal').textContent=xp;document.getElementById('skVal').textContent=streak}
+function speakW(t){if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.85;speechSynthesis.speak(u)}}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function go(s){
+  document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('sec-'+s).classList.add('on');
+  const nb=document.querySelector(`.nb[data-s="${s}"]`);if(nb)nb.classList.add('on');
+  if(s==='vocab')initVoc();
+  if(s==='conjugate')initCJ();
+  if(s==='passage')initPass();
+  if(s==='writing')initSW();
+  if(s==='trap')initTrap();
+  if(s==='home')updateXP();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+
+// ============================================================
+// VOCABULARY
+// ============================================================
+let vIdx=0;
+function showV(){
+  const v=VOCAB[vIdx];
+  document.getElementById('vFw').textContent=v.word;
+  document.getElementById('vFipa').textContent=v.ipa;
+  document.getElementById('vFtype').textContent=v.type+(v.v3!=='-'?` · V3: ${v.v3}`:'');
+  document.getElementById('vBmn').textContent=v.mn;
+  document.getElementById('vBv3').textContent=v.v3!=='-'?`${v.word} → ${v.v2} → ${v.v3}`:'';
+  document.getElementById('vocFC').classList.remove('flip');
+  document.getElementById('vocProg').textContent=`${vIdx+1} / ${VOCAB.length}`;
+  document.getElementById('vocBar').style.width=((vIdx+1)/VOCAB.length*100)+'%';
+}
+function flipV(){document.getElementById('vocFC').classList.toggle('flip')}
+function nextV(){vIdx=(vIdx+1)%VOCAB.length;showV()}
+function prevV(){vIdx=(vIdx-1+VOCAB.length)%VOCAB.length;showV()}
+function initVoc(){
+  vIdx=0;showV();
+  const tb=document.getElementById('vocTbl');
+  if(tb.children.length>0)return;
+  VOCAB.forEach(v=>{
+    if(v.v3==='-'){
+      tb.innerHTML+=`<tr><td style="font-weight:700;color:var(--blue)">${v.word}</td><td style="font-family:'JetBrains Mono',monospace;color:var(--pink);font-size:.82rem">${v.ipa}</td><td colspan="2" style="color:var(--text3);font-size:.8rem;text-align:center">— danh từ —</td><td style="color:var(--text);font-weight:600">${v.mn}</td><td><button class="abtn" onclick="speakW('${v.word}')">🔊</button></td></tr>`;
+    }else{
+      tb.innerHTML+=`<tr><td style="font-weight:700;color:var(--blue)">${v.word}</td><td style="font-family:'JetBrains Mono',monospace;color:var(--pink);font-size:.82rem">${v.ipa}</td><td style="color:var(--orange);font-weight:600">${v.v2}</td><td style="color:var(--green);font-weight:700">${v.v3}</td><td style="color:var(--text);font-weight:600">${v.mn}</td><td><button class="abtn" onclick="speakW('${v.v3}')">🔊</button></td></tr>`;
+    }
+  });
+}
+
+// ============================================================
+// CONJUGATION DRILL (Chia động từ - tự gõ)
+// ============================================================
+const CJ_QS=[
+  {q:'I _____ (save) the document before the laptop broke.',a:['had saved'],hint:'save → V3?'},
+  {q:'The boss was angry because we _____ (not/send) the email.',a:["hadn't sent","had not sent"],hint:'send → V3? (phủ định)'},
+  {q:'By the time I arrived, someone _____ (delete) the report.',a:['had deleted'],hint:'delete → V3?'},
+  {q:'She apologized because she _____ (not/check) the document.',a:["hadn't checked","had not checked"],hint:'check → V3? (phủ định)'},
+  {q:'The printer didn\'t work because the technician _____ (not/fix) it.',a:["hadn't fixed","had not fixed"],hint:'fix → V3? (phủ định)'},
+  {q:'After he _____ (send) the email, he went to the meeting.',a:['had sent'],hint:'send → V3?'},
+  {q:'Someone _____ (steal) his laptop before he called the police.',a:['had stolen'],hint:'steal → V3? (BQT)'},
+  {q:'They _____ (not/delete) the password, so I could still log in.',a:["hadn't deleted","had not deleted"],hint:'delete → V3? (phủ định)'},
+  {q:'I couldn\'t print the report because I _____ (not/save) it.',a:["hadn't saved","had not saved"],hint:'save → V3? (phủ định)'},
+  {q:'The meeting was canceled because someone _____ (break) the computer.',a:['had broken'],hint:'break → V3? (BQT)'}
+];
+let cjList,cjDone,cjOK;
+function initCJ(){
+  cjList=shuffle([...CJ_QS]).slice(0,10);cjDone=0;cjOK=0;
+  const area=document.getElementById('cjArea');area.innerHTML='';
+  cjList.forEach((q,i)=>{
+    let qHtml=q.q.replace('_____','<strong style="color:var(--orange)">_____</strong>');
+    area.innerHTML+=`
+      <div class="cj-card" id="cjc${i}">
+        <div class="cj-q">Câu ${i+1}. ${qHtml}</div>
+        <div style="font-size:.78rem;color:var(--text3);margin-bottom:8px">💡 ${q.hint}</div>
+        <div style="display:flex;gap:8px">
+          <input type="text" class="cj-inp" id="cji${i}" placeholder="Gõ đáp án... (VD: had saved)" onkeydown="if(event.key==='Enter')checkCJ(${i})">
+          <button class="btn bp bsm" onclick="checkCJ(${i})">Kiểm tra</button>
+        </div>
+        <div class="cj-fb" id="cjf${i}"></div>
+      </div>`;
+  });
+  updateCJScore();
+}
+function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ').replace(/['']/g,"'")}
+function checkCJ(i){
+  const card=document.getElementById('cjc'+i);if(card.classList.contains('dn'))return;
+  const inp=document.getElementById('cji'+i);
+  const fb=document.getElementById('cjf'+i);
+  const q=cjList[i];
+  const userAns=norm(inp.value);
+  const isCorrect=q.a.some(a=>norm(a)===userAns);
+  card.classList.add('dn');inp.disabled=true;fb.style.display='block';
+  if(isCorrect){
+    inp.classList.add('inp-ok');
+    fb.textContent='✅ Chính xác!';fb.style.color='var(--green)';
+    cjOK++;xp++;streak++;
+  }else{
+    inp.classList.add('inp-no');
+    fb.innerHTML=`❌ Đáp án đúng: <strong style="color:var(--green)">${q.a[0]}</strong>`;fb.style.color='var(--red)';
+    streak=0;
+  }
+  cjDone++;updateCJScore();
+}
+function updateCJScore(){
+  document.getElementById('cjScore').textContent=`${cjOK} / 10`;
+  document.getElementById('cjBar').style.width=(cjDone/10*100)+'%';
+}
+
+// ============================================================
+// PASSAGE
+// ============================================================
+let psAns={},psTotal;
+function initPass(){
+  psAns={};psTotal=PASSAGE.filter(p=>p.blank).length;
+  const area=document.getElementById('psArea');let html='';
+  PASSAGE.forEach(p=>{
+    if(p.blank){
+      const opts=shuffle([...p.opts]);
+      html+=`<span class="bn">${p.id}</span><span class="bg" id="bg${p.id}">${opts.map(o=>`<span class="bo" data-id="${p.id}" data-v="${o}" onclick="pickP(this)">${o}</span>`).join('')}</span>`;
+    }else{html+=p.t.replace(/\n/g,'<br>')}
+  });
+  area.innerHTML=html;
+  document.getElementById('psSub').disabled=false;
+  document.getElementById('psScore').textContent=`0 / ${psTotal}`;
+  document.getElementById('psBar').style.width='0';
+}
+function pickP(el){
+  const id=el.dataset.id;const g=document.getElementById('bg'+id);
+  if(g.classList.contains('lk'))return;
+  g.querySelectorAll('.bo').forEach(o=>o.classList.remove('ch'));
+  el.classList.add('ch');psAns[id]=el.dataset.v;
+}
+function subPass(){
+  let c=0;const blanks=PASSAGE.filter(p=>p.blank);
+  blanks.forEach(b=>{
+    const g=document.getElementById('bg'+b.id);g.classList.add('lk');
+    g.querySelectorAll('.bo').forEach(o=>{
+      o.style.pointerEvents='none';
+      if(o.dataset.v===b.answer)o.classList.add('pok');
+      if(o.classList.contains('ch')&&o.dataset.v!==b.answer)o.classList.add('pno');
+    });
+    if(psAns[b.id]===b.answer)c++;
+  });
+  document.getElementById('psScore').textContent=`${c} / ${psTotal}`;
+  document.getElementById('psBar').style.width=(c/psTotal*100)+'%';
+  xp+=c;
+  const pct=Math.round(c/psTotal*100);
+  let msg='';if(pct>=90)msg='🏆 Xuất sắc!';else if(pct>=70)msg='👍 Tốt!';else if(pct>=50)msg='💪 Cố thêm!';else msg='📚 Ôn lại!';
+  showToast(`${msg} ${c}/${psTotal} (${pct}%)`);
+  document.getElementById('psSub').disabled=true;
+}
+
+// ============================================================
+// SENTENCE WRITING (Tự viết câu)
+// ============================================================
+const SW_QS=[
+  {a1:'I / save the report',a2:'the laptop / break',conn:'before',answer:['i had saved the report before the laptop broke'],vi:'Tôi đã lưu báo cáo trước khi laptop hỏng.'},
+  {a1:'she / check the email',a2:'she / send it to the customer',conn:'after',answer:['after she had checked the email, she sent it to the customer','after she had checked the email she sent it to the customer'],vi:'Sau khi kiểm tra email, cô ấy gửi cho khách.'},
+  {a1:'the technician / not fix the printer',a2:'the printer / not work',conn:'because',answer:['the printer did not work because the technician had not fixed it',"the printer didn't work because the technician hadn't fixed it","the printer didn't work because the technician had not fixed it",'the printer did not work because the technician hadn\'t fixed it'],vi:'Máy in không hoạt động vì thợ chưa sửa.'},
+  {a1:'someone / steal his laptop',a2:'he / call the police',conn:'before',answer:['someone had stolen his laptop before he called the police'],vi:'Ai đó đã trộm laptop trước khi anh ấy gọi cảnh sát.'},
+  {a1:'we / not send the email',a2:'the boss / be angry',conn:'because',answer:['the boss was angry because we had not sent the email',"the boss was angry because we hadn't sent the email"],vi:'Sếp tức giận vì chúng tôi chưa gửi email.'},
+  {a1:'I / delete the wrong file',a2:'I / be very stressed',conn:'because',answer:['i was very stressed because i had deleted the wrong file'],vi:'Tôi rất căng thẳng vì đã xóa nhầm file.'},
+  {a1:'he / fix the printer',a2:'he / print the report',conn:'after',answer:['after he had fixed the printer, he printed the report','after he had fixed the printer he printed the report'],vi:'Sau khi sửa xong máy in, anh ấy in báo cáo.'},
+  {a1:'they / not delete the password',a2:'I / can still log in',conn:'because ... so',answer:['they had not deleted the password so i could still log in',"they hadn't deleted the password so i could still log in","they hadn't deleted the password, so i could still log in",'they had not deleted the password, so i could still log in'],vi:'Họ chưa xóa mật khẩu nên tôi vẫn đăng nhập được.'}
+];
+let swList,swDone,swOK;
+function initSW(){
+  swList=shuffle([...SW_QS]).slice(0,8);swDone=0;swOK=0;
+  const area=document.getElementById('swArea');area.innerHTML='';
+  swList.forEach((q,i)=>{
+    let ev1 = q.a1, ev2 = q.a2;
+    if(Math.random() > 0.5){ ev1 = q.a2; ev2 = q.a1; }
+    area.innerHTML+=`
+      <div class="sw-card" id="swc${i}">
+        <div class="sw-prompt">
+          <div style="font-weight:700;margin-bottom:8px;font-size:.9rem">Câu ${i+1}. Viết câu hoàn chỉnh từ 2 sự việc:</div>
+          <div style="margin-bottom:6px">
+            <span style="font-size:.75rem;color:var(--text2);font-weight:700">Sự việc 1:</span> <span class="sw-action sw-a1">${ev1}</span>
+          </div>
+          <div style="margin-bottom:8px">
+            <span style="font-size:.75rem;color:var(--text2);font-weight:700">Sự việc 2:</span> <span class="sw-action sw-a2">${ev2}</span>
+          </div>
+          <div style="margin-bottom:8px">Từ nối: <span class="sw-conn">${q.conn}</span></div>
+          <div style="font-size:.78rem;color:var(--text3)">🇻🇳 ${q.vi}</div>
+        </div>
+        <textarea class="sw-ta" id="swi${i}" placeholder="Viết câu tiếng Anh hoàn chỉnh..."></textarea>
+        <div style="margin-top:8px;text-align:right"><button class="btn bp bsm" onclick="checkSW(${i})">✅ Kiểm tra</button></div>
+        <div class="sw-ans" id="swf${i}"></div>
+      </div>`;
+  });
+  updateSWScore();
+}
+function checkSW(i){
+  const card=document.getElementById('swc'+i);if(card.classList.contains('dn'))return;
+  const ta=document.getElementById('swi'+i);
+  const fb=document.getElementById('swf'+i);
+  const q=swList[i];
+  const userAns=norm(ta.value).replace(/[.,!?]+$/,'').replace(/,/g,'');
+  const isCorrect=q.answer.some(a=>norm(a).replace(/[.,!?]+$/,'').replace(/,/g,'')===userAns);
+  card.classList.add('dn');ta.disabled=true;fb.style.display='block';
+  if(isCorrect){
+    ta.classList.add('ta-ok');
+    fb.innerHTML='✅ <strong>Chính xác!</strong> Bạn viết rất tốt!';fb.style.background='rgba(16,185,129,.1)';fb.style.color='var(--green)';fb.style.border='1px solid rgba(16,185,129,.2)';
+    swOK++;xp++;streak++;
+  }else{
+    ta.classList.add('ta-no');
+    fb.innerHTML=`❌ Chưa đúng.<br><strong style="color:var(--green)">Đáp án mẫu:</strong> ${q.answer[0].charAt(0).toUpperCase()+q.answer[0].slice(1)}.`;fb.style.background='rgba(239,68,68,.08)';fb.style.color='var(--red)';fb.style.border='1px solid rgba(239,68,68,.15)';
+    streak=0;
+  }
+  swDone++;updateSWScore();
+}
+function updateSWScore(){
+  document.getElementById('swScore').textContent=`${swOK} / 8`;
+  document.getElementById('swBar').style.width=(swDone/8*100)+'%';
+}
+
+// ============================================================
+// TRAP GAME
+// ============================================================
+let trList,trDone,trOK;
+function initTrap(){
+  trList=shuffle([...TRAP_QS]).slice(0,10);trDone=0;trOK=0;
+  const area=document.getElementById('trArea');area.innerHTML='';
+  trList.forEach((q,i)=>{
+    const opts=shuffle([...q.opts]);
+    let qHtml=q.q.replace('_____',`<strong style="color:var(--orange)">_____</strong>`);
+    area.innerHTML+=`
+      <div class="tl-card" id="trc${i}">
+        <div class="tl-q">Câu ${i+1}. ${qHtml}</div>
+        <div class="tl-opts" id="tro${i}">
+          ${opts.map(o=>`<div class="tl-opt" onclick="ansTr(${i},'${o.replace(/'/g,"\\'")}')">${o}</div>`).join('')}
+        </div>
+        <div class="tl-fb" id="trf${i}"></div>
+      </div>`;
+  });
+  updateTrScore();
+}
+function ansTr(i,ch){
+  const card=document.getElementById('trc'+i);if(card.classList.contains('dn'))return;
+  card.classList.add('dn');
+  const q=trList[i];const fb=document.getElementById('trf'+i);fb.style.display='block';
+  const opts=document.getElementById('tro'+i).querySelectorAll('.tl-opt');
+  opts.forEach(o=>{
+    o.classList.add('tdis');
+    if(o.textContent===q.correct)o.classList.add('tok');
+    if(o.textContent===ch&&ch!==q.correct)o.classList.add('tno');
+  });
+  if(ch===q.correct){
+    fb.innerHTML='✅ Chính xác!';fb.style.color='var(--green)';trOK++;xp++;streak++;
+  }else{
+    fb.innerHTML=`❌ Đáp án: <strong>${q.correct}</strong>. ${q.explain}`;fb.style.color='var(--red)';streak=0;
+  }
+  trDone++;updateTrScore();
+}
+function updateTrScore(){
+  document.getElementById('trScore').textContent=`${trOK} / 10`;
+  document.getElementById('trBar').style.width=(trDone/10*100)+'%';
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload=()=>{initVoc()};
+</script>
+</body>
+</html>

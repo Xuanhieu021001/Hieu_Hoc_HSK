@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 18: Phân biệt 3 Thì Quá Khứ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f172a;--g1:#1e293b;--g2:#334155;--glass:rgba(255,255,255,0.08);--text:#f8fafc;--text2:#94a3b8;--text3:#64748b;--blue:#3b82f6;--cyan:#06b6d4;--pink:#ec4899;--purple:#8b5cf6;--orange:#f59e0b;--green:#10b981;--red:#ef4444;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--g2);border-radius:4px}
+.wrap{max-width:1400px;width:96%;margin:0 auto;padding:20px;padding-bottom:100px}
+
+/* Header */
+.hdr{text-align:center;margin-bottom:24px;padding:24px;background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(236,72,153,.15));border:1px solid var(--glass);border-radius:var(--r);backdrop-filter:blur(10px)}
+.hdr h1{font-size:1.8rem;font-weight:800;background:linear-gradient(to right,#60a5fa,#c084fc,#f472b6);-webkit-background-clip:text;color:transparent;margin-bottom:8px}
+
+/* Nav */
+.nav{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto;padding-bottom:10px}
+.nb{flex:none;padding:8px 14px;background:var(--g1);border:1px solid var(--glass);color:var(--text2);border-radius:20px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .3s}
+.nb.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.nb span{margin-right:6px}
+
+/* Sections */
+.sec{display:none;animation:fi .4s ease}.sec.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Home Stats & Grid */
+.stats{display:flex;gap:12px;margin-bottom:24px}
+.st{flex:1;background:var(--g1);border:1px solid var(--glass);padding:14px;border-radius:var(--r);text-align:center}
+.sv{font-size:1.6rem;font-weight:800;color:var(--cyan);margin-bottom:4px}
+.sl{font-size:.75rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.mc{background:var(--g1);border:1px solid var(--glass);padding:20px;border-radius:var(--r);cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.mc:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 10px 25px rgba(59,130,246,.15)}
+.mc .ci{font-size:2.2rem;margin-bottom:12px}
+.mc h3{font-size:1.05rem;margin-bottom:8px;font-weight:700}
+.mc p{font-size:.8rem;color:var(--text2)}
+.mc .badge{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.1);padding:4px 8px;border-radius:12px;font-size:.65rem;font-weight:700;color:var(--text)}
+
+/* Buttons */
+.btn{border:none;padding:10px 20px;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center}
+.btn:active{transform:scale(.95)}
+.btn:disabled{opacity:0.5;pointer-events:none}
+.bp{background:var(--g2);color:var(--text)}
+.bp:hover{background:var(--text3)}
+.bs{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff}
+.bs:hover{box-shadow:0 0 15px rgba(139,92,246,.4)}
+.bbk{background:none;border:none;color:var(--text2);font-size:.9rem;cursor:pointer;padding:6px;display:flex;align-items:center}
+.bbk:hover{color:var(--text)}
+.blg{width:100%;padding:14px;font-size:1.05rem}
+.bsm{padding:6px 12px;font-size:.8rem;border-radius:8px}
+
+/* Global Card */
+.gc{background:var(--g1);border:1px solid var(--glass);padding:24px;border-radius:var(--r);margin-bottom:16px}
+.stitle{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.stitle h2{font-size:1.3rem;font-weight:800}
+
+/* Lesson */
+.lbl h3{color:var(--pink);margin-bottom:12px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.rbox{background:rgba(255,255,255,.03);border-left:4px solid var(--blue);padding:16px;border-radius:0 12px 12px 0;margin-bottom:16px}
+.wt{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88rem;background:var(--bg)}
+.wt th{background:rgba(255,255,255,.05);padding:12px;text-align:left;color:var(--text2);font-weight:600}
+.wt td{padding:12px;border-bottom:1px solid var(--glass)}
+.wt tr:last-child td{border-bottom:none}
+
+/* Vocab */
+.vcard-wrap{perspective:1000px;width:100%;height:450px;max-height:60vh;margin-bottom:20px;cursor:pointer}
+.vcard{width:100%;height:100%;position:relative;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.vcard.flip{transform:rotateY(180deg)}
+.vface{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;border:1px solid var(--glass)}
+.vfront{background:linear-gradient(135deg,var(--g1),var(--g2))}
+.vback{background:linear-gradient(135deg,#1e1b4b,#312e81);transform:rotateY(180deg)}
+.vw{font-size:3.5rem;font-weight:800;color:var(--cyan);margin-bottom:8px;text-shadow:0 2px 10px rgba(6,182,212,.2)}
+.vipa{font-family:'JetBrains Mono',monospace;color:var(--pink);font-size:1.4rem;margin-bottom:16px}
+.vtype{background:rgba(255,255,255,.1);padding:6px 16px;border-radius:12px;font-size:1rem;font-weight:600}
+.vmn{font-size:2.8rem;font-weight:700;color:#fff;margin-bottom:16px}
+.vc-ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ptrk{flex:1;height:10px;background:var(--g1);border-radius:5px;overflow:hidden}
+.pfill{height:100%;background:var(--blue);width:0;transition:width .3s}
+.abtn{background:rgba(255,255,255,.1);border:none;color:#fff;width:50px;height:50px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.abtn:hover{background:var(--blue);transform:scale(1.1)}
+
+/* Drills common */
+.sbar{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.st2{font-weight:700;font-size:.9rem}
+
+/* MC Drill */
+.mc-card{background:rgba(255,255,255,.02);border:1px solid var(--glass);border-radius:var(--r);padding:24px;margin-bottom:14px}
+.mc-q{font-size:1.2rem;line-height:1.6;margin-bottom:20px}
+.mc-q strong{color:var(--orange)}
+.mc-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.mc-opt{padding:12px 16px;background:var(--g1);border:1px solid var(--glass);border-radius:10px;cursor:pointer;transition:all .2s;font-weight:600}
+.mc-opt:hover{border-color:var(--cyan);background:rgba(6,182,212,.05)}
+.mc-opt.tok{background:rgba(16,185,129,.15);border-color:var(--green);color:var(--green)}
+.mc-opt.tno{background:rgba(239,68,68,.15);border-color:var(--red);color:var(--red)}
+.mc-opt.tdis{pointer-events:none;opacity:0.6}
+.mc-opt.tok.tdis{opacity:1}
+.mc-fb{margin-top:12px;font-size:.9rem;padding:12px;border-radius:8px;background:rgba(0,0,0,.2);display:none;line-height:1.5}
+
+/* Conjugation */
+.cj-inp{width:120px;padding:4px 8px;border:2px solid var(--glass);border-radius:6px;background:rgba(0,0,0,.2);color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.95rem;outline:none;text-align:center;font-weight:700;transition:border .3s}
+.cj-inp:focus{border-color:var(--purple);width:150px}
+.cj-inp.inp-ok{border-color:var(--green);background:rgba(16,185,129,.1);color:var(--green)}
+.cj-inp.inp-no{border-color:var(--red);background:rgba(239,68,68,.1);color:var(--red)}
+
+/* Mastery (3 blanks) */
+.mst-card{background:var(--g1);border:1px solid var(--glass);border-radius:var(--r);padding:24px;margin-bottom:20px;position:relative}
+.mst-ctx{position:absolute;top:-12px;left:24px;background:var(--purple);color:#fff;padding:2px 12px;border-radius:12px;font-size:.75rem;font-weight:800;letter-spacing:1px}
+.mst-q{font-size:1.1rem;line-height:1.8;margin-bottom:20px;margin-top:10px}
+.mst-b{display:inline-block;padding:2px 10px;border-bottom:2px dashed var(--text3);color:var(--text2);cursor:pointer;font-weight:700;transition:all .2s;min-width:60px;text-align:center}
+.mst-b:hover{border-bottom-color:var(--cyan);color:var(--cyan)}
+.mst-b.filled{border-bottom-style:solid;color:var(--orange);border-bottom-color:var(--orange)}
+.mst-b.bok{color:var(--green);border-bottom-color:var(--green)}
+.mst-b.bno{color:var(--red);border-bottom-color:var(--red)}
+.mst-opts{display:none;background:rgba(0,0,0,.3);padding:12px;border-radius:12px;margin-bottom:16px}
+.mst-opt{display:inline-block;padding:8px 16px;background:var(--g2);border:1px solid var(--glass);border-radius:8px;margin:4px;cursor:pointer;font-weight:600;font-size:.9rem}
+.mst-opt:hover{background:var(--blue);border-color:var(--blue)}
+.mst-fb{margin-top:16px;padding:12px 16px;border-radius:8px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:var(--green);font-size:.9rem;display:none}
+
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(0,0,0,.85);color:#fff;padding:10px 22px;border-radius:28px;font-weight:600;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);transition:transform .4s cubic-bezier(.4,.2,.2,1);z-index:9999;font-size:.88rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){.hdr h1{font-size:1.5rem}.nb{padding:6px 10px;font-size:.68rem}.stitle h2{font-size:1.1rem}.mc-opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<div class="hdr">
+  <h1>📘 BÀI 18: PHÂN BIỆT 3 THÌ QUÁ KHỨ</h1>
+  <p>Quá Khứ Đơn — Quá Khứ Tiếp Diễn — Quá Khứ Hoàn Thành</p>
+  <p style="font-size:.78rem;color:var(--text3);margin-top:4px">👨‍🏫 Biên soạn: Hiếu Học HSK</p>
+</div>
+
+<nav class="nav">
+  <button class="nb on" data-s="home"><span>🏠</span>Tổng quan</button>
+  <button class="nb" data-s="lesson"><span>📖</span>Lý thuyết</button>
+  <button class="nb" data-s="vocab"><span>📚</span>Từ vựng</button>
+  <button class="nb" data-s="mcdrill"><span>🎯</span>Trắc nghiệm</button>
+  <button class="nb" data-s="conjugate"><span>✍️</span>Viết câu</button>
+  <button class="nb" data-s="mastery"><span>🌟</span>Đỉnh cao</button>
+  <button class="nb" data-s="summary" id="navSum"><span>🏆</span>Tổng kết</button>
+</nav>
+
+<!-- ==================== HOME ==================== -->
+<div class="sec on" id="sec-home">
+  <div class="stats">
+    <div class="st"><div class="sv" id="xpVal">0</div><div class="sl">Điểm XP</div></div>
+    <div class="st"><div class="sv" id="skVal">0</div><div class="sl">Chuỗi Đúng</div></div>
+    <div class="st"><div class="sv">24</div><div class="sl">Từ Vựng</div></div>
+    <div class="st"><div class="sv">5</div><div class="sl">Câu Chuyện</div></div>
+  </div>
+  <div class="hgrid">
+    <div class="mc" onclick="go('lesson')"><div class="ci">📖</div><h3>Lý Thuyết & Trục Thời Gian</h3><p>Nắm rõ bản chất và 4 trường hợp phối hợp thì kinh điển.</p><span class="badge">Nền tảng</span></div>
+    <div class="mc" onclick="go('vocab')"><div class="ci">📚</div><h3>Từ Vựng Unit 18</h3><p>24 từ vựng trọng tâm chủ đề Đời Sống & Kể Chuyện.</p><span class="badge">24 Từ</span></div>
+    <div class="mc" onclick="go('mcdrill')"><div class="ci">🎯</div><h3>Trắc Nghiệm Nhanh</h3><p>Luyện tập phản xạ nhận diện dấu hiệu và chọn thì đúng.</p><span class="badge">Khởi động</span></div>
+    <div class="mc" onclick="go('conjugate')"><div class="ci">✍️</div><h3>Chia Động Từ</h3><p>Tự gõ dạng đúng của động từ vào chỗ trống trong câu.</p><span class="badge">Luyện gõ</span></div>
+    <div class="mc" onclick="go('mastery')"><div class="ci">🌟</div><h3>Đỉnh Cao Kể Chuyện</h3><p>Kết hợp cả 3 thì trong 1 câu chuyện. Phân tích bối cảnh, sự kiện, tiền quá khứ.</p><span class="badge">Nâng cao</span></div>
+  </div>
+</div>
+
+<!-- ==================== LESSON ==================== -->
+<div class="sec" id="sec-lesson">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>📖 Lý Thuyết: Phân Biệt 3 Thì Quá Khứ</h2></div>
+
+  <div class="gc lbl">
+    <h3>📌 Bảng Tóm Tắt Công Thức</h3>
+    <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--glass)">
+      <table class="wt" style="margin:0">
+        <thead><tr><th>Thì</th><th>(+) Khẳng định</th><th>(-) Phủ định</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--orange);font-weight:700">Quá khứ đơn</td><td>S + <strong>V2/ed</strong></td><td>S + <strong>didn't + V</strong></td></tr>
+          <tr><td style="color:var(--cyan);font-weight:700">Quá khứ tiếp diễn</td><td>S + <strong>was/were + V-ing</strong></td><td>S + <strong>wasn't/weren't + V-ing</strong></td></tr>
+          <tr><td style="color:var(--pink);font-weight:700">Quá khứ hoàn thành</td><td>S + <strong>had + V3/ed</strong></td><td>S + <strong>hadn't + V3/ed</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="gc lbl">
+    <h3>💡 Bản Chất Trên Trục Thời Gian (Mốc lúc 9h tối qua)</h3>
+    <div class="rbox" style="border-left-color:var(--orange)">
+      <strong style="color:var(--orange)">1. Quá khứ đơn (Past Simple):</strong> Nhấn mạnh tính HOÀN TẤT. Hành động đã xong trọn vẹn.<br>
+      <span style="font-size:.85rem;color:var(--text2)">VD: I read a book. (Tôi đã đọc xong sách).</span>
+    </div>
+    <div class="rbox" style="border-left-color:var(--cyan)">
+      <strong style="color:var(--cyan)">2. Quá khứ tiếp diễn (Past Continuous):</strong> Nhấn mạnh QUÁ TRÌNH. Hành động đang xảy ra tại mốc 9h.<br>
+      <span style="font-size:.85rem;color:var(--text2)">VD: I was reading a book. (Lúc 9h tôi đang đọc giữa chừng).</span>
+    </div>
+    <div class="rbox" style="border-left-color:var(--pink)">
+      <strong style="color:var(--pink)">3. Quá khứ hoàn thành (Past Perfect):</strong> Nhấn mạnh TRƯỚC-SAU. Xảy ra trước một mốc/hành động QK khác. Gọi là "Tiền Quá Khứ".<br>
+      <span style="font-size:.85rem;color:var(--text2)">VD: I had read a book. (Lúc 9h tôi đã đọc xong quyển sách đó rồi).</span>
+    </div>
+  </div>
+
+  <div class="gc lbl">
+    <h3>🌟 4 Cách Phối Hợp Thì Trong Kể Chuyện</h3>
+    <div style="margin-bottom:16px">
+      <strong style="color:var(--cyan)">Trường hợp 1: Hành động dài đang diễn ra thì hành động ngắn xen vào</strong><br>
+      <span style="font-size:.85rem;color:var(--text2)">👉 Đang diễn ra: Quá Khứ Tiếp Diễn | Xen vào: Quá Khứ Đơn</span><br>
+      <div style="padding:10px;background:rgba(0,0,0,.2);border-radius:8px;margin-top:6px;font-size:.9rem;border-left:3px solid var(--cyan)">I <strong style="color:var(--cyan)">was reading</strong> a book when the power <strong style="color:var(--orange)">went out</strong>.</div>
+    </div>
+    <div style="margin-bottom:16px">
+      <strong style="color:var(--cyan)">Trường hợp 2: Hai hành động đang diễn ra song song</strong><br>
+      <span style="font-size:.85rem;color:var(--text2)">👉 Cả hai: Quá Khứ Tiếp Diễn (Dùng While)</span><br>
+      <div style="padding:10px;background:rgba(0,0,0,.2);border-radius:8px;margin-top:6px;font-size:.9rem;border-left:3px solid var(--blue)">While my mother <strong style="color:var(--cyan)">was cooking</strong>, my father <strong style="color:var(--cyan)">was watching</strong> TV.</div>
+    </div>
+    <div style="margin-bottom:16px">
+      <strong style="color:var(--pink)">Trường hợp 3: Việc xảy ra TRƯỚC việc khác</strong><br>
+      <span style="font-size:.85rem;color:var(--text2)">👉 Xảy ra trước: QK Hoàn Thành | Xảy ra sau: QK Đơn</span><br>
+      <div style="padding:10px;background:rgba(0,0,0,.2);border-radius:8px;margin-top:6px;font-size:.9rem;border-left:3px solid var(--pink)">When she <strong style="color:var(--orange)">got</strong> to the party, her friends <strong style="color:var(--pink)">had eaten</strong> all the pizza.</div>
+    </div>
+    <div style="margin-bottom:16px">
+      <strong style="color:var(--orange)">Trường hợp 4: Chuỗi hành động liên tiếp</strong><br>
+      <span style="font-size:.85rem;color:var(--text2)">👉 Tất cả: Quá Khứ Đơn (Liệt kê theo thứ tự)</span><br>
+      <div style="padding:10px;background:rgba(0,0,0,.2);border-radius:8px;margin-top:6px;font-size:.9rem;border-left:3px solid var(--orange)">He <strong style="color:var(--orange)">got up</strong>, <strong style="color:var(--orange)">had</strong> breakfast, and <strong style="color:var(--orange)">went</strong> to work.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== VOCAB ==================== -->
+<div class="sec" id="sec-vocab">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>📚 Từ Vựng Unit 18</h2></div>
+  <div class="gc">
+    <div class="vcard-wrap" onclick="flipV()">
+      <div class="vcard" id="vocFC">
+        <div class="vface vfront">
+          <div class="vw" id="vFw">word</div>
+          <div class="vipa" id="vFipa">/ipa/</div>
+          <div class="vtype" id="vFtype">type</div>
+          <div style="margin-top:16px;font-size:.8rem;color:var(--text2)">(Click để lật thẻ)</div>
+        </div>
+        <div class="vface vback">
+          <div class="vmn" id="vBmn">Nghĩa</div>
+          <button class="abtn" onclick="event.stopPropagation();speakW(document.getElementById('vFw').textContent)" style="margin-top:20px;width:50px;height:50px;font-size:1.5rem">🔊</button>
+        </div>
+      </div>
+    </div>
+    <div class="vc-ctrl">
+      <button class="btn bp" onclick="prevV()">← Trước</button>
+      <div style="flex:1;display:flex;align-items:center;gap:12px;margin:0 16px">
+        <div class="ptrk"><div class="pfill" id="vocBar"></div></div>
+        <div style="font-size:.85rem;font-weight:700;color:var(--text2)" id="vocProg">1 / 24</div>
+      </div>
+      <button class="btn bp" onclick="nextV()">Tiếp →</button>
+    </div>
+  </div>
+  
+  <div class="gc" style="margin-top:16px">
+    <h3 style="font-size:.95rem;margin-bottom:10px">📋 Bảng tổng hợp</h3>
+    <div style="overflow-x:auto;border:1px solid var(--glass);border-radius:var(--r)">
+      <table class="wt"><thead><tr><th>Từ</th><th>Loại từ</th><th>Nghĩa</th><th>🔊</th></tr></thead><tbody id="vocTbl"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MC DRILL ==================== -->
+<div class="sec" id="sec-mcdrill">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🎯 Trắc Nghiệm: Chọn Thì Đúng</h2></div>
+  <div class="sbar"><span class="st2" id="mcScore">0 / 8</span><div class="ptrk"><div class="pfill" id="mcBar" style="width:0"></div></div></div>
+  <div class="gc">
+    <p style="font-size:.88rem;color:var(--text2);margin-bottom:16px">Đọc câu và chọn động từ được chia ở thì chính xác dựa vào ngữ cảnh.</p>
+    <div id="mcArea"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn bp" onclick="initMC()">🔄 Trộn đề làm lại</button></div>
+  </div>
+</div>
+
+<!-- ==================== CONJUGATE ==================== -->
+<div class="sec" id="sec-conjugate">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>✍️ Chia Động Từ: Tự Gõ Dạng Đúng</h2></div>
+  <div class="sbar"><span class="st2" id="cjScore">0 / 8</span><div class="ptrk"><div class="pfill" id="cjBar" style="width:0"></div></div></div>
+  <div class="gc">
+    <p style="font-size:.88rem;color:var(--text2);margin-bottom:16px">Nhập dạng đúng của động từ trong ngoặc (chia Quá khứ đơn, Tiếp diễn, hoặc Hoàn thành). <br>💡 Chú ý nhấn <kbd style="background:#333;padding:2px 6px;border-radius:4px">Enter</kbd> trên ô cuối cùng để kiểm tra.</p>
+    <div id="cjArea"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn bp" onclick="initCJ()">🔄 Trộn đề làm lại</button></div>
+  </div>
+</div>
+
+<!-- ==================== MASTERY ==================== -->
+<div class="sec" id="sec-mastery">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🌟 Đỉnh Cao: Câu Chuyện 3 Thì</h2></div>
+  <div class="sbar"><span class="st2" id="mstScore">0 / 5</span><div class="ptrk"><div class="pfill" id="mstBar" style="width:0"></div></div></div>
+  <div class="gc">
+    <p style="font-size:.88rem;color:var(--text2);margin-bottom:16px">Nhấp vào từng chỗ trống để chọn thì đúng. Phân tích bối cảnh, sự kiện chính, và tiền quá khứ!</p>
+    <div id="mstArea"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn bp" onclick="initMST()">🔄 Làm lại tất cả</button></div>
+  </div>
+</div>
+
+<!-- ==================== SUMMARY ==================== -->
+<div class="sec" id="sec-summary">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🏆 Bảng Vàng Thành Tích</h2></div>
+  <div class="gc" style="text-align:center;padding:40px 20px">
+    <div style="font-size:4rem;margin-bottom:10px">🏅</div>
+    <h3 style="color:var(--orange);font-size:1.8rem;margin-bottom:20px">Báo Cáo Kết Quả Huấn Luyện</h3>
+    <div style="display:flex;justify-content:center;gap:20px;margin-bottom:24px;flex-wrap:wrap">
+      <div style="background:var(--g1);padding:20px;border-radius:16px;min-width:150px;border:1px solid var(--cyan)">
+        <div style="font-size:1.2rem;color:var(--text2)">Trắc Nghiệm</div>
+        <div style="font-size:2rem;font-weight:800;color:var(--cyan)" id="sumMC">0/15</div>
+      </div>
+      <div style="background:var(--g1);padding:20px;border-radius:16px;min-width:150px;border:1px solid var(--pink)">
+        <div style="font-size:1.2rem;color:var(--text2)">Viết Câu</div>
+        <div style="font-size:2rem;font-weight:800;color:var(--pink)" id="sumCJ">0/15</div>
+      </div>
+      <div style="background:var(--g1);padding:20px;border-radius:16px;min-width:150px;border:1px solid var(--orange)">
+        <div style="font-size:1.2rem;color:var(--text2)">Kể Chuyện</div>
+        <div style="font-size:2rem;font-weight:800;color:var(--orange)" id="sumMST">0/5</div>
+      </div>
+    </div>
+    <div style="font-size:1.4rem;font-weight:700;margin-bottom:10px">Tổng Điểm XP: <span id="sumXP" style="color:var(--blue);font-size:2rem">0</span></div>
+    <div id="sumComment" style="font-size:1.1rem;font-style:italic;color:var(--green)"></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const VOCAB=[
+  {word:"power",mn:"điện; năng lượng",type:"n.",ipa:"/ˈpaʊə(r)/"},
+  {word:"guest",mn:"khách",type:"n.",ipa:"/ɡest/"},
+  {word:"fire alarm",mn:"chuông báo cháy",type:"n.",ipa:"/ˈfaɪər əˌlɑːrm/"},
+  {word:"street",mn:"đường phố",type:"n.",ipa:"/striːt/"},
+  {word:"footstep",mn:"bước chân",type:"n.",ipa:"/ˈfʊtstep/"},
+  {word:"committee",mn:"ủy ban; ban tổ chức",type:"n.",ipa:"/kəˈmɪti/"},
+  {word:"president",mn:"chủ tịch",type:"n.",ipa:"/ˈprezɪdənt/"},
+  {word:"cinema",mn:"rạp chiếu phim",type:"n.",ipa:"/ˈsɪnəmə/"},
+  {word:"chapter",mn:"chương (sách)",type:"n.",ipa:"/ˈtʃæptər/"},
+  {word:"explain",mn:"giải thích",type:"v.",ipa:"/ɪkˈspleɪn/"},
+  {word:"go off",mn:"reo; vang lên (chuông)",type:"v.",ipa:"/ɡəʊ ɒf/"},
+  {word:"hear",mn:"nghe thấy",type:"v.",ipa:"/hɪə(r)/"},
+  {word:"lie",mn:"nằm",type:"v.",ipa:"/laɪ/"},
+  {word:"elect",mn:"bầu; bỏ phiếu chọn",type:"v.",ipa:"/ɪˈlekt/"},
+  {word:"enter",mn:"bước vào; đi vào",type:"v.",ipa:"/ˈentər/"},
+  {word:"realize",mn:"nhận ra",type:"v.",ipa:"/ˈriːəlaɪz/"},
+  {word:"take off",mn:"cởi (quần áo, giày...)",type:"v.",ipa:"/teɪk ɒf/"},
+  {word:"turn off",mn:"tắt",type:"v.",ipa:"/tɜːrn ɒf/"},
+  {word:"notice",mn:"nhận thấy; để ý",type:"v.",ipa:"/ˈnəʊtɪs/"},
+  {word:"lose",mn:"làm mất; mất",type:"v.",ipa:"/luːz/"},
+  {word:"suddenly",mn:"đột nhiên",type:"adv.",ipa:"/ˈsʌdənli/"},
+  {word:"around",mn:"xung quanh",type:"adv.",ipa:"/əˈraʊnd/"},
+  {word:"heavily",mn:"nặng; dữ dội",type:"adv.",ipa:"/ˈhevɪli/"},
+  {word:"behind",mn:"phía sau",type:"adv.",ipa:"/bɪˈhaɪnd/"}
+];
+
+const MC_QS=[
+  {q:"I _____ a book when the power suddenly went out.",opts:["was reading","read","had read"],ans:"was reading",exp:"'when the power went out' (khi mất điện xen vào) -> hành động đang diễn ra dùng QK Tiếp diễn."},
+  {q:"While I was taking a bath, my sister _____ the computer.",opts:["was using","used","had used"],ans:"was using",exp:"Hai hành động xảy ra song song cùng lúc (while) -> dùng QK Tiếp diễn."},
+  {q:"When she got to the party, her friends _____ all the pizza.",opts:["had eaten","were eating","ate"],ans:"had eaten",exp:"Bạn bè ĐÃ ĂN HẾT trước khi cô ấy đến -> hành động xảy ra trước dùng QK Hoàn thành."},
+  {q:"He got up, had breakfast, and _____ to work.",opts:["went","was going","had gone"],ans:"went",exp:"Chuỗi hành động liên tiếp -> dùng tất cả ở QK Đơn."},
+  {q:"I was singing in the shower when my mom _____ in.",opts:["walked","was walking","had walked"],ans:"walked",exp:"Hành động đột ngột xen vào -> dùng QK Đơn."},
+  {q:"As soon as we arrived, we realized that the train _____.",opts:["had left","was leaving","left"],ans:"had left",exp:"Nhận ra rằng tàu ĐÃ RỜI ĐI TRƯỚC ĐÓ -> QK Hoàn thành."},
+  {q:"While the students were taking the exam, the teacher _____ around the classroom.",opts:["was walking","walked","had walked"],ans:"was walking",exp:"Hai hành động xảy ra song song -> QK Tiếp diễn."},
+  {q:"Before she went to bed, she _____ three chapters of her book.",opts:["had read","was reading","read"],ans:"had read",exp:"'Before' + QK Đơn, vế còn lại là hành động xong TRƯỚC đó -> QK Hoàn thành."},
+  {q:"The teacher was explaining the lesson when the fire alarm _____.",opts:["went off","was going off","had gone off"],ans:"went off",exp:"Chuông báo cháy ĐỘT NGỘT XEN VÀO lúc thầy đang giảng -> QK Đơn."},
+  {q:"They _____ the president before the meeting ended.",opts:["had elected","were electing","elected"],ans:"had elected",exp:"Việc bầu chủ tịch diễn ra TRƯỚC khi cuộc họp kết thúc -> QK Hoàn thành."},
+  {q:"While the guests _____ heavily, I was sleeping in my room.",opts:["were chatting","chatted","had chatted"],ans:"were chatting",exp:"Hai hành động song song (khách đang trò chuyện, tôi đang ngủ) -> QK Tiếp diễn."},
+  {q:"She suddenly noticed that she _____ her phone on the bus.",opts:["had left","was leaving","left"],ans:"had left",exp:"Phát hiện ra sự việc (QK Đơn) để quên điện thoại TRƯỚC ĐÓ -> QK Hoàn thành."},
+  {q:"He took off his coat, _____ on the sofa, and turned on the TV.",opts:["lay","was lying","had lain"],ans:"lay",exp:"Chuỗi hành động liên tiếp (cởi áo, nằm xuống, bật TV) -> QK Đơn."},
+  {q:"The cinema was completely dark because the movie _____.",opts:["had started","was starting","started"],ans:"had started",exp:"Phim ĐÃ BẮT ĐẦU từ trước đó rồi nên rạp mới tối -> QK Hoàn thành."},
+  {q:"I was walking down the street when I _____ footsteps behind me.",opts:["heard","was hearing","had heard"],ans:"heard",exp:"Đang đi (QKTD) thì ĐỘT NHIÊN NGHE THẤY tiếng bước chân (QKĐ)."}
+];
+
+const CJ_QS=[
+  {t:"I <blank> (just/read) a book when the power suddenly <blank> (go off).",a:["was just reading","went off"],hint:"Đang đọc thì điện mất (xen vào)"},
+  {t:"While my mother <blank> (cook), my father <blank> (watch) TV.",a:["was cooking","was watching"],hint:"Hai hành động diễn ra song song"},
+  {t:"When Sarah <blank> (get) to the meeting, the committee <blank> (already/elect) the new president.",a:["got","had already elected|had elected"],hint:"Đến nơi thì họ đã bầu xong từ trước"},
+  {t:"James <blank> (come) into the room, <blank> (take off) his coat, and <blank> (sit) down.",a:["came","took off","sat"],hint:"Chuỗi 3 hành động nối tiếp nhau"},
+  {t:"After Kim <blank> (turn off) the computer, she <blank> (walk) home.",a:["had turned off","walked"],hint:"Tắt máy tính (xảy ra trước) rồi đi bộ về (xảy ra sau). *Lưu ý: Cũng có thể dùng turned off cho chuỗi HĐ, nhưng đáp án ưu tiên QKHT ở đây để phân biệt rõ."},
+  {t:"I <blank> (walk) down the street when I suddenly <blank> (hear) footsteps behind me.",a:["was walking","heard"],hint:"Đang đi thì bất ngờ nghe thấy"},
+  {t:"Last night, while I <blank> (clean) the house, my husband <blank> (lie) on the sofa.",a:["was cleaning","was lying"],hint:"Hành động song song"},
+  {t:"The movie <blank> (already/start) when we <blank> (enter) the cinema.",a:["had already started|had started","entered"],hint:"Phim đã bắt đầu trước khi bước vào rạp"},
+  {t:"I <blank> (not/notice) that it <blank> (rain) heavily before.",a:["didn't notice|did not notice","had rained"],hint:"Không nhận ra (QKĐ) là trời ĐÃ mưa (QKHT)."},
+  {t:"When the fire alarm <blank> (go off), the teacher <blank> (explain) chapter 5.",a:["went off","was explaining"],hint:"Chuông reo (xen vào) lúc giáo viên đang giảng bài"},
+  {t:"He <blank> (lose) his keys, so he <blank> (can not) enter the house.",a:["had lost","couldn't|could not"],hint:"Đã mất chìa khóa TỪ TRƯỚC nên lúc đó KHÔNG THỂ vào nhà."},
+  {t:"They <blank> (look) around the room when the guest suddenly <blank> (arrive).",a:["were looking","arrived"],hint:"Đang nhìn quanh thì khách bất ngờ đến"},
+  {t:"By the time the police <blank> (arrive), the thief <blank> (already/escape).",a:["arrived","had already escaped|had escaped"],hint:"Cảnh sát đến (QKĐ) nhưng trộm ĐÃ tẩu thoát (QKHT)"},
+  {t:"She <blank> (open) the door, <blank> (turn on) the lights, and <blank> (smile).",a:["opened","turned on","smiled"],hint:"Chuỗi hành động liên tiếp"},
+  {t:"I <blank> (realize) I <blank> (leave) my wallet at home.",a:["realized","had left"],hint:"Nhận ra (QKĐ) mình ĐÃ để quên ví ở nhà (QKHT)"}
+];
+
+const MST_QS=[
+  {
+    ctx:"🌟 CÂU CHUYỆN 1",
+    t:"When I <blank> at the party, Paul <blank> home, but everyone else <blank>.",
+    opts:[
+      ["arrived","was arriving","had arrived"],
+      ["went","was going","had already gone"],
+      ["chatted","was still chatting","had chatted"]
+    ],
+    ans:[0, 2, 1],
+    exp:"arrived (sự kiện chính - QKĐ) | had already gone (đã về trước đó - QKHT) | was still chatting (những người khác vẫn ĐANG trò chuyện lúc đó - QKTD)"
+  },
+  {
+    ctx:"🌟 CÂU CHUYỆN 2",
+    t:"I <blank> home when I <blank> that someone <blank> into my house.",
+    opts:[
+      ["walked","was walking","had walked"],
+      ["noticed","was noticing","had noticed"],
+      ["broke","was breaking","had broken"]
+    ],
+    ans:[1, 0, 2],
+    exp:"was walking (Bối cảnh đang diễn ra) | noticed (Sự kiện bất ngờ nhận ra) | had broken (Trộm đã đột nhập từ TRƯỚC khi mình nhận ra)"
+  },
+  {
+    ctx:"🌟 CÂU CHUYỆN 3",
+    t:"The sun <blank> when I <blank>, but it <blank> heavily the night before.",
+    opts:[
+      ["shone","was shining","had shone"],
+      ["woke up","was waking up","had woken up"],
+      ["rained","was raining","had rained"]
+    ],
+    ans:[1, 0, 2],
+    exp:"was shining (Bối cảnh lúc thức dậy) | woke up (Sự kiện chính) | had rained (Đã mưa từ đêm hôm TRƯỚC)"
+  },
+  {
+    ctx:"🌟 CÂU CHUYỆN 4",
+    t:"He <blank> for his wallet, which he <blank> earlier that morning, when he suddenly <blank> an old photo.",
+    opts:[
+      ["looked","was looking","had looked"],
+      ["lost","was losing","had lost"],
+      ["found","was finding","had found"]
+    ],
+    ans:[1, 2, 0],
+    exp:"was looking (Đang tìm ví) | had lost (Cái ví ĐÃ MẤT từ sáng sớm) | found (Đột nhiên tìm thấy vật khác)"
+  },
+  {
+    ctx:"🌟 CÂU CHUYỆN 5",
+    t:"When the boss <blank>, we <blank> because someone <blank> the important report.",
+    opts:[
+      ["walked in","was walking in","had walked in"],
+      ["argued","were arguing","had argued"],
+      ["deleted","was deleting","had deleted"]
+    ],
+    ans:[0, 1, 2],
+    exp:"walked in (Sếp bước vào) | were arguing (Chúng tôi ĐANG cãi nhau) | had deleted (Vì ai đó ĐÃ xóa báo cáo trước đó)"
+  }
+];
+
+let xp=0,streak=0;
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function updateXP(){document.getElementById('xpVal').textContent=xp;document.getElementById('skVal').textContent=streak}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function speakW(t){if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.85;speechSynthesis.speak(u)}}
+
+function go(s){
+  document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('sec-'+s).classList.add('on');
+  const nb=document.querySelector(`.nb[data-s="${s}"]`);if(nb)nb.classList.add('on');
+  if(s==='vocab')initVoc();
+  if(s==='mcdrill')initMC();
+  if(s==='conjugate')initCJ();
+  if(s==='mastery')initMST();
+  if(s==='summary')initSum();
+  if(s==='home')updateXP();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+
+function initSum(){
+  document.getElementById('sumMC').textContent = `${mcOK||0}/${mcList?mcList.length:15}`;
+  document.getElementById('sumCJ').textContent = `${cjOK||0}/${cjList?cjList.length:15}`;
+  document.getElementById('sumMST').textContent = `${mstOK||0}/5`;
+  document.getElementById('sumXP').textContent = xp;
+  let totalPct = ((mcOK||0)+(cjOK||0)+(mstOK||0)) / ((mcList?mcList.length:15)+(cjList?cjList.length:15)+5);
+  let cmt = '🔥 Cháy quá! Trùm ngữ pháp hiện hình!';
+  if(totalPct < 0.8) cmt = '👍 Khá lắm, nhưng cần luyện thêm để đạt cảnh giới tối cao!';
+  if(totalPct < 0.5) cmt = '😅 Thầy Hiếu đang nhìn bạn đầy thất vọng... Học lại lý thuyết đi!';
+  document.getElementById('sumComment').textContent = cmt;
+}
+
+// ==================== VOCAB ====================
+let vIdx=0;
+function showV(){
+  const v=VOCAB[vIdx];
+  document.getElementById('vFw').textContent=v.word;
+  document.getElementById('vFipa').textContent=v.ipa;
+  document.getElementById('vFtype').textContent=v.type;
+  document.getElementById('vBmn').textContent=v.mn;
+  document.getElementById('vocFC').classList.remove('flip');
+  document.getElementById('vocProg').textContent=`${vIdx+1} / ${VOCAB.length}`;
+  document.getElementById('vocBar').style.width=((vIdx+1)/VOCAB.length*100)+'%';
+}
+function flipV(){document.getElementById('vocFC').classList.toggle('flip')}
+function nextV(){vIdx=(vIdx+1)%VOCAB.length;showV()}
+function prevV(){vIdx=(vIdx-1+VOCAB.length)%VOCAB.length;showV()}
+function initVoc(){
+  vIdx=0;showV();
+  const tb=document.getElementById('vocTbl');
+  if(tb.children.length>0)return;
+  VOCAB.forEach(v=>{
+    tb.innerHTML+=`<tr><td style="font-weight:700;color:var(--blue)">${v.word}</td><td><span class="vtype" style="padding:2px 8px;font-size:.7rem">${v.type}</span></td><td style="color:var(--text);font-weight:600">${v.mn}</td><td><button class="abtn" onclick="speakW('${v.word}')" style="width:28px;height:28px;font-size:.9rem">🔊</button></td></tr>`;
+  });
+}
+
+// ==================== MC DRILL ====================
+// ==================== MC DRILL ====================
+let mcList,mcDone,mcOK,mcI,mcTimer,mcTimeLeft;
+function initMC(){
+  mcList=shuffle([...MC_QS]).slice(0,15);mcDone=0;mcOK=0;mcI=0;
+  updateMCScore();
+  showMCQ();
+}
+function showMCQ(){
+  if(mcI>=mcList.length){
+    let msg='🏆 Học trò cưng của thầy Hiếu!';
+    if(mcOK<10) msg='😂 Cô giáo khóc thét!';
+    if(mcOK<6) msg='🐔 Bị bắt quả tang chưa học bài!';
+    document.getElementById('mcArea').innerHTML=`<div class="mc-card" style="text-align:center;padding:40px 20px"><div style="font-size:3rem;margin-bottom:10px">🎯</div><h3 style="color:var(--cyan);font-size:1.5rem;margin-bottom:10px">${msg}</h3><p style="font-size:1.2rem">Đúng <strong>${mcOK}/${mcList.length}</strong> câu</p><button class="btn bp blg" style="margin-top:20px" onclick="initMC()">🔄 Chơi lại từ đầu</button></div>`;
+    return;
+  }
+  const q=mcList[mcI];
+  let opts=shuffle([...q.opts]);
+  mcTimeLeft=10; // 10 seconds per question
+  
+  document.getElementById('mcArea').innerHTML=`
+    <div class="mc-card" id="mcc${mcI}">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+        <span style="font-size:.85rem;color:var(--text2)">Câu ${mcI+1}/${mcList.length}</span>
+        <span style="font-size:.9rem;color:var(--orange);font-weight:700">⏳ <span id="mcTmr">10</span>s</span>
+      </div>
+      <div class="mc-q" style="font-size:1.15rem">${q.q.replace('_____','<strong>_____</strong>')}</div>
+      <div class="mc-opts" id="mco${mcI}">
+        ${opts.map(o=>`<div class="mc-opt" onclick="ansMC('${o.replace(/'/g,"\\'")}')">${o}</div>`).join('')}
+      </div>
+      <div class="mc-fb" id="mcf${mcI}"></div>
+      <div style="text-align:center;margin-top:16px;display:none" id="mcNxt">
+        <button class="btn bs" onclick="mcI++;showMCQ()">Tiếp tục ⏭️</button>
+      </div>
+    </div>`;
+    
+  if(mcTimer) clearInterval(mcTimer);
+  mcTimer = setInterval(()=>{
+    mcTimeLeft--;
+    const tEl=document.getElementById('mcTmr');
+    if(tEl) {
+      tEl.textContent=mcTimeLeft;
+      if(mcTimeLeft<=3) tEl.style.color='var(--red)';
+    }
+    if(mcTimeLeft<=0) {
+      clearInterval(mcTimer);
+      handleMCTimeout();
+    }
+  }, 1000);
+}
+function handleMCTimeout(){
+  const q=mcList[mcI];
+  const fb=document.getElementById('mcf'+mcI);
+  fb.style.display='block';
+  const opts=document.getElementById('mco'+mcI).querySelectorAll('.mc-opt');
+  opts.forEach(o=>{
+    o.classList.add('tdis');
+    if(o.textContent===q.ans) o.classList.add('tok');
+  });
+  fb.innerHTML=`🐢 <strong>Hết giờ! Tốc độ rùa bò quá!</strong><br><span style="font-size:.85rem">${q.exp}</span>`;
+  fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0;
+  mcDone++;updateMCScore();
+  document.getElementById('mcNxt').style.display='block';
+}
+function ansMC(ch){
+  if(mcTimer) clearInterval(mcTimer);
+  const q=mcList[mcI];
+  const fb=document.getElementById('mcf'+mcI);
+  fb.style.display='block';
+  const opts=document.getElementById('mco'+mcI).querySelectorAll('.mc-opt');
+  opts.forEach(o=>{
+    o.classList.add('tdis');
+    if(o.textContent===q.ans) o.classList.add('tok');
+    if(o.textContent===ch && ch!==q.ans) o.classList.add('tno');
+  });
+  if(ch===q.ans){
+    const funMsgs=["🔥 Quá đỉnh!","🧠 IQ vô cực!","✨ Trùm ngữ pháp!"];
+    const rm=funMsgs[Math.floor(Math.random()*funMsgs.length)];
+    fb.innerHTML=`${rm}<br><span style="font-size:.85rem">${q.exp}</span>`;
+    fb.style.color='var(--green)';fb.style.borderLeft='4px solid var(--green)';
+    mcOK++;xp+=2;streak++;
+  }else{
+    const funMsgs=["🤡 Hảo hán sai rồi!","🤣 Cô giáo khóc thét!","🐔 Gà mờ quá!"];
+    const rm=funMsgs[Math.floor(Math.random()*funMsgs.length)];
+    fb.innerHTML=`${rm} Đáp án đúng: <strong>${q.ans}</strong>.<br><span style="font-size:.85rem">${q.exp}</span>`;
+    fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0;
+  }
+  mcDone++;updateMCScore();
+  document.getElementById('mcNxt').style.display='block';
+}
+function updateMCScore(){
+  document.getElementById('mcScore').textContent=`${mcOK} / 15`;
+  document.getElementById('mcBar').style.width=(mcDone/15*100)+'%';
+}
+
+// ==================== CONJUGATE ====================
+// ==================== CONJUGATE ====================
+let cjList,cjDone,cjOK,cjI;
+function initCJ(){
+  cjList=shuffle([...CJ_QS]).slice(0,15);cjDone=0;cjOK=0;cjI=0;
+  updateCJScore();
+  showCJQ();
+}
+function showCJQ(){
+  if(cjI>=cjList.length){
+    let msg='🎉 Đỉnh cao chia động từ!';
+    if(cjOK<10) msg='😅 Bấm nhầm hay chưa thuộc bài thế?';
+    if(cjOK<6) msg='😭 Về học lại ngay và luôn!';
+    document.getElementById('cjArea').innerHTML=`<div class="mc-card" style="text-align:center;padding:40px 20px"><div style="font-size:3rem;margin-bottom:10px">✍️</div><h3 style="color:var(--cyan);font-size:1.5rem;margin-bottom:10px">${msg}</h3><p style="font-size:1.2rem">Đúng <strong>${cjOK}/${cjList.length}</strong> câu</p><button class="btn bp blg" style="margin-top:20px" onclick="initCJ()">🔄 Gõ lại từ đầu</button></div>`;
+    return;
+  }
+  const q=cjList[cjI];
+  let html=q.t;
+  q.a.forEach((ans,bi)=>{
+    html=html.replace('<blank>',`<input type="text" class="cj-inp" id="cji${cjI}_${bi}" placeholder="___" onkeydown="if(event.key==='Enter')checkCJ()">`);
+  });
+  
+  document.getElementById('cjArea').innerHTML=`
+    <div class="mc-card" id="cjc${cjI}">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+        <span style="font-size:.85rem;color:var(--text2)">Câu ${cjI+1}/${cjList.length}</span>
+      </div>
+      <div class="mc-q" style="line-height:2.2">${html}</div>
+      <div style="font-size:.78rem;color:var(--text3);margin-bottom:8px">💡 ${q.hint}</div>
+      <div style="text-align:right"><button class="btn bp bsm" onclick="checkCJ()">Kiểm tra</button></div>
+      <div class="mc-fb" id="cjf${cjI}"></div>
+      <div style="text-align:center;margin-top:16px;display:none" id="cjNxt">
+        <button class="btn bs" onclick="cjI++;showCJQ()">Tiếp tục ⏭️</button>
+      </div>
+    </div>`;
+    
+  // Auto focus first input
+  setTimeout(()=>{
+    const firstInp = document.getElementById(`cji${cjI}_0`);
+    if(firstInp) firstInp.focus();
+  }, 100);
+}
+function checkCJ(){
+  const card=document.getElementById('cjc'+cjI);if(card.classList.contains('dn'))return;
+  const q=cjList[cjI];const fb=document.getElementById('cjf'+cjI);
+  let allCorrect=true;
+  q.a.forEach((ans,bi)=>{
+    const inp=document.getElementById(`cji${cjI}_${bi}`);
+    const u=inp.value.trim().toLowerCase().replace(/\s+/g,' ');
+    inp.disabled=true;
+    
+    // Check multiple acceptable answers separated by |
+    const validAns = ans.toLowerCase().split('|');
+    if(validAns.includes(u) || (validAns.includes("was just reading") && u==="was reading") || (validAns.includes("had already elected") && u==="had elected") || (validAns.includes("had already started") && u==="had started") ){
+      inp.classList.add('inp-ok');
+    } else {
+      inp.classList.add('inp-no');allCorrect=false;
+    }
+  });
+  card.classList.add('dn');fb.style.display='block';
+  if(allCorrect){
+    const funMsgs=["🎯 Gõ phím như thần!","⚡ Quá nhanh quá nguy hiểm!","🎉 10 điểm không có nhưng!"];
+    const rm=funMsgs[Math.floor(Math.random()*funMsgs.length)];
+    fb.innerHTML=`${rm}`;fb.style.color='var(--green)';fb.style.borderLeft='4px solid var(--green)';cjOK++;xp+=3;streak++;
+  }else{
+    const funMsgs=["🥲 Lại đánh rơi nhịp nào rồi?","😅 Sai bét nhè!","❌ Úi giời ơi sai rồi!"];
+    const rm=funMsgs[Math.floor(Math.random()*funMsgs.length)];
+    fb.innerHTML=`${rm}<br>Đáp án đúng: <strong>${q.a.join(' / ').replace(/\|/g, " hoặc ")}</strong>`;fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0;
+  }
+  cjDone++;updateCJScore();
+  document.getElementById('cjNxt').style.display='block';
+}
+function updateCJScore(){
+  document.getElementById('cjScore').textContent=`${cjOK} / 15`;
+  document.getElementById('cjBar').style.width=(cjDone/15*100)+'%';
+}
+
+// ==================== MASTERY ====================
+let mstList,mstDone,mstOK,actMstI=-1,actMstB=-1;
+function initMST(){
+  mstList=MST_QS;mstDone=0;mstOK=0;
+  const area=document.getElementById('mstArea');area.innerHTML='';
+  mstList.forEach((q,i)=>{
+    let html=q.t;
+    q.opts.forEach((opts,bi)=>{
+      html=html.replace('<blank>',`<span class="mst-b" id="mb${i}_${bi}" onclick="openMstOpts(${i},${bi})">Chọn ▾</span>`);
+    });
+    area.innerHTML+=`
+      <div class="mst-card" id="mstc${i}">
+        <div class="mst-ctx">${q.ctx}</div>
+        <div class="mst-q">${html}</div>
+        <div class="mst-opts" id="mo${i}"></div>
+        <div style="text-align:right"><button class="btn bp bsm" id="msub${i}" onclick="checkMst(${i})" disabled>Chấm điểm</button></div>
+        <div class="mst-fb" id="mfb${i}"></div>
+      </div>`;
+    // Store user selections
+    q.uAns=[-1,-1,-1];
+  });
+  updateMstScore();
+}
+function openMstOpts(i,bi){
+  const card=document.getElementById('mstc'+i);if(card.classList.contains('dn'))return;
+  actMstI=i;actMstB=bi;
+  const area=document.getElementById('mo'+i);area.style.display='block';
+  const q=mstList[i];const opts=q.opts[bi];
+  area.innerHTML=`<div style="font-size:.8rem;color:var(--orange);margin-bottom:8px;font-weight:700">Chọn thì cho chỗ trống ${bi+1}:</div>`+
+    opts.map((o,oi)=>`<div class="mst-opt" onclick="selMst(${i},${bi},${oi},'${o.replace(/'/g,"\\'")}')">${o}</div>`).join('');
+}
+function selMst(i,bi,oi,txt){
+  const b=document.getElementById(`mb${i}_${bi}`);
+  b.textContent=txt;b.classList.add('filled');
+  mstList[i].uAns[bi]=oi;
+  document.getElementById('mo'+i).style.display='none';
+  if(mstList[i].uAns.every(v=>v!==-1)) document.getElementById('msub'+i).disabled=false;
+}
+function checkMst(i){
+  const card=document.getElementById('mstc'+i);if(card.classList.contains('dn'))return;
+  const q=mstList[i];const fb=document.getElementById('mfb'+i);
+  let allCorrect=true;
+  q.ans.forEach((ansOi,bi)=>{
+    const b=document.getElementById(`mb${i}_${bi}`);
+    b.style.pointerEvents='none';
+    if(q.uAns[bi]===ansOi){b.classList.add('bok')}else{b.classList.add('bno');allCorrect=false;b.innerHTML+=` <em>(Sửa: ${q.opts[bi][ansOi]})</em>`}
+  });
+  card.classList.add('dn');document.getElementById('mo'+i).style.display='none';document.getElementById('msub'+i).style.display='none';
+  fb.style.display='block';
+  if(allCorrect){
+    fb.innerHTML='🏆 Tuyệt hảo! Bạn đã nắm vững phối hợp 3 thì.<br><span style="color:var(--text);font-size:.85rem;margin-top:8px;display:block">'+q.exp+'</span>';mstOK++;xp+=5;streak++;
+  }else{
+    fb.innerHTML=`❌ Có chỗ chưa đúng.<br><span style="color:var(--text);font-size:.85rem;margin-top:8px;display:block"><strong>Giải thích:</strong> ${q.exp}</span>`;fb.style.borderColor='rgba(239,68,68,.3)';fb.style.background='rgba(239,68,68,.1)';fb.style.color='var(--red)';streak=0;
+  }
+  mstDone++;updateMstScore();
+}
+function updateMstScore(){
+  document.getElementById('mstScore').textContent=`${mstOK} / 5`;
+  document.getElementById('mstBar').style.width=(mstDone/5*100)+'%';
+}
+
+window.onload=()=>{initVoc()};
+</script>
+</body>
+</html>

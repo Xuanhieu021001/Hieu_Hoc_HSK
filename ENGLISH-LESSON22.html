@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 22: Tổng Hợp 9 Thì Trong Tiếng Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d1a;--g1:#0f1729;--g2:#182036;--glass:rgba(255,255,255,.06);--text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;--blue:#3b82f6;--cyan:#06b6d4;--pink:#ec4899;--purple:#a855f7;--orange:#f59e0b;--green:#22c55e;--red:#ef4444;--r:16px;--yellow:#facc15;--teal:#14b8a6;--indigo:#6366f1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--g2);border-radius:3px}
+.wrap{max-width:1400px;width:96%;margin:0 auto;padding:20px 20px 120px}
+.hdr{text-align:center;margin-bottom:28px;padding:32px 24px;background:linear-gradient(135deg,rgba(20,184,166,.15),rgba(99,102,241,.12),rgba(236,72,153,.08));border:1px solid var(--glass);border-radius:var(--r);backdrop-filter:blur(12px)}
+.hdr h1{font-size:2rem;font-weight:800;background:linear-gradient(135deg,#14b8a6,#6366f1,#ec4899);-webkit-background-clip:text;color:transparent;margin-bottom:6px}
+.hdr p{color:var(--text2);font-size:.92rem}
+.nav{display:flex;gap:8px;margin-bottom:22px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nb{flex:none;padding:9px 16px;background:var(--g1);border:1px solid var(--glass);color:var(--text2);border-radius:24px;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .3s;white-space:nowrap}
+.nb.on{background:linear-gradient(135deg,var(--teal),var(--indigo));color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(99,102,241,.3)}
+.nb span{margin-right:5px}.nb:hover:not(.on){border-color:var(--indigo);color:var(--text)}
+.sec{display:none;animation:fi .45s ease}.sec.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}50%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(20,184,166,.2)}50%{box-shadow:0 0 20px rgba(20,184,166,.4)}}
+.stats{display:flex;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.st{flex:1;min-width:120px;background:var(--g1);border:1px solid var(--glass);padding:16px;border-radius:var(--r);text-align:center}
+.sv{font-size:1.8rem;font-weight:800;color:var(--teal);margin-bottom:4px}.sl{font-size:.72rem;color:var(--text2);text-transform:uppercase;letter-spacing:1.2px;font-weight:700}
+/* 3x3 Tense Grid */
+.tense-grid{display:grid;grid-template-columns:80px repeat(3,1fr);gap:2px;margin-bottom:28px;border-radius:var(--r);overflow:hidden;border:1px solid var(--glass)}
+.tg-head{background:rgba(99,102,241,.15);padding:14px 10px;text-align:center;font-weight:800;font-size:.82rem;color:var(--indigo)}
+.tg-side{background:rgba(20,184,166,.1);padding:14px 10px;text-align:center;font-weight:800;font-size:.78rem;color:var(--teal);display:flex;align-items:center;justify-content:center}
+.tg-cell{background:var(--g1);padding:14px 12px;text-align:center;cursor:pointer;transition:all .3s;font-size:.82rem;line-height:1.5}
+.tg-cell:hover{background:rgba(99,102,241,.08);transform:scale(1.02)}
+.tg-cell b{display:block;color:var(--teal);font-size:.9rem;margin-bottom:4px}
+.tg-cell code{background:rgba(139,92,246,.12);padding:2px 6px;border-radius:4px;color:var(--purple);font-family:'JetBrains Mono',monospace;font-size:.78rem}
+.tg-corner{background:rgba(255,255,255,.02);padding:14px}
+/* Home cards */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.hc{background:var(--g1);border:1px solid var(--glass);padding:20px;border-radius:var(--r);cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.hc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0}
+.hc:nth-child(1)::before{background:var(--teal)}.hc:nth-child(2)::before{background:var(--indigo)}.hc:nth-child(3)::before{background:var(--pink)}.hc:nth-child(4)::before{background:var(--orange)}.hc:nth-child(5)::before{background:var(--green)}.hc:nth-child(6)::before{background:var(--yellow)}
+.hc:hover{transform:translateY(-5px);border-color:var(--indigo);box-shadow:0 12px 30px rgba(99,102,241,.12)}
+.hc .ci{font-size:2.2rem;margin-bottom:8px}.hc h3{font-size:.95rem;margin-bottom:4px;font-weight:700}.hc p{font-size:.76rem;color:var(--text2)}
+.hc .badge{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.08);padding:3px 10px;border-radius:12px;font-size:.65rem;font-weight:700}
+/* Common */
+.btn{border:none;padding:10px 22px;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn:active{transform:scale(.94)}.btn:disabled{opacity:.45;pointer-events:none}
+.bp{background:var(--g2);color:var(--text)}.bp:hover{background:var(--text3)}
+.bs{background:linear-gradient(135deg,var(--teal),var(--indigo));color:#fff}.bs:hover{box-shadow:0 0 20px rgba(99,102,241,.4)}
+.bg{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff}
+.bbk{background:none;border:none;color:var(--text2);font-size:.92rem;cursor:pointer;padding:6px;display:flex;align-items:center;gap:4px}.bbk:hover{color:var(--text)}
+.gc{background:var(--g1);border:1px solid var(--glass);padding:26px;border-radius:var(--r);margin-bottom:18px}
+.stitle{display:flex;align-items:center;gap:14px;margin-bottom:22px}.stitle h2{font-size:1.35rem;font-weight:800}
+.lbl h3{color:var(--pink);margin-bottom:14px;font-size:1.1rem}
+.rbox{background:rgba(255,255,255,.025);border-left:4px solid var(--teal);padding:18px;border-radius:0 12px 12px 0;margin-bottom:18px;font-size:.95rem}
+.rbox.warn{border-left-color:var(--orange)}.rbox.err{border-left-color:var(--red)}
+.rbox code,.gc code{background:rgba(139,92,246,.15);padding:2px 8px;border-radius:6px;color:var(--purple);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.88rem}
+.wt{width:100%;border-collapse:collapse;margin:14px 0;font-size:.88rem;background:var(--bg);border-radius:12px;overflow:hidden}
+.wt th{background:rgba(99,102,241,.12);padding:12px;text-align:left;color:var(--indigo);font-weight:700}.wt td{padding:10px 12px;border-bottom:1px solid var(--glass)}.wt tr:last-child td{border-bottom:none}
+.hi{color:var(--orange);font-weight:700}
+.sbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}.st2{font-weight:700;font-size:.92rem;white-space:nowrap}
+.timer{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--teal);background:var(--g1);padding:6px 14px;border-radius:10px;border:1px solid var(--glass);min-width:50px;text-align:center}.timer.danger{color:var(--red);border-color:var(--red);animation:shake .3s}
+.ptrk{flex:1;height:10px;background:var(--g1);border-radius:5px;overflow:hidden}.pfill{height:100%;background:linear-gradient(90deg,var(--teal),var(--indigo));width:0;transition:width .4s}
+.mc-card{background:rgba(255,255,255,.02);border:1px solid var(--glass);border-radius:var(--r);padding:26px;margin-bottom:16px}
+.mc-q{font-size:1.1rem;line-height:1.7;margin-bottom:20px}.mc-q b{color:var(--orange)}
+.mc-opts{display:grid;grid-template-columns:1fr;gap:10px}
+.mc-opt{padding:14px 18px;background:var(--g1);border:2px solid var(--glass);border-radius:12px;cursor:pointer;transition:all .25s;font-weight:600;font-size:.93rem}
+.mc-opt:hover{border-color:var(--teal);background:rgba(20,184,166,.04);transform:translateY(-2px)}
+.mc-opt.tok{background:rgba(34,197,94,.12);border-color:var(--green);color:var(--green)}.mc-opt.tno{background:rgba(239,68,68,.12);border-color:var(--red);color:var(--red)}
+.mc-opt.tdis{pointer-events:none;opacity:.55}.mc-opt.tok.tdis{opacity:1}
+.mc-fb{margin-top:14px;font-size:.92rem;padding:14px;border-radius:10px;background:rgba(0,0,0,.25);display:none;line-height:1.6}
+.cj-inp{width:200px;padding:6px 10px;border:2px solid var(--glass);border-radius:8px;background:rgba(0,0,0,.25);color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:.95rem;outline:none;text-align:center;font-weight:700;transition:border .3s}
+.cj-inp:focus{border-color:var(--indigo);box-shadow:0 0 10px rgba(99,102,241,.15)}
+.cj-inp.inp-ok{border-color:var(--green);background:rgba(34,197,94,.08);color:var(--green)}.cj-inp.inp-no{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red)}
+/* Tense tag */
+.ttag{display:inline-block;padding:3px 10px;border-radius:8px;font-size:.75rem;font-weight:700;letter-spacing:.5px}
+.ttag-ps{background:rgba(34,197,94,.12);color:var(--green)}.ttag-pc{background:rgba(6,182,212,.12);color:var(--cyan)}.ttag-pp{background:rgba(168,85,247,.12);color:var(--purple)}
+.ttag-pas{background:rgba(245,158,11,.12);color:var(--orange)}.ttag-pac{background:rgba(236,72,153,.12);color:var(--pink)}.ttag-pap{background:rgba(239,68,68,.12);color:var(--red)}
+.ttag-fs{background:rgba(59,130,246,.12);color:var(--blue)}.ttag-fc{background:rgba(99,102,241,.12);color:var(--indigo)}.ttag-fp{background:rgba(20,184,166,.12);color:var(--teal)}
+/* Situation card */
+.sit-card{background:var(--g1);border:1px solid var(--glass);border-radius:var(--r);padding:20px;margin-bottom:14px;transition:all .3s;cursor:pointer}
+.sit-card:hover{border-color:var(--indigo)}
+.sit-card.open .sit-body{display:block}
+.sit-body{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--glass)}
+.sit-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:8px 12px;background:var(--bg);border-radius:10px}
+.sit-row .sit-en{font-weight:600;flex:1}.sit-row .sit-vi{color:var(--text2);font-size:.88rem;flex:1;font-style:italic}
+/* Summary */
+.sum-card{background:var(--g1);border:1px solid var(--glass);padding:20px;border-radius:var(--r);text-align:center;min-width:130px;flex:1}
+.sum-card .label{font-size:.9rem;color:var(--text2);margin-bottom:6px}.sum-card .val{font-size:1.8rem;font-weight:800}
+.sum-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}.medal{font-size:5rem;margin-bottom:12px;animation:pop .5s ease}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g2);color:var(--text);padding:12px 24px;border-radius:12px;font-weight:700;font-size:.92rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999;border:1px solid var(--glass);box-shadow:0 8px 25px rgba(0,0,0,.3)}.toast.show{opacity:1}
+@media(max-width:768px){.wrap{width:100%;padding:12px 12px 100px}.hdr h1{font-size:1.3rem}.mc-opts{grid-template-columns:1fr}.sum-row{flex-direction:column}.cj-inp{width:150px}.tense-grid{font-size:.7rem}.tg-cell{padding:8px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr">
+  <h1>📘 BÀI 22: TỔNG HỢP 9 THÌ TIẾNG ANH</h1>
+  <p>9 Tenses Master Review — Người biên soạn: Hiếu Học HSK</p>
+</div>
+<nav class="nav" id="nav">
+  <button class="nb on" data-s="home"><span>🏠</span>Trang chủ</button>
+  <button class="nb" data-s="theory"><span>📖</span>Lý thuyết</button>
+  <button class="nb" data-s="identify"><span>🎯</span>Nhận diện thì</button>
+  <button class="nb" data-s="fillin"><span>✍️</span>Chia động từ</button>
+  <button class="nb" data-s="compare"><span>⚖️</span>So sánh thì</button>
+  <button class="nb" data-s="transform"><span>🔄</span>Biến đổi câu</button>
+  <button class="nb" data-s="summary"><span>🏆</span>Tổng kết</button>
+</nav>
+
+<!-- HOME -->
+<div class="sec on" id="sec-home">
+  <div class="stats">
+    <div class="st"><div class="sv" id="xpVal">0</div><div class="sl">XP kiếm được</div></div>
+    <div class="st"><div class="sv" id="streakVal">0 🔥</div><div class="sl">Chuỗi đúng</div></div>
+    <div class="st"><div class="sv" id="starVal">⭐ 0</div><div class="sl">Ngôi sao</div></div>
+  </div>
+  <!-- 3x3 Grid -->
+  <div class="tense-grid">
+    <div class="tg-corner"></div><div class="tg-head">Simple<br>Đơn</div><div class="tg-head">Continuous<br>Tiếp diễn</div><div class="tg-head">Perfect<br>Hoàn thành</div>
+    <div class="tg-side">PRESENT<br>Hiện tại</div>
+    <div class="tg-cell"><b>Present Simple</b><code>V / V-s</code></div>
+    <div class="tg-cell"><b>Present Continuous</b><code>am/is/are + V-ing</code></div>
+    <div class="tg-cell"><b>Present Perfect</b><code>have/has + V3</code></div>
+    <div class="tg-side">PAST<br>Quá khứ</div>
+    <div class="tg-cell"><b>Past Simple</b><code>V2 / V-ed</code></div>
+    <div class="tg-cell"><b>Past Continuous</b><code>was/were + V-ing</code></div>
+    <div class="tg-cell"><b>Past Perfect</b><code>had + V3</code></div>
+    <div class="tg-side">FUTURE<br>Tương lai</div>
+    <div class="tg-cell"><b>Future Simple</b><code>will + V</code></div>
+    <div class="tg-cell"><b>Future Continuous</b><code>will be + V-ing</code></div>
+    <div class="tg-cell"><b>Future Perfect</b><code>will have + V3</code></div>
+  </div>
+  <div class="hgrid">
+    <div class="hc" onclick="go('theory')"><div class="ci">📖</div><h3>Lý Thuyết</h3><p>Bản chất 9 thì qua tình huống thực tế</p><div class="badge">9 THÌ</div></div>
+    <div class="hc" onclick="go('identify')"><div class="ci">🎯</div><h3>Nhận Diện Thì</h3><p>Đọc câu → xác định thì nào?</p><div class="badge">15 CÂU</div></div>
+    <div class="hc" onclick="go('fillin')"><div class="ci">✍️</div><h3>Chia Động Từ</h3><p>Chia đúng thì dựa vào ngữ cảnh</p><div class="badge">12 CÂU</div></div>
+    <div class="hc" onclick="go('compare')"><div class="ci">⚖️</div><h3>So Sánh Thì</h3><p>Cùng tình huống, khác thì — chọn đúng!</p><div class="badge">12 CÂU</div></div>
+    <div class="hc" onclick="go('transform')"><div class="ci">🔄</div><h3>Biến Đổi Câu</h3><p>Chuyển câu sang thì khác</p><div class="badge">9 CÂU</div></div>
+    <div class="hc" onclick="go('summary')"><div class="ci">🏆</div><h3>Tổng Kết</h3><p>Bảng vàng thành tích</p><div class="badge">BÁO CÁO</div></div>
+  </div>
+</div>
+
+<!-- THEORY -->
+<div class="sec" id="sec-theory">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>📖 Hiểu Bản Chất 9 Thì</h2></div>
+  <div class="gc">
+    <div class="lbl"><h3>🧠 Tư Duy 3 × 3</h3></div>
+    <p>Tiếng Anh trả lời <b>2 câu hỏi</b>:</p>
+    <div class="rbox" style="margin-top:14px">
+      <p><b>1. Hành động xảy ra KHI NÀO?</b></p>
+      <p>→ Hiện tại (Present) — Quá khứ (Past) — Tương lai (Future)</p>
+    </div>
+    <div class="rbox">
+      <p><b>2. Tôi muốn NÓI VỀ hành động đó NHƯ THẾ NÀO?</b></p>
+      <p>→ <b style="color:var(--green)">Đơn (Simple):</b> sự việc, thói quen, sự thật</p>
+      <p>→ <b style="color:var(--cyan)">Tiếp diễn (Continuous):</b> hành động đang diễn ra tại một thời điểm</p>
+      <p>→ <b style="color:var(--purple)">Hoàn thành (Perfect):</b> hành động đã hoàn thành trước một mốc</p>
+    </div>
+    <p style="font-size:1.2rem;font-weight:800;color:var(--teal);text-align:center;margin:16px 0">3 thời điểm × 3 cách nhìn = 9 THÌ</p>
+  </div>
+
+  <div class="gc">
+    <div class="lbl"><h3>🌟 Nhìn 9 Thì Qua 1 Động Từ: STUDY</h3></div>
+    <table class="wt">
+      <tr><th></th><th style="color:var(--green)">Simple</th><th style="color:var(--cyan)">Continuous</th><th style="color:var(--purple)">Perfect</th></tr>
+      <tr><td><b style="color:var(--teal)">Present</b></td><td>I <span class="hi">study</span> every day.</td><td>I <span class="hi">am studying</span> now.</td><td>I <span class="hi">have studied</span> for 3 years.</td></tr>
+      <tr><td><b style="color:var(--orange)">Past</b></td><td>I <span class="hi">studied</span> yesterday.</td><td>I <span class="hi">was studying</span> at 8 p.m.</td><td>I <span class="hi">had studied</span> before I went to bed.</td></tr>
+      <tr><td><b style="color:var(--indigo)">Future</b></td><td>I <span class="hi">will study</span> tomorrow.</td><td>I <span class="hi">will be studying</span> at 8 p.m.</td><td>I <span class="hi">will have finished</span> by June.</td></tr>
+    </table>
+  </div>
+
+  <div class="gc">
+    <div class="lbl"><h3>📋 Công Thức Nhanh</h3></div>
+    <table class="wt">
+      <tr><th>Thì</th><th>Công thức</th><th>Dấu hiệu</th></tr>
+      <tr><td><span class="ttag ttag-ps">Present Simple</span></td><td><code>S + V/V-s(es)</code></td><td>every day, always, usually, often</td></tr>
+      <tr><td><span class="ttag ttag-pc">Present Continuous</span></td><td><code>S + am/is/are + V-ing</code></td><td>now, right now, at the moment</td></tr>
+      <tr><td><span class="ttag ttag-pp">Present Perfect</span></td><td><code>S + have/has + V3</code></td><td>already, just, ever, for, since</td></tr>
+      <tr><td><span class="ttag ttag-pas">Past Simple</span></td><td><code>S + V2/V-ed</code></td><td>yesterday, last..., ago, in 2020</td></tr>
+      <tr><td><span class="ttag ttag-pac">Past Continuous</span></td><td><code>S + was/were + V-ing</code></td><td>at 8 p.m. yesterday, when...</td></tr>
+      <tr><td><span class="ttag ttag-pap">Past Perfect</span></td><td><code>S + had + V3</code></td><td>before, after, by the time (QK)</td></tr>
+      <tr><td><span class="ttag ttag-fs">Future Simple</span></td><td><code>S + will + V</code></td><td>tomorrow, next..., I think...</td></tr>
+      <tr><td><span class="ttag ttag-fc">Future Continuous</span></td><td><code>S + will be + V-ing</code></td><td>at this time tomorrow, at 8 p.m.</td></tr>
+      <tr><td><span class="ttag ttag-fp">Future Perfect</span></td><td><code>S + will have + V3</code></td><td>by tomorrow, by next week, by Friday</td></tr>
+    </table>
+  </div>
+
+  <div class="gc">
+    <div class="lbl"><h3>🎬 5 Tình Huống Thực Tế</h3></div>
+    <div id="sitArea"></div>
+  </div>
+</div>
+
+<!-- IDENTIFY -->
+<div class="sec" id="sec-identify">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🎯 Nhận Diện Thì</h2></div>
+  <div class="gc" style="margin-bottom:16px"><p style="color:var(--text2);font-size:.9rem">🧐 Đọc câu → Xác định câu đang ở <b>thì nào</b> trong 9 thì?</p></div>
+  <div class="sbar"><span class="st2" id="idScore">0 / 15</span><div class="ptrk"><div class="pfill" id="idBar" style="width:0"></div></div><div class="timer" id="idTimer">12</div></div>
+  <div id="idArea"></div>
+</div>
+
+<!-- FILL-IN -->
+<div class="sec" id="sec-fillin">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>✍️ Chia Động Từ Đúng Thì</h2></div>
+  <div class="gc" style="margin-bottom:16px"><p style="color:var(--text2);font-size:.9rem">📝 Chia động từ trong ngoặc ở thì đúng dựa vào ngữ cảnh. <b>Tất cả 9 thì đều có thể xuất hiện!</b></p></div>
+  <div class="sbar"><span class="st2" id="fiScore">0 / 12</span><div class="ptrk"><div class="pfill" id="fiBar" style="width:0"></div></div></div>
+  <div id="fiArea"></div>
+</div>
+
+<!-- COMPARE -->
+<div class="sec" id="sec-compare">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>⚖️ So Sánh Thì</h2></div>
+  <div class="gc" style="margin-bottom:16px"><p style="color:var(--text2);font-size:.9rem">🤔 Cùng một tình huống nhưng <b>khác thì</b> → nghĩa khác nhau! Chọn thì phù hợp nhất.</p></div>
+  <div class="sbar"><span class="st2" id="cpScore">0 / 12</span><div class="ptrk"><div class="pfill" id="cpBar" style="width:0"></div></div><div class="timer" id="cpTimer">12</div></div>
+  <div id="cpArea"></div>
+</div>
+
+<!-- TRANSFORM -->
+<div class="sec" id="sec-transform">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🔄 Biến Đổi Câu Sang Thì Khác</h2></div>
+  <div class="gc" style="margin-bottom:16px"><p style="color:var(--text2);font-size:.9rem">📝 Viết lại câu gốc sang <b>thì được chỉ định</b>. Giữ nguyên nghĩa, chỉ đổi thì!</p></div>
+  <div class="sbar"><span class="st2" id="tfScore">0 / 9</span><div class="ptrk"><div class="pfill" id="tfBar" style="width:0"></div></div></div>
+  <div id="tfArea"></div>
+</div>
+
+<!-- SUMMARY -->
+<div class="sec" id="sec-summary">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🏆 Bảng Vàng Thành Tích</h2></div>
+  <div class="gc" style="text-align:center;padding:40px 24px">
+    <div class="medal" id="sumMedal">🏅</div>
+    <h3 style="color:var(--teal);font-size:1.8rem;margin-bottom:24px">Báo Cáo — Master 9 Thì</h3>
+    <div class="sum-row">
+      <div class="sum-card" style="border-color:var(--teal)"><div class="label">🎯 Nhận Diện</div><div class="val" style="color:var(--teal)" id="sumID">0/15</div></div>
+      <div class="sum-card" style="border-color:var(--pink)"><div class="label">✍️ Chia ĐT</div><div class="val" style="color:var(--pink)" id="sumFI">0/12</div></div>
+      <div class="sum-card" style="border-color:var(--indigo)"><div class="label">⚖️ So Sánh</div><div class="val" style="color:var(--indigo)" id="sumCP">0/12</div></div>
+      <div class="sum-card" style="border-color:var(--orange)"><div class="label">🔄 Biến Đổi</div><div class="val" style="color:var(--orange)" id="sumTF">0/9</div></div>
+    </div>
+    <div style="font-size:1.5rem;font-weight:700;margin-bottom:12px">Tổng XP: <span id="sumXP" style="color:var(--teal);font-size:2.4rem">0</span></div>
+    <div id="sumComment" style="font-size:1.15rem;font-style:italic;color:var(--green);margin-bottom:20px"></div>
+    <div id="sumStars" style="font-size:2rem;margin-bottom:16px"></div>
+  </div>
+</div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+// ==================== DATA ====================
+const SITUATIONS=[
+  {title:"🏫 Học Tiếng Anh",rows:[
+    {tense:"Present Simple",en:"I study English every day.",vi:"Tôi học tiếng Anh mỗi ngày."},
+    {tense:"Present Continuous",en:"I am studying English now.",vi:"Bây giờ tôi đang học tiếng Anh."},
+    {tense:"Present Perfect",en:"I have studied English for three years.",vi:"Tôi đã học tiếng Anh được ba năm."},
+    {tense:"Past Simple",en:"I studied English yesterday.",vi:"Hôm qua tôi đã học tiếng Anh."},
+    {tense:"Past Continuous",en:"I was studying English at 8 p.m.",vi:"8 giờ tối tôi đang học tiếng Anh."},
+    {tense:"Past Perfect",en:"I had studied English before I went to bed.",vi:"Tôi đã học tiếng Anh trước khi đi ngủ."},
+    {tense:"Future Simple",en:"I will study English tomorrow.",vi:"Ngày mai tôi sẽ học tiếng Anh."},
+    {tense:"Future Continuous",en:"I will be studying English at 8 p.m. tomorrow.",vi:"8 giờ tối mai tôi sẽ đang học."},
+    {tense:"Future Perfect",en:"I will have finished my English course by June.",vi:"Đến tháng Sáu tôi sẽ hoàn thành khóa học."}
+  ]},
+  {title:"💼 Làm Việc",rows:[
+    {tense:"Present Simple",en:"I work in a bank.",vi:"Tôi làm việc ở ngân hàng."},
+    {tense:"Present Continuous",en:"I am working from home today.",vi:"Hôm nay tôi đang làm việc ở nhà."},
+    {tense:"Present Perfect",en:"I have worked here for five years.",vi:"Tôi đã làm việc ở đây được năm năm."},
+    {tense:"Past Simple",en:"I cooked dinner last night.",vi:"Tối qua tôi đã nấu bữa tối."},
+    {tense:"Past Continuous",en:"I was cooking dinner when my friend called.",vi:"Tôi đang nấu bữa tối thì bạn gọi."},
+    {tense:"Past Perfect",en:"I had cooked dinner before my friend arrived.",vi:"Tôi đã nấu xong trước khi bạn đến."},
+    {tense:"Future Simple",en:"I will work tomorrow.",vi:"Ngày mai tôi sẽ làm việc."},
+    {tense:"Future Continuous",en:"I will be working at 10 tomorrow morning.",vi:"10 giờ sáng mai tôi sẽ đang làm việc."},
+    {tense:"Future Perfect",en:"I will have finished the report by Friday.",vi:"Tôi sẽ hoàn thành báo cáo trước thứ Sáu."}
+  ]},
+  {title:"✈️ Du Lịch",rows:[
+    {tense:"Present Simple",en:"I read books before bed.",vi:"Tôi đọc sách trước khi đi ngủ."},
+    {tense:"Present Continuous",en:"I am reading a book now.",vi:"Bây giờ tôi đang đọc sách."},
+    {tense:"Present Perfect",en:"I have read this book three times.",vi:"Tôi đã đọc cuốn sách này ba lần."},
+    {tense:"Past Simple",en:"We visited Da Nang last summer.",vi:"Mùa hè năm ngoái chúng tôi đã đến Đà Nẵng."},
+    {tense:"Past Continuous",en:"We were traveling when it started to rain.",vi:"Chúng tôi đang đi thì trời bắt đầu mưa."},
+    {tense:"Past Perfect",en:"We had booked a hotel before we went.",vi:"Chúng tôi đã đặt KS trước khi đi."},
+    {tense:"Future Simple",en:"We will travel to Da Nang next month.",vi:"Tháng sau chúng tôi sẽ đi Đà Nẵng."},
+    {tense:"Future Continuous",en:"We will be traveling this time next month.",vi:"Giờ này tháng sau chúng tôi sẽ đang đi."},
+    {tense:"Future Perfect",en:"We will have arrived by noon.",vi:"Đến trưa chúng tôi sẽ đến nơi rồi."}
+  ]}
+];
+
+const ID_QS=[
+  {q:"I study English every day.",ans:"Present Simple",exp:"'every day' → thói quen → Present Simple."},
+  {q:"She is cooking dinner right now.",ans:"Present Continuous",exp:"'right now' → đang xảy ra → Present Continuous."},
+  {q:"I have lived here for ten years.",ans:"Present Perfect",exp:"'for ten years' (đến hiện tại) → Present Perfect."},
+  {q:"They visited Da Nang last summer.",ans:"Past Simple",exp:"'last summer' → quá khứ đã kết thúc → Past Simple."},
+  {q:"I was studying at 8 p.m. yesterday.",ans:"Past Continuous",exp:"'at 8 p.m. yesterday' → đang diễn ra tại thời điểm QK → Past Continuous."},
+  {q:"She had finished before the bell rang.",ans:"Past Perfect",exp:"'had finished before...' → hoàn thành trước hành động QK khác → Past Perfect."},
+  {q:"I will call you tomorrow.",ans:"Future Simple",exp:"'will call' + 'tomorrow' → tương lai đơn."},
+  {q:"At 9 a.m. tomorrow, I will be attending a conference.",ans:"Future Continuous",exp:"'At 9 a.m. tomorrow' + 'will be attending' → đang diễn ra tại thời điểm TL."},
+  {q:"By next Friday, we will have completed the project.",ans:"Future Perfect",exp:"'By next Friday' + 'will have completed' → hoàn thành trước mốc TL."},
+  {q:"He always drinks coffee in the morning.",ans:"Present Simple",exp:"'always' → thói quen → Present Simple."},
+  {q:"Look! The children are playing in the garden.",ans:"Present Continuous",exp:"'Look!' → đang xảy ra ngay lúc nói → Present Continuous."},
+  {q:"I have already eaten breakfast.",ans:"Present Perfect",exp:"'already' → đã hoàn thành, kết quả ở hiện tại → Present Perfect."},
+  {q:"We were watching TV when the lights went out.",ans:"Past Continuous",exp:"'were watching... when...' → đang diễn ra thì bị xen vào → Past Continuous."},
+  {q:"She had never seen snow before she moved to Canada.",ans:"Past Perfect",exp:"'had never seen... before...' → chưa bao giờ trước 1 sự việc QK → Past Perfect."},
+  {q:"This time next week, they will be lying on the beach.",ans:"Future Continuous",exp:"'This time next week' + 'will be lying' → đang diễn ra tại thời điểm TL."}
+];
+
+const FI_QS=[
+  {t:"I <blank> (eat) breakfast every morning at 7.",a:["eat"],tense:"Present Simple"},
+  {t:"Look! She <blank> (dance) on the stage right now.",a:["is dancing"],tense:"Present Continuous"},
+  {t:"We <blank> (live) in this city since 2015.",a:["have lived"],tense:"Present Perfect"},
+  {t:"He <blank> (go) to the cinema last Saturday.",a:["went"],tense:"Past Simple"},
+  {t:"At 10 p.m. last night, I <blank> (watch) a movie.",a:["was watching"],tense:"Past Continuous"},
+  {t:"She <blank> (already / finish) her homework before dinner.",a:["had already finished"],tense:"Past Perfect"},
+  {t:"I think it <blank> (rain) tomorrow.",a:["will rain"],tense:"Future Simple"},
+  {t:"At this time tomorrow, we <blank> (fly) to Japan.",a:["will be flying"],tense:"Future Continuous"},
+  {t:"By next month, they <blank> (save) enough money.",a:["will have saved"],tense:"Future Perfect"},
+  {t:"My mother <blank> (cook) dinner every evening.",a:["cooks"],tense:"Present Simple"},
+  {t:"I <blank> (read) three books this month.",a:["have read"],tense:"Present Perfect"},
+  {t:"We <blank> (travel) to Da Nang when it started to rain.",a:["were traveling|were travelling"],tense:"Past Continuous"}
+];
+
+const CP_QS=[
+  {q:"I _____ English every day. (thói quen hàng ngày)",opts:["study","am studying","have studied"],ans:"study",exp:"Thói quen → Present Simple."},
+  {q:"I _____ English right now. (đang làm ngay lúc này)",opts:["am studying","study","have studied"],ans:"am studying",exp:"'right now' → đang diễn ra → Present Continuous."},
+  {q:"I _____ English for three years. (bắt đầu từ QK, vẫn tiếp tục)",opts:["have studied","studied","am studying"],ans:"have studied",exp:"Từ QK đến HT → Present Perfect."},
+  {q:"I _____ dinner last night. (QK, đã hoàn thành)",opts:["cooked","was cooking","had cooked"],ans:"cooked",exp:"'last night' → sự việc đã xong → Past Simple."},
+  {q:"I _____ dinner when my friend called. (đang nấu thì bạn gọi)",opts:["was cooking","cooked","had cooked"],ans:"was cooking",exp:"Đang diễn ra thì bị xen vào → Past Continuous."},
+  {q:"I _____ dinner before my friend arrived. (nấu xong trước khi bạn đến)",opts:["had cooked","cooked","was cooking"],ans:"had cooked",exp:"Hoàn thành trước hành động QK khác → Past Perfect."},
+  {q:"I _____ English tomorrow. (kế hoạch tương lai)",opts:["will study","will be studying","will have studied"],ans:"will study",exp:"Nói chung sẽ xảy ra → Future Simple."},
+  {q:"At 8 p.m. tomorrow, I _____ English. (đang diễn ra tại thời điểm TL)",opts:["will be studying","will study","will have studied"],ans:"will be studying",exp:"Tại thời điểm cụ thể trong TL → Future Continuous."},
+  {q:"By June, I _____ my course. (hoàn thành trước mốc TL)",opts:["will have finished","will finish","will be finishing"],ans:"will have finished",exp:"'By June' → hoàn thành trước mốc → Future Perfect."},
+  {q:"She _____ in this company since 2018. (vẫn làm đến giờ)",opts:["has worked","worked","is working"],ans:"has worked",exp:"Since 2018 đến hiện tại → Present Perfect."},
+  {q:"I _____ my room before Mom came home. (dọn xong trước khi mẹ về)",opts:["had cleaned","cleaned","was cleaning"],ans:"had cleaned",exp:"Hoàn thành trước hành động QK khác → Past Perfect."},
+  {q:"This time next year, she _____ in London. (đang sống tại thời điểm TL)",opts:["will be living","will live","will have lived"],ans:"will be living",exp:"'This time next year' → đang diễn ra → Future Continuous."}
+];
+
+const TF_QS=[
+  {original:"I study English every day.",target:"Past Simple",ans:["i studied english every day"],label:"Past Simple"},
+  {original:"She is cooking dinner now.",target:"Past Continuous",ans:["she was cooking dinner then","she was cooking dinner"],label:"Past Continuous"},
+  {original:"I studied English yesterday.",target:"Present Perfect",ans:["i have studied english","i have studied english before"],label:"Present Perfect"},
+  {original:"We will travel to Da Nang next month.",target:"Future Continuous",ans:["we will be traveling to da nang next month","we will be travelling to da nang next month"],label:"Future Continuous"},
+  {original:"I cooked dinner last night.",target:"Future Simple",ans:["i will cook dinner tonight","i will cook dinner tomorrow","i will cook dinner"],label:"Future Simple"},
+  {original:"He goes to school every day.",target:"Present Continuous",ans:["he is going to school now","he is going to school"],label:"Present Continuous"},
+  {original:"They were watching TV when I called.",target:"Past Simple",ans:["they watched tv when i called","they watched tv"],label:"Past Simple"},
+  {original:"I will finish the report tomorrow.",target:"Future Perfect",ans:["i will have finished the report by tomorrow","i will have finished the report"],label:"Future Perfect"},
+  {original:"She has lived here for five years.",target:"Past Perfect",ans:["she had lived there for five years","she had lived here for five years"],label:"Past Perfect"}
+];
+
+// ==================== GLOBALS ====================
+let xp=0,streak=0,stars=0;
+let idList,idDone,idOK,idI,idTimer,idTL;
+let fiList,fiDone,fiOK,fiI;
+let cpList,cpDone,cpOK,cpI,cpTimer,cpTL;
+let tfList,tfDone,tfOK,tfI;
+const tenseNames=["Present Simple","Present Continuous","Present Perfect","Past Simple","Past Continuous","Past Perfect","Future Simple","Future Continuous","Future Perfect"];
+const tenseClasses={"Present Simple":"ttag-ps","Present Continuous":"ttag-pc","Present Perfect":"ttag-pp","Past Simple":"ttag-pas","Past Continuous":"ttag-pac","Past Perfect":"ttag-pap","Future Simple":"ttag-fs","Future Continuous":"ttag-fc","Future Perfect":"ttag-fp"};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function updateXP(){document.getElementById('xpVal').textContent=xp;document.getElementById('streakVal').textContent=streak+' 🔥';document.getElementById('starVal').textContent='⭐ '+stars}
+const goodMsgs=["🔥 Quá đỉnh!","🧠 IQ vô cực!","🎯 Bắn trúng!","✨ Trùm 9 thì!","⚡ Nhanh như điện!","🏆 Thầy Hiếu tự hào!","💎 Não kim cương!","🚀 Siêu nhân ngữ pháp!"];
+const badMsgs=["🤡 Sai rồi!","🤣 Cô giáo khóc thét!","🐔 Gà mờ!","😅 Sai bét!","💀 Game over cho não!","📚 Về đọc lý thuyết!"];
+const timeoutMsgs=["🐢 Hết giờ!","⏰ Chậm quá!","🐌 Ốc sên nhanh hơn!"];
+function rGood(){return goodMsgs[Math.floor(Math.random()*goodMsgs.length)]}
+function rBad(){return badMsgs[Math.floor(Math.random()*badMsgs.length)]}
+function rTimeout(){return timeoutMsgs[Math.floor(Math.random()*timeoutMsgs.length)]}
+
+// ==================== NAV ====================
+function go(s){
+  document.querySelectorAll('.sec').forEach(el=>el.classList.remove('on'));
+  document.getElementById('sec-'+s).classList.add('on');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  if(s==='theory')buildSituations();
+  if(s==='identify')initID();
+  if(s==='fillin')initFI();
+  if(s==='compare')initCP();
+  if(s==='transform')initTF();
+  if(s==='summary')initSum();
+  if(s==='home')updateXP();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+
+function initSum(){
+  document.getElementById('sumID').textContent=`${idOK||0}/15`;
+  document.getElementById('sumFI').textContent=`${fiOK||0}/12`;
+  document.getElementById('sumCP').textContent=`${cpOK||0}/12`;
+  document.getElementById('sumTF').textContent=`${tfOK||0}/9`;
+  document.getElementById('sumXP').textContent=xp;
+  const total=(idOK||0)+(fiOK||0)+(cpOK||0)+(tfOK||0);const max=15+12+12+9;const pct=total/max;
+  let medal='🏅',cmt='🔥 MASTER 9 THÌ! Trùm ngữ pháp hiện hình!',st='⭐⭐⭐⭐⭐';
+  if(pct<.9){medal='🥇';st='⭐⭐⭐⭐';cmt='👏 Xuất sắc! Gần hoàn hảo rồi!';}
+  if(pct<.7){medal='🥈';st='⭐⭐⭐';cmt='👍 Khá lắm! Cần luyện thêm!';}
+  if(pct<.5){medal='🥉';st='⭐⭐';cmt='😅 Thầy Hiếu nhìn bạn thất vọng...';}
+  if(pct<.3){medal='💩';st='⭐';cmt='😭 9 thì vẫn rối beng! Học lại đi!';}
+  document.getElementById('sumMedal').textContent=medal;document.getElementById('sumComment').textContent=cmt;document.getElementById('sumStars').textContent=st;
+}
+
+// ==================== SITUATIONS ====================
+function buildSituations(){
+  let html='';
+  SITUATIONS.forEach((s,i)=>{
+    let rows='';s.rows.forEach(r=>{
+      const cls=tenseClasses[r.tense]||'';
+      rows+=`<div class="sit-row"><span class="ttag ${cls}" style="min-width:130px;text-align:center">${r.tense}</span><div class="sit-en">${r.en}</div><div class="sit-vi">${r.vi}</div></div>`;
+    });
+    html+=`<div class="sit-card" onclick="this.classList.toggle('open')"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:1.5rem">${s.title.split(' ')[0]}</span><b>${s.title.substring(s.title.indexOf(' ')+1)}</b><span style="margin-left:auto;color:var(--text3);font-size:.85rem">▼ nhấp để mở</span></div><div class="sit-body">${rows}</div></div>`;
+  });
+  document.getElementById('sitArea').innerHTML=html;
+}
+
+// ==================== IDENTIFY TENSE ====================
+function initID(){idList=shuffle([...ID_QS]).slice(0,15);idDone=0;idOK=0;idI=0;updateIDScore();showIDQ()}
+function showIDQ(){
+  if(idI>=idList.length){if(idTimer)clearInterval(idTimer);let msg='🏆 Nhận diện thì siêu chuẩn!',e='🎉';if(idOK<10){msg='😅 Còn lộn xộn lắm!';e='😐'}if(idOK<6){msg='😭 9 thì vẫn rối!';e='💀'}if(idOK>=13)stars++;document.getElementById('idArea').innerHTML=`<div class="mc-card" style="text-align:center;padding:44px 24px"><div style="font-size:4rem;margin-bottom:12px;animation:pop .5s ease">${e}</div><h3 style="color:var(--teal);font-size:1.5rem;margin-bottom:12px">${msg}</h3><p style="font-size:1.2rem">Đúng <strong>${idOK}/${idList.length}</strong> câu</p><button class="btn bs" style="margin-top:22px" onclick="initID()">🔄 Chơi lại</button></div>`;document.getElementById('idTimer').textContent='✓';return}
+  const q=idList[idI];
+  // Generate 4 options: correct + 3 random wrong
+  let wrongOpts=tenseNames.filter(t=>t!==q.ans);shuffle(wrongOpts);
+  let opts=[q.ans,...wrongOpts.slice(0,3)];shuffle(opts);
+  const optsHTML=opts.map(o=>{const cls=tenseClasses[o]||'';return`<div class="mc-opt" onclick="ansID(this,'${o}')"><span class="ttag ${cls}" style="margin-right:10px">${o}</span></div>`}).join('');
+  document.getElementById('idArea').innerHTML=`<div class="mc-card"><div class="mc-q"><b>Câu ${idI+1}/${idList.length}:</b> Câu sau ở thì nào?</div><div style="font-size:1.15rem;font-weight:600;padding:18px 22px;background:var(--bg);border-radius:12px;border:1px solid var(--glass);margin-bottom:20px;line-height:1.8">"${q.q}"</div><div class="mc-opts">${optsHTML}</div><div class="mc-fb" id="id-fb"></div></div><div style="text-align:center;margin-top:14px"><button class="btn bp" id="idNxt" style="display:none" onclick="idNext()">Tiếp tục ⏭️</button></div>`;
+  startIDTimer();
+}
+function startIDTimer(){idTL=12;const el=document.getElementById('idTimer');el.textContent=idTL;el.classList.remove('danger');if(idTimer)clearInterval(idTimer);idTimer=setInterval(()=>{idTL--;el.textContent=idTL;if(idTL<=3)el.classList.add('danger');if(idTL<=0){clearInterval(idTimer);idTimeUp()}},1000)}
+function idTimeUp(){const q=idList[idI];const fb=document.getElementById('id-fb');document.querySelectorAll('.mc-opt').forEach(o=>{o.classList.add('tdis');if(o.textContent.includes(q.ans))o.classList.add('tok')});fb.innerHTML=`${rTimeout()}<br>Đáp án: <strong>${q.ans}</strong><br><span style="color:var(--text2)">${q.exp}</span>`;fb.style.display='block';fb.style.color='var(--orange)';fb.style.borderLeft='4px solid var(--orange)';streak=0;idDone++;updateIDScore();document.getElementById('idNxt').style.display='inline-flex'}
+function ansID(el,val){if(idTimer)clearInterval(idTimer);if(el.classList.contains('tdis'))return;const q=idList[idI];const fb=document.getElementById('id-fb');document.querySelectorAll('.mc-opt').forEach(o=>{o.classList.add('tdis');if(o.textContent.includes(q.ans))o.classList.add('tok')});if(val===q.ans){el.classList.add('tok');fb.innerHTML=`${rGood()}<br><span style="color:var(--text2)">${q.exp}</span>`;fb.style.color='var(--green)';fb.style.borderLeft='4px solid var(--green)';idOK++;xp+=2;streak++;if(streak>=3){xp++;toast('🔥 Combo x'+streak+'!')}}else{el.classList.add('tno');fb.innerHTML=`${rBad()}<br>Đáp án: <strong>${q.ans}</strong><br><span style="color:var(--text2)">${q.exp}</span>`;fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0}fb.style.display='block';idDone++;updateIDScore();document.getElementById('idNxt').style.display='inline-flex'}
+function idNext(){idI++;showIDQ()}
+function updateIDScore(){document.getElementById('idScore').textContent=`${idOK} / 15`;document.getElementById('idBar').style.width=(idDone/15*100)+'%'}
+
+// ==================== FILL-IN ====================
+function initFI(){fiList=shuffle([...FI_QS]).slice(0,12);fiDone=0;fiOK=0;fiI=0;updateFIScore();showFIQ()}
+function showFIQ(){
+  if(fiI>=fiList.length){let msg='🎉 Chia động từ siêu đỉnh!',e='🏆';if(fiOK<8){msg='😅 Chưa vững!';e='😐'}if(fiOK<5){msg='😭 Về ôn 9 thì!';e='💀'}if(fiOK>=10)stars++;document.getElementById('fiArea').innerHTML=`<div class="mc-card" style="text-align:center;padding:44px 24px"><div style="font-size:4rem;margin-bottom:12px;animation:pop .5s ease">${e}</div><h3 style="color:var(--teal);font-size:1.5rem;margin-bottom:12px">${msg}</h3><p style="font-size:1.2rem">Đúng <strong>${fiOK}/${fiList.length}</strong> câu</p><button class="btn bs" style="margin-top:22px" onclick="initFI()">🔄 Làm lại</button></div>`;return}
+  const q=fiList[fiI];let parts=q.t.split('<blank>');
+  let html=`<div class="mc-card"><div class="mc-q"><b>Câu ${fiI+1}/${fiList.length}:</b> <span class="ttag ${tenseClasses[q.tense]}" style="margin-left:8px">${q.tense}</span></div><div style="font-size:1.1rem;line-height:1.8;margin-bottom:16px">`;
+  parts.forEach((p,i)=>{html+=p;if(i<q.a.length)html+=`<input class="cj-inp" id="fii${fiI}_${i}" placeholder="..." autocomplete="off">`});
+  html+=`</div><div class="mc-fb" id="fif${fiI}"></div></div><div style="text-align:center;margin-top:14px;display:flex;gap:12px;justify-content:center"><button class="btn bg" onclick="checkFI()">✅ Kiểm tra</button><button class="btn bp" id="fiNxt" style="display:none" onclick="fiNext()">Tiếp tục ⏭️</button></div>`;
+  document.getElementById('fiArea').innerHTML=html;setTimeout(()=>{const inp=document.getElementById(`fii${fiI}_0`);if(inp)inp.focus()},100);
+}
+function checkFI(){const q=fiList[fiI];const fb=document.getElementById('fif'+fiI);let allOK=true;q.a.forEach((ans,bi)=>{const inp=document.getElementById(`fii${fiI}_${bi}`);const u=inp.value.trim().toLowerCase().replace(/\s+/g,' ').replace(/['ʼ]/g,"'");inp.disabled=true;const va=ans.toLowerCase().split('|');if(va.includes(u))inp.classList.add('inp-ok');else{inp.classList.add('inp-no');allOK=false}});if(allOK){fb.innerHTML=rGood();fb.style.color='var(--green)';fb.style.borderLeft='4px solid var(--green)';fiOK++;xp+=3;streak++;if(streak>=3){xp++;toast('🔥 Combo x'+streak+'!')}}else{fb.innerHTML=`${rBad()}<br>Đáp án: <strong>${q.a.join(' / ').replace(/\|/g,' hoặc ')}</strong>`;fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0}fb.style.display='block';fiDone++;updateFIScore();document.getElementById('fiNxt').style.display='inline-flex'}
+function fiNext(){fiI++;showFIQ()}
+function updateFIScore(){document.getElementById('fiScore').textContent=`${fiOK} / 12`;document.getElementById('fiBar').style.width=(fiDone/12*100)+'%'}
+
+// ==================== COMPARE ====================
+function initCP(){cpList=shuffle([...CP_QS]).slice(0,12);cpDone=0;cpOK=0;cpI=0;updateCPScore();showCPQ()}
+function showCPQ(){
+  if(cpI>=cpList.length){if(cpTimer)clearInterval(cpTimer);let msg='🏆 So sánh thì chuẩn!',e='🎉';if(cpOK<8){msg='😅 Còn nhầm lẫn!';e='😐'}if(cpOK<5){msg='😭 Về ôn lại!';e='💀'}if(cpOK>=10)stars++;document.getElementById('cpArea').innerHTML=`<div class="mc-card" style="text-align:center;padding:44px 24px"><div style="font-size:4rem;margin-bottom:12px;animation:pop .5s ease">${e}</div><h3 style="color:var(--teal);font-size:1.5rem;margin-bottom:12px">${msg}</h3><p style="font-size:1.2rem">Đúng <strong>${cpOK}/${cpList.length}</strong> câu</p><button class="btn bs" style="margin-top:22px" onclick="initCP()">🔄 Chơi lại</button></div>`;document.getElementById('cpTimer').textContent='✓';return}
+  const q=cpList[cpI];const opts=shuffle([...q.opts]).map(o=>`<div class="mc-opt" onclick="ansCP(this,'${o.replace(/'/g,"\\'")}')">${o}</div>`).join('');
+  document.getElementById('cpArea').innerHTML=`<div class="mc-card"><div class="mc-q"><b>Câu ${cpI+1}/${cpList.length}:</b> ${q.q}</div><div class="mc-opts">${opts}</div><div class="mc-fb" id="cp-fb"></div></div><div style="text-align:center;margin-top:14px"><button class="btn bp" id="cpNxt" style="display:none" onclick="cpNext()">Tiếp tục ⏭️</button></div>`;
+  startCPTimer();
+}
+function startCPTimer(){cpTL=12;const el=document.getElementById('cpTimer');el.textContent=cpTL;el.classList.remove('danger');if(cpTimer)clearInterval(cpTimer);cpTimer=setInterval(()=>{cpTL--;el.textContent=cpTL;if(cpTL<=3)el.classList.add('danger');if(cpTL<=0){clearInterval(cpTimer);cpTimeUp()}},1000)}
+function cpTimeUp(){const q=cpList[cpI];const fb=document.getElementById('cp-fb');document.querySelectorAll('.mc-opt').forEach(o=>{o.classList.add('tdis');if(o.textContent===q.ans)o.classList.add('tok')});fb.innerHTML=`${rTimeout()}<br>Đáp án: <strong>${q.ans}</strong><br><span style="color:var(--text2)">${q.exp}</span>`;fb.style.display='block';fb.style.color='var(--orange)';fb.style.borderLeft='4px solid var(--orange)';streak=0;cpDone++;updateCPScore();document.getElementById('cpNxt').style.display='inline-flex'}
+function ansCP(el,val){if(cpTimer)clearInterval(cpTimer);if(el.classList.contains('tdis'))return;const q=cpList[cpI];const fb=document.getElementById('cp-fb');document.querySelectorAll('.mc-opt').forEach(o=>{o.classList.add('tdis');if(o.textContent===q.ans)o.classList.add('tok')});if(val===q.ans){el.classList.add('tok');fb.innerHTML=`${rGood()}<br><span style="color:var(--text2)">${q.exp}</span>`;fb.style.color='var(--green)';fb.style.borderLeft='4px solid var(--green)';cpOK++;xp+=2;streak++;if(streak>=3){xp++;toast('🔥 Combo x'+streak+'!')}}else{el.classList.add('tno');fb.innerHTML=`${rBad()}<br>Đáp án: <strong>${q.ans}</strong><br><span style="color:var(--text2)">${q.exp}</span>`;fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0}fb.style.display='block';cpDone++;updateCPScore();document.getElementById('cpNxt').style.display='inline-flex'}
+function cpNext(){cpI++;showCPQ()}
+function updateCPScore(){document.getElementById('cpScore').textContent=`${cpOK} / 12`;document.getElementById('cpBar').style.width=(cpDone/12*100)+'%'}
+
+// ==================== TRANSFORM ====================
+function initTF(){tfList=shuffle([...TF_QS]).slice(0,9);tfDone=0;tfOK=0;tfI=0;updateTFScore();showTFQ()}
+function showTFQ(){
+  if(tfI>=tfList.length){let msg='🎉 Biến đổi câu pro!',e='🏆';if(tfOK<6){msg='😅 Cần luyện thêm!';e='😐'}if(tfOK<3){msg='😭 Về ôn công thức!';e='💀'}if(tfOK>=8)stars++;document.getElementById('tfArea').innerHTML=`<div class="mc-card" style="text-align:center;padding:44px 24px"><div style="font-size:4rem;margin-bottom:12px;animation:pop .5s ease">${e}</div><h3 style="color:var(--teal);font-size:1.5rem;margin-bottom:12px">${msg}</h3><p style="font-size:1.2rem">Đúng <strong>${tfOK}/${tfList.length}</strong> câu</p><button class="btn bs" style="margin-top:22px" onclick="initTF()">🔄 Làm lại</button></div>`;return}
+  const q=tfList[tfI];const cls=tenseClasses[q.label]||'';
+  document.getElementById('tfArea').innerHTML=`<div class="mc-card"><div class="mc-q"><b>Câu ${tfI+1}/${tfList.length}:</b> Viết lại câu sau sang thì:</div><div style="font-size:1.1rem;font-weight:600;padding:18px 22px;background:var(--bg);border-radius:12px;border:1px solid var(--glass);margin-bottom:14px;line-height:1.8">"${q.original}"</div><div style="margin-bottom:14px"><span class="ttag ${cls}" style="font-size:.9rem;padding:6px 16px">→ ${q.label}</span></div><div><input class="cj-inp" id="tfInp" style="width:100%;text-align:left;padding:12px 16px;font-size:1rem" placeholder="Viết câu ở đây..." autocomplete="off"></div><div class="mc-fb" id="tfFb"></div><div style="text-align:center;margin-top:14px;display:flex;gap:12px;justify-content:center"><button class="btn bg" onclick="checkTF()">✅ Kiểm tra</button><button class="btn bp" id="tfNxt" style="display:none" onclick="tfNext()">Tiếp tục ⏭️</button></div></div>`;
+  setTimeout(()=>{const inp=document.getElementById('tfInp');if(inp)inp.focus()},100);
+}
+function checkTF(){const q=tfList[tfI];const inp=document.getElementById('tfInp');const fb=document.getElementById('tfFb');let u=inp.value.trim().toLowerCase().replace(/\s+/g,' ').replace(/['ʼ]/g,"'").replace(/[.?!]$/,'').trim();inp.disabled=true;const isOK=q.ans.some(a=>u===a.toLowerCase());if(isOK){inp.classList.add('inp-ok');fb.innerHTML=rGood();fb.style.color='var(--green)';fb.style.borderLeft='4px solid var(--green)';tfOK++;xp+=4;streak++;if(streak>=3){xp++;toast('🔥 Combo x'+streak+'!')}}else{inp.classList.add('inp-no');const sa=q.ans[0].charAt(0).toUpperCase()+q.ans[0].slice(1)+'.';fb.innerHTML=`${rBad()}<br>Đáp án: <strong>${sa}</strong>`;fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0}fb.style.display='block';tfDone++;updateTFScore();document.getElementById('tfNxt').style.display='inline-flex'}
+function tfNext(){tfI++;showTFQ()}
+function updateTFScore(){document.getElementById('tfScore').textContent=`${tfOK} / 9`;document.getElementById('tfBar').style.width=(tfDone/9*100)+'%'}
+
+// ==================== INIT ====================
+updateXP();
+</script>
+</body>
+</html>

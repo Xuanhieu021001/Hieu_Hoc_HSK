@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 16: Past Continuous Tense</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-main: #0f111a;
+  --bg-card: rgba(30, 33, 48, 0.6);
+  --text-primary: #f8f9fa;
+  --text-secondary: #a0aabf;
+  --text-muted: #6b7280;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --accent-pink: #ec4899;
+  --accent-green: #10b981;
+  --accent-orange: #f59e0b;
+  --accent-red: #ef4444;
+  --accent-cyan: #06b6d4;
+  --gradient-1: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  --gradient-2: linear-gradient(135deg, #ec4899, #8b5cf6);
+  --gradient-3: linear-gradient(135deg, #10b981, #06b6d4);
+  --gradient-4: linear-gradient(135deg, #f59e0b, #ef4444);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background-color:var(--bg-main);color:var(--text-primary);line-height:1.6;overflow-x:hidden;min-height:100vh;background-image:radial-gradient(circle at 15% 50%, rgba(59,130,246,0.1), transparent 25%),radial-gradient(circle at 85% 30%, rgba(139,92,246,0.1), transparent 25%);background-attachment:fixed}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:rgba(0,0,0,0.2)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent-purple)}
+.container{max-width:900px;margin:0 auto;padding:20px;padding-bottom:100px}
+/* Header */
+.header{text-align:center;margin-bottom:30px;position:relative}
+.header h1{font-size:2.2rem;font-weight:900;background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.header p{color:var(--text-secondary);font-size:.95rem}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:rgba(255,255,255,0.1);color:#fff}
+/* Navigation */
+.nav-bar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px;background:rgba(0,0,0,0.2);padding:10px;border-radius:var(--radius-lg);backdrop-filter:blur(10px);border:1px solid var(--border-glass)}
+.nav-btn{background:transparent;border:none;color:var(--text-secondary);padding:8px 16px;border-radius:12px;font-family:'Inter',sans-serif;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;gap:6px}
+.nav-btn:hover{color:var(--text-primary);background:rgba(255,255,255,0.05)}
+.nav-btn.active{background:var(--gradient-1);color:#fff;box-shadow:0 4px 15px rgba(59,130,246,0.4)}
+.nav-btn .icon{font-size:1.2rem}
+/* Sections */
+.section{display:none;animation:fadeIn .4s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* Cards */
+.glass-card{background:var(--bg-card);backdrop-filter:blur(16px);border:1px solid var(--border-glass);border-radius:var(--radius-lg);padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.stats-bar{display:flex;justify-content:space-between;gap:15px;margin-bottom:20px}
+.stat-item{flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);border-radius:var(--radius-sm);padding:15px;text-align:center;transition:transform .3s}
+.stat-item:hover{transform:translateY(-3px);background:rgba(255,255,255,0.05)}
+.stat-val{font-size:1.8rem;font-weight:900;background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'JetBrains Mono',monospace}
+.stat-label{font-size:.75rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+/* Home Grid */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.mode-card{background:rgba(255,255,255,0.02);border:1px solid var(--border-glass);border-radius:var(--radius-sm);padding:20px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.mode-card:hover{transform:translateY(-4px);border-color:var(--accent-purple);background:rgba(139,92,246,0.05);box-shadow:0 8px 20px rgba(139,92,246,0.15)}
+.mode-card .card-icon{font-size:2.5rem;margin-bottom:12px}
+.mode-card h3{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+.mode-card p{font-size:.82rem;color:var(--text-secondary);margin-bottom:12px}
+.mode-card .badge{position:absolute;top:16px;right:16px;font-size:.65rem;background:var(--gradient-1)}
+/* Buttons */
+.btn{font-family:'Inter',sans-serif;font-weight:700;border:none;border-radius:10px;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--gradient-1);color:#fff;padding:12px 24px;box-shadow:0 4px 15px rgba(59,130,246,0.3)}
+.btn-primary:hover{box-shadow:0 6px 20px rgba(59,130,246,0.5);transform:translateY(-2px)}
+.btn-success{background:var(--gradient-3);color:#fff;padding:12px 24px;box-shadow:0 4px 15px rgba(16,185,129,0.3)}
+.btn-success:hover{box-shadow:0 6px 20px rgba(16,185,129,0.5);transform:translateY(-2px)}
+.btn-danger{background:var(--gradient-4);color:#fff;padding:12px 24px;box-shadow:0 4px 15px rgba(239,68,68,0.3)}
+.btn-sm{padding:8px 16px;font-size:.8rem}
+.btn-lg{padding:14px 32px;font-size:1.1rem;border-radius:12px}
+/* Section specific */
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid var(--border-glass)}
+.section-title h2{font-size:1.4rem;font-weight:800;color:var(--text-primary)}
+.back-btn{background:rgba(255,255,255,0.05);border:1px solid var(--border-glass);color:var(--text-primary);padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.8rem;transition:all .2s}
+.back-btn:hover{background:rgba(255,255,255,0.1)}
+/* Word List Table */
+.wordlist-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.wordlist-table th,.wordlist-table td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.05)}
+.wordlist-table th{color:var(--text-muted);font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:1px}
+.wordlist-table tr:hover td{background:rgba(255,255,255,0.02)}
+.wordlist-table .word{font-weight:800;color:var(--accent-blue);font-size:1rem}
+.wordlist-table .ipa{font-family:'JetBrains Mono',monospace;color:var(--accent-pink);font-size:.85rem}
+.audio-btn{background:rgba(59,130,246,0.15);border:none;color:var(--accent-blue);width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:1rem}
+.audio-btn:hover{background:var(--accent-blue);color:#fff;transform:scale(1.1)}
+/* Flashcard */
+.flashcard-container{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 0}
+.flashcard{width:100%;max-width:420px;min-height:240px;perspective:1000px;cursor:pointer}
+.flashcard-inner{position:relative;width:100%;min-height:240px;text-align:center;transition:transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;width:100%;min-height:240px;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:var(--radius-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;border:1px solid var(--border-glass)}
+.flashcard-front{background:var(--gradient-1);color:#fff;box-shadow:0 10px 30px rgba(59,130,246,0.3)}
+.flashcard-back{background:var(--bg-card);color:var(--text-primary);transform:rotateY(180deg);box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.flashcard-word{font-size:2.8rem;font-weight:900;margin-bottom:8px;font-family:'JetBrains Mono',monospace}
+.flashcard-ipa{font-size:1.1rem;opacity:0.9;font-family:'JetBrains Mono',monospace}
+.fc-controls{display:flex;gap:12px;align-items:center}
+/* Highlights */
+.hl-blue{color:var(--accent-blue)}
+.hl-red{color:var(--accent-red)}
+.hl-green{color:var(--accent-green)}
+.hl-purple{color:var(--accent-purple)}
+.hl-orange{color:var(--accent-orange)}
+.hl-cyan{color:var(--accent-cyan)}
+.hl-pink{color:var(--accent-pink)}
+/* Grammar Rules */
+.lesson-block{margin-bottom:24px}
+.lesson-block h3{font-size:1.1rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.rule-box{background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px;border-left:4px solid var(--accent-blue)}
+.rule-box.neg{border-left-color:var(--accent-red)}
+.rule-box.ques{border-left-color:var(--accent-purple)}
+.rule-box.warn{border-left-color:var(--accent-orange)}
+.rule-box .formula{font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:700;margin-bottom:6px}
+.example-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.example-list li{padding:10px 14px;background:rgba(255,255,255,0.02);border-radius:8px;font-size:.9rem;line-height:1.5}
+.example-list li strong{color:var(--accent-cyan)}
+/* Progress Bar */
+.score-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);margin-bottom:16px;border:1px solid var(--border-glass)}
+.score-bar .score-text{font-size:.85rem;font-weight:700}
+.progress-track{flex:1;min-width:100px;height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;background:var(--gradient-3);transition:width .4s}
+/* Speed Game (V-ing / form drill) */
+.speed-game{text-align:center;padding:24px 0}
+.speed-game .sg-word{font-size:2.2rem;font-weight:900;color:var(--accent-cyan);margin-bottom:8px}
+.speed-game .sg-mn{font-size:1rem;color:var(--text-secondary);margin-bottom:16px}
+.speed-game .sg-timer{font-size:2.8rem;font-weight:900;margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+.speed-game .sg-timer.urgent{color:var(--accent-red);animation:pulse .5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.sg-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:550px;margin:0 auto}
+.sg-opt{padding:16px;border:2px solid var(--border-glass);border-radius:var(--radius-sm);cursor:pointer;transition:all .2s;font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;background:rgba(255,255,255,0.03)}
+.sg-opt:hover{border-color:var(--accent-cyan);background:rgba(6,182,212,0.1);transform:scale(1.02)}
+.sg-opt.correct{border-color:var(--accent-green);background:rgba(16,185,129,0.15);color:var(--accent-green)}
+.sg-opt.wrong{border-color:var(--accent-red);background:rgba(239,68,68,0.15);color:var(--accent-red)}
+.sg-opt.disabled{pointer-events:none;opacity:0.6}
+/* Passage (Đọc & Điền) */
+.passage-text{font-size:1rem;line-height:2.4;color:var(--text-primary);padding:24px;background:rgba(255,255,255,0.02);border-radius:var(--radius-sm);border:1px solid var(--border-glass)}
+.passage-text .blank-group{display:inline-flex;gap:4px;margin:0 4px;vertical-align:middle;background:rgba(0,0,0,0.2);padding:4px;border-radius:8px;border:1px solid rgba(255,255,255,0.05)}
+.passage-text .blank-opt{padding:4px 12px;border:1px solid transparent;border-radius:6px;cursor:pointer;font-size:.85rem;font-weight:700;transition:all .2s;font-family:'JetBrains Mono',monospace;color:var(--text-secondary)}
+.passage-text .blank-opt:hover{color:var(--accent-blue);background:rgba(59,130,246,0.1)}
+.passage-text .blank-opt.chosen{background:var(--accent-blue);color:#fff;box-shadow:0 2px 8px rgba(59,130,246,0.4)}
+.passage-text .blank-opt.p-correct{background:var(--accent-green);color:#fff}
+.passage-text .blank-opt.p-wrong{background:var(--accent-red);color:#fff;text-decoration:line-through}
+.passage-text .blank-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--text-muted);color:#fff;font-size:.7rem;font-weight:800;margin-right:4px;vertical-align:middle}
+/* Trap Game (Non-continuous verbs) */
+.trap-card{background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);border-radius:var(--radius-sm);padding:20px;margin-bottom:16px}
+.trap-card .q-text{font-size:1.1rem;margin-bottom:16px;line-height:1.5}
+.trap-card .q-text strong{color:var(--accent-orange)}
+/* Toast */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(0,0,0,0.8);color:#fff;padding:12px 24px;border-radius:30px;font-weight:600;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);transition:transform .4s cubic-bezier(0.4, 0.2, 0.2, 1);z-index:9999;font-size:.9rem;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* Responsive */
+@media(max-width:600px){
+  .header h1{font-size:1.6rem}
+  .nav-btn{padding:8px 10px;font-size:.7rem}
+  .sg-opts{grid-template-columns:1fr}
+  .passage-text{padding:16px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>UNIT 16: PAST CONTINUOUS TENSE</h1>
+    <p>👨‍🏫 Biên soạn: Hiếu Học HSK</p>
+  </div>
+
+  <nav class="nav-bar" id="navBar">
+    <button class="nav-btn active" data-section="home"><span class="icon">🏠</span><span class="label-text">Tổng quan</span></button>
+    <button class="nav-btn" data-section="lesson"><span class="icon">📖</span><span class="label-text">Lý thuyết</span></button>
+    <button class="nav-btn" data-section="vocab"><span class="icon">📚</span><span class="label-text">Từ vựng</span></button>
+    <button class="nav-btn" data-section="formdrill"><span class="icon">⚡</span><span class="label-text">Phản xạ Form</span></button>
+    <button class="nav-btn" data-section="passage"><span class="icon">📝</span><span class="label-text">Đọc & Điền</span></button>
+    <button class="nav-btn" data-section="trap"><span class="icon">🚨</span><span class="label-text">Bẫy V-ing</span></button>
+  </nav>
+
+  <!-- ==================== HOME ==================== -->
+  <div class="section active" id="sec-home">
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-val" id="statScore">0</div><div class="stat-label">Điểm XP</div></div>
+      <div class="stat-item"><div class="stat-val" id="statStreak">0</div><div class="stat-label">Chuỗi Đúng</div></div>
+      <div class="stat-item"><div class="stat-val">26</div><div class="stat-label">Từ Vựng</div></div>
+      <div class="stat-item"><div class="stat-val">3</div><div class="stat-label">Cách Dùng</div></div>
+    </div>
+    
+    <div class="home-grid">
+      <div class="mode-card" onclick="navigateTo('lesson')">
+        <div class="card-icon">📖</div><h3>Lý Thuyết Ngữ Pháp</h3>
+        <p>Cấu trúc was/were + V-ing, 3 cách dùng cốt lõi, từ không thêm -ing.</p>
+        <span class="badge">Nền tảng</span>
+      </div>
+      <div class="mode-card" onclick="navigateTo('vocab')">
+        <div class="card-icon">📚</div><h3>Từ Vựng Chủ Đề</h3>
+        <p>Công việc & Đời sống. 16 Động từ, 10 Danh từ kèm phát âm.</p>
+        <span class="badge">26 Từ</span>
+      </div>
+      <div class="mode-card" onclick="navigateTo('formdrill')">
+        <div class="card-icon">⚡</div><h3>Phản Xạ Cấu Trúc</h3>
+        <p>Luyện nhanh was/were + V-ing hoặc dạng phủ định trong 5 giây/câu.</p>
+        <span class="badge">Tốc độ</span>
+      </div>
+      <div class="mode-card" onclick="navigateTo('passage')">
+        <div class="card-icon">📝</div><h3>Đọc & Điền (Passage)</h3>
+        <p>Luyện 2 hành động: while/when, Past Continuous vs Past Simple.</p>
+        <span class="badge">Tổng hợp</span>
+      </div>
+      <div class="mode-card" onclick="navigateTo('trap')">
+        <div class="card-icon">🚨</div><h3>Bẫy Động Từ (Trap)</h3>
+        <p>Phân biệt động từ chỉ cảm giác, sở hữu KHÔNG dùng V-ing.</p>
+        <span class="badge">Nâng cao</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LESSON ==================== -->
+  <div class="section" id="sec-lesson">
+    <div class="section-title"><button class="back-btn" onclick="navigateTo('home')">← Về</button><h2>📖 Bài Học: Thì Quá Khứ Tiếp Diễn</h2></div>
+    
+    <div class="glass-card lesson-block">
+      <h3>🟢 1. Cấu Trúc Ngữ Pháp</h3>
+      <div class="rule-box">
+        <div class="formula"><span class="hl-green">(+) Khẳng định:</span> S + <span class="hl-blue">was / were</span> + <span class="hl-purple">V-ing</span></div>
+        <p style="font-size:.85rem;color:var(--text-secondary);margin-top:4px">I/He/She/It + <span class="hl-blue">was</span> | You/We/They + <span class="hl-blue">were</span></p>
+      </div>
+      <div class="rule-box neg">
+        <div class="formula"><span class="hl-red">(-) Phủ định:</span> S + <span class="hl-red">wasn't / weren't</span> + <span class="hl-purple">V-ing</span></div>
+      </div>
+      <div class="rule-box ques">
+        <div class="formula"><span class="hl-purple">(?) Câu hỏi:</span> <span class="hl-blue">Was / Were</span> + S + <span class="hl-purple">V-ing</span>?</div>
+      </div>
+      <ul class="example-list">
+        <li>I <strong>was watching</strong> TV last night. <em>(Tối qua tôi đang xem TV.)</em></li>
+        <li>We <strong>weren't arguing</strong>. <em>(Chúng tôi không cãi nhau.)</em></li>
+        <li><strong>Were</strong> they <strong>chatting</strong>? <em>(Họ đang trò chuyện à?)</em></li>
+      </ul>
+    </div>
+
+    <div class="glass-card lesson-block">
+      <h3>🎯 2. Ba Cách Dùng Cốt Lõi</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="padding:12px;background:rgba(255,255,255,0.03);border-radius:8px;border-left:3px solid var(--accent-orange)">
+          <div style="font-weight:700;margin-bottom:4px;color:var(--accent-orange)">CÁCH 1: Thời điểm cụ thể trong quá khứ</div>
+          <p style="font-size:.85rem;color:var(--text-secondary)">At 8 p.m. yesterday, I <strong>was watching</strong> TV.</p>
+          <div style="font-size:.75rem;margin-top:6px"><span class="badge" style="background:var(--accent-orange)">Dấu hiệu</span> at 7 p.m., at this time yesterday, at midnight...</div>
+        </div>
+        <div style="padding:12px;background:rgba(255,255,255,0.03);border-radius:8px;border-left:3px solid var(--accent-blue)">
+          <div style="font-weight:700;margin-bottom:4px;color:var(--accent-blue)">CÁCH 2: Hai hành động xảy ra cùng lúc (While)</div>
+          <p style="font-size:.85rem;color:var(--text-secondary)"><strong>While</strong> I <strong>was cooking</strong>, my husband <strong>was washing</strong> the dishes.</p>
+        </div>
+        <div style="padding:12px;background:rgba(255,255,255,0.03);border-radius:8px;border-left:3px solid var(--accent-pink)">
+          <div style="font-weight:700;margin-bottom:4px;color:var(--accent-pink)">CÁCH 3: Một hành động đang xảy ra thì hành động khác xen vào (When)</div>
+          <p style="font-size:.85rem;color:var(--text-secondary)">I <strong>was sleeping</strong> <strong>when</strong> my phone <strong>rang</strong>.</p>
+          <div style="font-size:.75rem;margin-top:6px;color:var(--text-muted)">(Hành động đang diễn ra -> QK Tiếp Diễn. Hành động xen vào -> QK Đơn)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card lesson-block">
+      <h3>🚨 3. Lưu Ý: Động từ KHÔNG dùng V-ing</h3>
+      <div class="rule-box warn">
+        <p style="font-size:.9rem">Các động từ chỉ cảm xúc, suy nghĩ, nhận thức, sở hữu thường <strong>không dùng ở thì tiếp diễn</strong>.</p>
+        <p style="font-size:.85rem;color:var(--text-secondary);margin-top:8px">know, believe, understand, remember, forget, love, like, hate, want, need, have (sở hữu), own, prefer.</p>
+      </div>
+      <ul class="example-list">
+        <li>❌ I was knowing the answer. → ✅ I <strong>knew</strong> the answer.</li>
+        <li>❌ She was wanting a new phone. → ✅ She <strong>wanted</strong> a new phone.</li>
+        <li>❌ I was having a car. → ✅ I <strong>had</strong> a car.</li>
+      </ul>
+      <p style="font-size:.8rem;color:var(--text-muted);margin-top:10px">💡 Ngoại lệ: "have" (ăn, uống, tắm) hoặc "think" (suy nghĩ về) vẫn dùng V-ing: I was having breakfast, I am thinking about you.</p>
+    </div>
+  </div>
+
+  <!-- ==================== VOCABULARY ==================== -->
+  <div class="section" id="sec-vocab">
+    <div class="section-title"><button class="back-btn" onclick="navigateTo('home')">← Về</button><h2>📚 Từ Vựng: Công Việc & Đời Sống</h2></div>
+    
+    <div class="flashcard-container">
+      <div class="score-bar"><span class="score-text" id="vocabProgress">1 / 26</span><div class="progress-track"><div class="progress-fill" id="vocabBar" style="width:3%"></div></div></div>
+      <div class="flashcard" id="vocabFlashcard" onclick="flipVocab()">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-word" id="vocFrontWord"></div>
+            <div class="flashcard-ipa" id="vocFrontIpa"></div>
+            <div style="font-size:.8rem;opacity:.7;margin-top:12px;background:rgba(0,0,0,0.2);padding:4px 10px;border-radius:12px" id="vocType"></div>
+            <div style="font-size:.75rem;opacity:.5;margin-top:12px">Nhấn để xem nghĩa →</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-word" id="vocBackMn" style="font-size:2rem;color:var(--accent-blue)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-secondary btn-sm" onclick="prevVocab()" style="background:rgba(255,255,255,0.05);color:var(--text-primary)">← Trước</button>
+        <button class="btn btn-sm" style="background:transparent;border:1px solid var(--accent-blue);color:var(--accent-blue)" onclick="speakWord(VOCAB[vocIdx].word)">🔊 Phát âm</button>
+        <button class="btn btn-primary btn-sm" onclick="nextVocab()">Tiếp →</button>
+      </div>
+    </div>
+    
+    <div class="glass-card" style="margin-top:20px">
+      <h3 style="font-size:1rem;margin-bottom:12px">📋 Danh sách từ (26 từ)</h3>
+      <div style="max-height:400px;overflow-y:auto;border:1px solid var(--border-glass);border-radius:var(--radius-sm)">
+        <table class="wordlist-table">
+          <thead><tr><th>Từ vựng</th><th>IPA</th><th>Loại</th><th>Nghĩa</th><th>🔊</th></tr></thead>
+          <tbody id="vocabListBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FORM DRILL (SPEED GAME) ==================== -->
+  <div class="section" id="sec-formdrill">
+    <div class="section-title"><button class="back-btn" onclick="navigateTo('home')">← Về</button><h2>⚡ Phản Xạ Cấu Trúc (5 giây/câu)</h2></div>
+    <div class="score-bar">
+      <span class="score-text">Điểm: <strong id="fdPoints" style="color:var(--accent-green)">0</strong></span>
+      <span class="score-text" id="fdProgress">0 / 20</span>
+      <div class="progress-track"><div class="progress-fill" id="fdBar" style="width:0"></div></div>
+    </div>
+    <div class="glass-card">
+      <div class="speed-game" id="fdGameArea">
+        <p style="font-size:.95rem;color:var(--text-secondary);margin-bottom:16px">Chọn dạng đúng của động từ to be (was/were/wasn't/weren't) và V-ing.<br>⏱️ 5 giây/câu · ✅ Đúng +1 · ❌ Sai -1</p>
+        <button class="btn btn-primary btn-lg" onclick="startFormDrill()">🚀 Bắt Đầu!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PASSAGE (ĐỌC & ĐIỀN) ==================== -->
+  <div class="section" id="sec-passage">
+    <div class="section-title"><button class="back-btn" onclick="navigateTo('home')">← Về</button><h2>📝 Đọc & Điền: When / While</h2></div>
+    <div class="score-bar"><span class="score-text" id="passScore">0 / 15</span><div class="progress-track"><div class="progress-fill" id="passBar" style="width:0"></div></div></div>
+    <div class="glass-card">
+      <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:8px">📖 A Busy Morning in the Office</h3>
+      <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:16px">Đọc câu chuyện và chọn chia thì đúng: Past Continuous (hành động đang xảy ra) hoặc Past Simple (hành động xen vào).</p>
+      <div class="passage-text" id="passageArea"></div>
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn-success btn-lg" id="passSubmitBtn" onclick="submitPassage()">📊 Chấm điểm</button>
+        <button class="btn btn-primary" onclick="initPassage()" style="margin-left:10px">🔄 Làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TRAP GAME ==================== -->
+  <div class="section" id="sec-trap">
+    <div class="section-title"><button class="back-btn" onclick="navigateTo('home')">← Về</button><h2>🚨 Bẫy Động Từ (Non-continuous)</h2></div>
+    <div class="score-bar"><span class="score-text" id="trapScore">0 / 10</span><div class="progress-track"><div class="progress-fill" id="trapBar" style="width:0"></div></div></div>
+    <div class="glass-card">
+      <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:20px">Nhớ lại quy tắc: Các từ chỉ nhận thức, cảm xúc, sở hữu (know, believe, understand, love, want...) KHÔNG dùng V-ing!</p>
+      <div id="trapArea"></div>
+      <div style="text-align:center;margin-top:20px"><button class="btn btn-primary" onclick="initTrap()">🔄 Khởi tạo lại</button></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Audio for sound effects -->
+<audio id="sfx-click" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" preload="auto"></audio>
+<audio id="sfx-correct" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" preload="auto"></audio>
+<audio id="sfx-wrong" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" preload="auto"></audio>
+<audio id="sfx-win" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" preload="auto"></audio>
+<div id="toast" class="toast"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const VOCAB = [
+  {word: "decorate", type: "v.", mn: "trang trí", ipa: "/ˈdekəreɪt/"},
+  {word: "repair", type: "v.", mn: "sửa chữa", ipa: "/rɪˈpeər/"},
+  {word: "pack", type: "v.", mn: "đóng gói", ipa: "/pæk/"},
+  {word: "plant", type: "v.", mn: "trồng", ipa: "/plɑːnt/"},
+  {word: "prepare", type: "v.", mn: "chuẩn bị", ipa: "/prɪˈpeər/"},
+  {word: "wait for", type: "v.", mn: "chờ đợi", ipa: "/weɪt fɔːr/"},
+  {word: "argue", type: "v.", mn: "cãi nhau", ipa: "/ˈɑːɡjuː/"},
+  {word: "chat", type: "v.", mn: "trò chuyện", ipa: "/tʃæt/"},
+  {word: "clean", type: "v.", mn: "dọn dẹp", ipa: "/kliːn/"},
+  {word: "cook", type: "v.", mn: "nấu ăn", ipa: "/kʊk/"},
+  {word: "wash", type: "v.", mn: "rửa", ipa: "/wɒʃ/"},
+  {word: "study", type: "v.", mn: "học", ipa: "/ˈstʌdi/"},
+  {word: "work", type: "v.", mn: "làm việc", ipa: "/wɜːk/"},
+  {word: "drive", type: "v.", mn: "lái xe", ipa: "/draɪv/"},
+  {word: "watch TV", type: "v.", mn: "xem TV", ipa: "/wɒtʃ ˌtiːˈviː/"},
+  {word: "read", type: "v.", mn: "đọc sách", ipa: "/riːd/"},
+  {word: "suitcase", type: "n.", mn: "vali", ipa: "/ˈsuːtkeɪs/"},
+  {word: "customer", type: "n.", mn: "khách hàng", ipa: "/ˈkʌstəmər/"},
+  {word: "mechanic", type: "n.", mn: "thợ sửa chữa", ipa: "/məˈkænɪk/"},
+  {word: "presentation", type: "n.", mn: "bài thuyết trình", ipa: "/ˌpreznˈteɪʃn/"},
+  {word: "garden", type: "n.", mn: "khu vườn", ipa: "/ˈɡɑːdn/"},
+  {word: "kitchen", type: "n.", mn: "nhà bếp", ipa: "/ˈkɪtʃn/"},
+  {word: "office", type: "n.", mn: "văn phòng", ipa: "/ˈɒfɪs/"},
+  {word: "phone", type: "n.", mn: "điện thoại", ipa: "/fəʊn/"},
+  {word: "computer", type: "n.", mn: "máy tính", ipa: "/kəmˈpjuːtər/"},
+  {word: "meeting", type: "n.", mn: "cuộc họp", ipa: "/ˈmiːtɪŋ/"}
+];
+
+const FORM_QUESTIONS = [
+  {q: "I ___ (watch) TV at 8 p.m yesterday.", a: "was watching", opts: ["was watching", "were watching", "was watch", "am watching"]},
+  {q: "They ___ (chat) in the park when it rained.", a: "were chatting", opts: ["were chatting", "was chatting", "are chatting", "chatted"]},
+  {q: "My father ___ (repair) his bike at noon.", a: "was repairing", opts: ["was repairing", "were repairing", "is repairing", "repaired"]},
+  {q: "___ you (study) English at 3 p.m?", a: "Were", opts: ["Were", "Was", "Are", "Did"]},
+  {q: "The mechanic ___ (not work) at that time.", a: "wasn't working", opts: ["wasn't working", "weren't working", "isn't working", "didn't work"]},
+  {q: "We ___ (decorate) the classroom together.", a: "were decorating", opts: ["were decorating", "was decorating", "are decorating", "decorated"]},
+  {q: "She ___ (cook) dinner when I arrived.", a: "was cooking", opts: ["was cooking", "were cooking", "is cooking", "cooked"]},
+  {q: "My parents ___ (not prepare) the lesson.", a: "weren't preparing", opts: ["weren't preparing", "wasn't preparing", "aren't preparing", "don't prepare"]},
+  {q: "What ___ they (talk) about?", a: "were", opts: ["were", "was", "are", "did"]},
+  {q: "The customer ___ (wait) outside quietly.", a: "was waiting", opts: ["was waiting", "were waiting", "is waiting", "waited"]},
+  {q: "I ___ (not sleep) at midnight.", a: "wasn't sleeping", opts: ["wasn't sleeping", "weren't sleeping", "am not sleeping", "didn't sleep"]},
+  {q: "___ your mother (plant) flowers?", a: "Was", opts: ["Was", "Were", "Is", "Does"]},
+  {q: "Dad ___ (drive) to work at 7 a.m.", a: "was driving", opts: ["was driving", "were driving", "is driving", "drove"]},
+  {q: "We ___ (not argue) about the project.", a: "weren't arguing", opts: ["weren't arguing", "wasn't arguing", "aren't arguing", "didn't argue"]},
+  {q: "I ___ (pack) my suitcase at 9 o'clock.", a: "was packing", opts: ["was packing", "were packing", "packed", "am packing"]},
+  {q: "Where ___ you (work) yesterday afternoon?", a: "were", opts: ["were", "was", "did", "are"]},
+  {q: "She ___ (read) a book when I called.", a: "was reading", opts: ["was reading", "were reading", "is reading", "reads"]},
+  {q: "They ___ (clean) the kitchen at noon.", a: "were cleaning", opts: ["were cleaning", "was cleaning", "cleaned", "are cleaning"]},
+  {q: "The students ___ (take) notes.", a: "were taking", opts: ["were taking", "was taking", "took", "are taking"]},
+  {q: "___ he (run) when he fell?", a: "Was", opts: ["Was", "Were", "Did", "Is"]}
+];
+
+const PASSAGES = [
+[
+  {t: "Yesterday at 10 a.m., it was a very busy time in the office. I "},
+  {blank:true, answer:"was preparing", opts:["was preparing", "prepared", "were preparing"], id:1},
+  {t: " a presentation. While I "},
+  {blank:true, answer:"was typing", opts:["was typing", "typed", "were typing"], id:2},
+  {t: " the document, my manager "},
+  {blank:true, answer:"called", opts:["called", "was calling", "call"], id:3},
+  {t: " me.\n\nHe told me that a very important customer "},
+  {blank:true, answer:"was waiting", opts:["was waiting", "waited", "were waiting"], id:4},
+  {t: " outside. At that moment, my colleagues "},
+  {blank:true, answer:"were chatting", opts:["were chatting", "chatted", "was chatting"], id:5},
+  {t: " loudly in the corner. I asked them to be quiet. While they "},
+  {blank:true, answer:"were cleaning", opts:["were cleaning", "cleaned", "was cleaning"], id:6},
+  {t: " up the meeting room, I "},
+  {blank:true, answer:"went", opts:["went", "was going", "go"], id:7},
+  {t: " out to meet the customer.\n\nHe "},
+  {blank:true, answer:"was drinking", opts:["was drinking", "drank", "drink"], id:8},
+  {t: " coffee when I "},
+  {blank:true, answer:"approached", opts:["approached", "was approaching", "approach"], id:9},
+  {t: " him. We went into the meeting room. While we "},
+  {blank:true, answer:"were discussing", opts:["were discussing", "discussed", "was discussing"], id:10},
+  {t: " the contract, the lights suddenly "},
+  {blank:true, answer:"went", opts:["went", "were going", "go"], id:11},
+  {t: " out! We "},
+  {blank:true, answer:"were sitting", opts:["were sitting", "sat", "was sitting"], id:12},
+  {t: " in the dark when the mechanic finally "},
+  {blank:true, answer:"arrived", opts:["arrived", "was arriving", "arrive"], id:13},
+  {t: " to fix the electricity. What a morning!"}
+]];
+
+const TRAP_QUESTIONS = [
+  {q: "I (know) ___ the answer immediately.", a: "knew", opts: ["knew", "was knowing", "knowed"]},
+  {q: "She (want) ___ a new phone for her birthday.", a: "wanted", opts: ["wanted", "was wanting", "is wanting"]},
+  {q: "While I was cooking, I (hear) ___ a strange noise.", a: "heard", opts: ["heard", "was hearing", "heared"]},
+  {q: "They (understand) ___ the lesson perfectly yesterday.", a: "understood", opts: ["understood", "were understanding", "was understanding"]},
+  {q: "At that time, we (own) ___ a small restaurant.", a: "owned", opts: ["owned", "were owning", "was owning"]},
+  {q: "I (have) ___ a beautiful garden when I lived there.", a: "had", opts: ["had", "was having", "have"]},
+  {q: "He (believe) ___ her story.", a: "believed", opts: ["believed", "was believing", "is believing"]},
+  {q: "She (love) ___ chocolate when she was a child.", a: "loved", opts: ["loved", "was loving", "is loving"]},
+  {q: "I (need) ___ your help yesterday morning.", a: "needed", opts: ["needed", "was needing", "is needing"]},
+  {q: "We (forget) ___ his name.", a: "forgot", opts: ["forgot", "were forgetting", "was forgetting"]}
+];
+
+// ============================================================
+// SYSTEM UTILS
+// ============================================================
+let globalScore=0, globalStreak=0;
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function playSound(type){
+  // using audio context for real sounds would be better, but placeholders for now
+  try{document.getElementById('sfx-'+type).play().catch(e=>console.log("Audio play blocked"))}catch(e){}
+}
+function showToast(msg){
+  const t=document.getElementById('toast');t.innerHTML=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+function updateStats(){
+  document.getElementById('statScore').textContent=globalScore;
+  document.getElementById('statStreak').textContent=globalStreak;
+  if(globalStreak>0 && globalStreak%5===0) showToast(`🔥 Streak ${globalStreak}! Tuyệt vời!`);
+}
+function speakWord(text){
+  if('speechSynthesis' in window){
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';
+    u.rate=0.9;
+    window.speechSynthesis.speak(u);
+  } else {
+    showToast("Trình duyệt không hỗ trợ phát âm.");
+  }
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigateTo(sec){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+sec).classList.add('active');
+  const nb=document.querySelector(`.nav-btn[data-section="${sec}"]`);if(nb)nb.classList.add('active');
+  playSound('click');
+  
+  if(sec==='vocab')initVocab();
+  if(sec==='formdrill')initFormDrill();
+  if(sec==='passage')initPassage();
+  if(sec==='trap')initTrap();
+  if(sec==='home')updateStats();
+  
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>navigateTo(b.dataset.section)));
+
+// ============================================================
+// VOCABULARY
+// ============================================================
+let vocIdx=0;
+function showVocab(){
+  const v=VOCAB[vocIdx];
+  document.getElementById('vocFrontWord').textContent=v.word;
+  document.getElementById('vocFrontIpa').textContent=v.ipa;
+  document.getElementById('vocType').textContent=v.type;
+  document.getElementById('vocBackMn').textContent=v.mn;
+  document.getElementById('vocabFlashcard').classList.remove('flipped');
+  document.getElementById('vocabProgress').textContent=`${vocIdx+1} / ${VOCAB.length}`;
+  document.getElementById('vocabBar').style.width=((vocIdx+1)/VOCAB.length*100)+'%';
+}
+function flipVocab(){document.getElementById('vocabFlashcard').classList.toggle('flipped');playSound('click')}
+function nextVocab(){vocIdx=(vocIdx+1)%VOCAB.length;showVocab()}
+function prevVocab(){vocIdx=(vocIdx-1+VOCAB.length)%VOCAB.length;showVocab()}
+function initVocab(){
+  vocIdx=0;showVocab();
+  const tb=document.getElementById('vocabListBody');
+  if(tb.children.length===0){
+    VOCAB.forEach(v=>{
+      tb.innerHTML+=`<tr><td class="word" onclick="speakWord('${v.word}')" style="cursor:pointer">${v.word}</td><td class="ipa">${v.ipa}</td><td style="color:var(--text-secondary);font-size:.8rem">${v.type}</td><td style="color:var(--text-primary);font-weight:600">${v.mn}</td><td><button class="audio-btn" onclick="speakWord('${v.word}')">🔊</button></td></tr>`;
+    });
+  }
+}
+
+// ============================================================
+// FORM DRILL (SPEED GAME)
+// ============================================================
+let fdQueue,fdIdx,fdPoints,fdTimer;
+function initFormDrill(){
+  const area=document.getElementById('fdGameArea');
+  area.innerHTML=`<p style="font-size:.95rem;color:var(--text-secondary);margin-bottom:16px">Chọn dạng đúng của động từ to be (was/were/wasn't/weren't) và V-ing.<br>⏱️ 5 giây/câu · ✅ Đúng +1 · ❌ Sai -1</p><button class="btn btn-primary btn-lg" onclick="startFormDrill()">🚀 Bắt Đầu!</button>`;
+  document.getElementById('fdPoints').textContent='0';
+  document.getElementById('fdProgress').textContent='0 / 20';
+  document.getElementById('fdBar').style.width='0%';
+}
+function startFormDrill(){
+  fdQueue=shuffle([...FORM_QUESTIONS]).slice(0,20);
+  fdIdx=0;fdPoints=0;
+  document.getElementById('fdPoints').textContent='0';
+  document.getElementById('fdPoints').style.color='var(--accent-green)';
+  showFdQuestion();
+}
+function showFdQuestion(){
+  if(fdIdx>=fdQueue.length){endFormDrill();return}
+  const q=fdQueue[fdIdx];
+  const area=document.getElementById('fdGameArea');
+  let opts=shuffle(q.opts);
+  let timeLeft=5;
+  
+  // Format question with highlighted blank
+  let qText = q.q.replace('___', '<strong style="color:var(--accent-pink)">___</strong>');
+  
+  area.innerHTML=`
+    <div style="font-size:.85rem;color:var(--text-muted);margin-bottom:8px">Câu ${fdIdx+1} / ${fdQueue.length}</div>
+    <div class="sg-word" style="font-size:1.6rem;color:var(--text-primary)">${qText}</div>
+    <div class="sg-timer" id="fdTimerDisplay">5</div>
+    <div class="sg-opts" id="fdOpts">
+      ${opts.map(o=>`<div class="sg-opt" onclick="answerFd('${o.replace(/'/g,"\\'")}')">${o}</div>`).join('')}
+    </div>`;
+    
+  document.getElementById('fdProgress').textContent=`${fdIdx+1} / ${fdQueue.length}`;
+  document.getElementById('fdBar').style.width=((fdIdx+1)/fdQueue.length*100)+'%';
+  
+  if(fdTimer)clearInterval(fdTimer);
+  fdTimer=setInterval(()=>{
+    timeLeft--;
+    const disp=document.getElementById('fdTimerDisplay');
+    if(!disp){clearInterval(fdTimer);return}
+    disp.textContent=timeLeft;
+    if(timeLeft<=2)disp.classList.add('urgent');else disp.classList.remove('urgent');
+    if(timeLeft<=0){clearInterval(fdTimer);timeoutFd()}
+  },1000);
+}
+function answerFd(chosen){
+  if(fdTimer)clearInterval(fdTimer);
+  const q=fdQueue[fdIdx];
+  const correct=q.a;
+  const optsEl=document.getElementById('fdOpts');
+  optsEl.querySelectorAll('.sg-opt').forEach(o=>{
+    o.classList.add('disabled');
+    if(o.textContent===correct)o.classList.add('correct');
+    if(o.textContent===chosen&&chosen!==correct)o.classList.add('wrong');
+  });
+  if(chosen===correct){fdPoints++;playSound('correct');globalScore++;globalStreak++}
+  else{fdPoints--;playSound('wrong');globalStreak=0}
+  
+  updateFdScoreDisplay();
+  fdIdx++;
+  setTimeout(showFdQuestion,800);
+}
+function timeoutFd(){
+  const q=fdQueue[fdIdx];
+  const optsEl=document.getElementById('fdOpts');
+  if(!optsEl)return;
+  optsEl.querySelectorAll('.sg-opt').forEach(o=>{
+    o.classList.add('disabled');
+    if(o.textContent===q.a)o.classList.add('correct');
+  });
+  fdPoints--;globalStreak=0;
+  updateFdScoreDisplay();
+  document.getElementById('fdTimerDisplay').textContent='⏰';
+  playSound('wrong');
+  fdIdx++;
+  setTimeout(showFdQuestion,1000);
+}
+function updateFdScoreDisplay(){
+  const p=document.getElementById('fdPoints');
+  p.textContent=fdPoints;
+  p.style.color=fdPoints>=0?'var(--accent-green)':'var(--accent-red)';
+}
+function endFormDrill(){
+  if(fdTimer)clearInterval(fdTimer);
+  const area=document.getElementById('fdGameArea');
+  const max=fdQueue.length;
+  let emoji='🏆',msg='Xuất sắc!';
+  if(fdPoints<max*0.8){emoji='👍';msg='Tốt lắm!'}
+  if(fdPoints<max*0.5){emoji='💪';msg='Cố gắng thêm!'}
+  if(fdPoints<0){emoji='📚';msg='Cần ôn tập lại!'}
+  
+  area.innerHTML=`
+    <div style="background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);padding:24px;border-radius:var(--radius-sm)">
+      <div style="font-size:3rem;margin-bottom:10px">${emoji}</div>
+      <div style="font-size:1.4rem;font-weight:800;margin-bottom:10px">${msg}</div>
+      <div style="font-size:2rem;color:var(--accent-green);font-weight:900">${fdPoints} / ${max}</div>
+    </div>
+    <div style="margin-top:24px"><button class="btn btn-primary btn-lg" onclick="startFormDrill()">🔄 Chơi lại</button></div>`;
+  playSound(fdPoints>=max*0.5?'win':'wrong');
+}
+
+// ============================================================
+// PASSAGE (ĐỌC & ĐIỀN)
+// ============================================================
+let passAnswers={},passTotal=13,currentPassage;
+function initPassage(){
+  passAnswers={};
+  currentPassage=PASSAGES[0]; // Currently only 1 passage, can expand later
+  passTotal = currentPassage.filter(p=>p.blank).length;
+  
+  const area=document.getElementById('passageArea');
+  let html='';
+  currentPassage.forEach(part=>{
+    if(part.blank){
+      const opts=shuffle([...part.opts]);
+      html+=`<span class="blank-num">${part.id}</span><span class="blank-group" id="bg${part.id}">${opts.map(o=>`<span class="blank-opt" data-id="${part.id}" data-val="${o}" onclick="pickBlank(this)">${o}</span>`).join('')}</span>`;
+    }else{
+      html+=part.t.replace(/\n/g,'<br>');
+    }
+  });
+  area.innerHTML=html;
+  document.getElementById('passSubmitBtn').disabled=false;
+  document.getElementById('passScore').textContent=`0 / ${passTotal}`;
+  document.getElementById('passBar').style.width='0';
+}
+function pickBlank(el){
+  const id=el.dataset.id;
+  const group=document.getElementById('bg'+id);
+  if(group.classList.contains('locked'))return;
+  group.querySelectorAll('.blank-opt').forEach(o=>o.classList.remove('chosen'));
+  el.classList.add('chosen');
+  passAnswers[id]=el.dataset.val;
+}
+function submitPassage(){
+  let correct=0;
+  const blanks=currentPassage.filter(p=>p.blank);
+  blanks.forEach(b=>{
+    const group=document.getElementById('bg'+b.id);
+    group.classList.add('locked');
+    group.querySelectorAll('.blank-opt').forEach(o=>{
+      o.style.pointerEvents='none';
+      if(o.dataset.val===b.answer)o.classList.add('p-correct');
+      if(o.classList.contains('chosen')&&o.dataset.val!==b.answer)o.classList.add('p-wrong');
+    });
+    if(passAnswers[b.id]===b.answer)correct++;
+  });
+  document.getElementById('passScore').textContent=`${correct} / ${passTotal}`;
+  document.getElementById('passBar').style.width=(correct/passTotal*100)+'%';
+  globalScore+=correct;
+  
+  const pct=Math.round(correct/passTotal*100);
+  let msg='';if(pct>=90)msg='🏆 Xuất sắc!';else if(pct>=70)msg='👍 Tốt lắm!';else if(pct>=50)msg='💪 Cố gắng thêm!';else msg='📚 Cần ôn tập!';
+  showToast(`${msg} ${correct}/${passTotal} (${pct}%)`);
+  playSound(pct>=70?'win':'wrong');
+  document.getElementById('passSubmitBtn').disabled=true;
+}
+
+// ============================================================
+// TRAP GAME (NON-CONTINUOUS VERBS)
+// ============================================================
+let trapList,trapDone,trapCorrect;
+function initTrap(){
+  trapList=shuffle(TRAP_QUESTIONS).slice(0,10);
+  trapDone=0;trapCorrect=0;
+  const area=document.getElementById('trapArea');
+  area.innerHTML='';
+  trapList.forEach((q,i)=>{
+    const opts=shuffle(q.opts);
+    let qHtml=q.q.replace('___', `<span id="trapAns${i}" style="display:inline-block;min-width:100px;border-bottom:2px solid var(--accent-orange);text-align:center;color:var(--accent-orange);font-weight:700"></span>`);
+    area.innerHTML+=`
+      <div class="trap-card" id="tcard${i}">
+        <div class="q-text">Câu ${i+1}. ${qHtml}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap" id="tOpts${i}">
+          ${opts.map(o=>`<button class="btn btn-sm" style="background:rgba(255,255,255,0.05);border:1px solid var(--border-glass);color:var(--text-primary)" onclick="checkTrap(${i},'${o}')">${o}</button>`).join('')}
+        </div>
+        <div id="tfb${i}" style="margin-top:10px;font-size:.85rem;font-weight:600;display:none"></div>
+      </div>`;
+  });
+  updateTrapScore();
+}
+function checkTrap(i,answer){
+  const card=document.getElementById('tcard'+i);
+  if(card.classList.contains('done'))return;
+  card.classList.add('done');
+  
+  const q=trapList[i];
+  const correct=q.a;
+  
+  document.getElementById('trapAns'+i).textContent=answer;
+  const fb=document.getElementById('tfb'+i);
+  fb.style.display='block';
+  
+  card.querySelectorAll('button').forEach(b=>{
+    b.disabled=true;
+    b.style.opacity='0.5';
+    if(b.textContent===correct){b.style.opacity='1';b.style.borderColor='var(--accent-green)';b.style.color='var(--accent-green)'}
+    if(b.textContent===answer&&answer!==correct){b.style.opacity='1';b.style.borderColor='var(--accent-red)';b.style.color='var(--accent-red)'}
+  });
+  
+  if(answer===correct){
+    fb.textContent='✅ Chính xác!';fb.style.color='var(--accent-green)';
+    trapCorrect++;globalScore++;globalStreak++;playSound('correct');
+  }else{
+    fb.textContent='❌ Sai! Các từ chỉ cảm giác/sở hữu không dùng V-ing.';fb.style.color='var(--accent-red)';
+    globalStreak=0;playSound('wrong');
+  }
+  trapDone++;
+  updateTrapScore();
+}
+function updateTrapScore(){
+  document.getElementById('trapScore').textContent=`${trapCorrect} / 10`;
+  document.getElementById('trapBar').style.width=(trapDone/10*100)+'%';
+}
+
+// Init
+window.onload=()=>{
+  initVocab();
+  // We don't init games until user visits them to save resources
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 3 – Khu Vườn Của Hiếu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --g: #9dc183;
+      --dg: #4f7942;
+      --sky: #d0f0f7;
+      --pk: #ffb7c5;
+      --wd: #8b5a2b;
+      --cr: rgba(255,255,255,.95);
+      --sh: rgba(79,121,66,.12);
+      --card-radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      padding: 14px 10px 50px;
+      background: var(--sky);
+      background-image: linear-gradient(to bottom, rgba(255,255,255,.3), rgba(208,240,247,.5)),
+        url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: var(--cr);
+      border-radius: var(--card-radius);
+      box-shadow: 0 10px 40px var(--sh);
+      border: 2.5px solid var(--g);
+      backdrop-filter: blur(12px);
+      width: 100%;
+      max-width: 680px;
+      overflow: hidden;
+      margin-top: 8px;
+      transition: max-width .3s;
+    }
+    .hdr {
+      background: linear-gradient(135deg, var(--dg), #6aaa55);
+      color: #fff;
+      padding: 15px 20px 11px;
+      text-align: center;
+    }
+    .hdr h1 { font-size: 1.25rem; font-weight: 700; margin-bottom: 3px; letter-spacing: .3px; }
+    .hdr .sub { font-size: .72rem; opacity: .85; }
+    .stepper {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 14px 8px;
+      background: rgba(255,255,255,.8);
+      border-bottom: 2px solid rgba(157,193,131,.2);
+    }
+    .stp {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: .2s;
+      position: relative;
+    }
+    .stp::after {
+      content: '';
+      position: absolute;
+      top: 14px; left: 50%;
+      width: 100%; height: 2px;
+      background: #e8e8e8;
+      z-index: 0;
+    }
+    .stp:last-child::after { display: none; }
+    .stp-ic {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: #e8e8e8;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      transition: .2s;
+      z-index: 1; position: relative;
+    }
+    .stp-lb { font-size: .62rem; font-weight: 700; color: #bbb; text-align: center; line-height: 1.2; }
+    .stp.done .stp-ic { background: var(--g); }
+    .stp.done::after { background: var(--g); }
+    .stp.active .stp-ic { background: var(--dg); box-shadow: 0 0 0 4px rgba(79,121,66,.2); }
+    .stp.done .stp-lb, .stp.active .stp-lb { color: var(--dg); }
+    .pnl { display: none; padding: 16px 18px; }
+    .pnl.active { display: block; }
+
+    /* ── Phase 1 ── */
+    .p1-ctr { text-align: center; font-size: .72rem; color: #aaa; font-weight: 600; margin-bottom: 10px; }
+    .flip-wrap { perspective: 1000px; height: 220px; margin-bottom: 12px; cursor: pointer; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s ease; }
+    .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; width: 100%; height: 100%;
+      border-radius: 18px;
+      backface-visibility: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .fc-front { background: linear-gradient(145deg,#fff,rgba(157,193,131,.1)); border: 2px solid rgba(157,193,131,.4); }
+    .fc-back { background: linear-gradient(145deg,rgba(255,183,197,.15),rgba(157,193,131,.08)); border: 2px solid rgba(255,183,197,.5); transform: rotateY(180deg); }
+    .fc-word { font-size: 2.5rem; font-weight: 700; color: var(--dg); margin-bottom: 5px; }
+    .fc-ipa { font-size: .95rem; font-style: italic; color: var(--wd); margin-bottom: 10px; }
+    .fc-tap { font-size: .68rem; color: #ccc; margin-top: 8px; }
+    .fc-meaning { font-size: 1.5rem; font-weight: 700; color: var(--dg); margin-bottom: 10px; }
+    .fc-ex { text-align: center; border-top: 1.5px dashed rgba(157,193,131,.3); padding-top: 10px; width: 100%; }
+    .fc-ex-en { font-size: .88rem; font-weight: 600; color: #333; margin-bottom: 2px; }
+    .fc-ex-ipa { font-size: .7rem; font-style: italic; color: var(--wd); margin-bottom: 3px; }
+    .fc-ex-vn { font-size: .8rem; color: #888; }
+    .p1-aud { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+    .sml-btn {
+      border: 1.5px solid var(--g); background: #fff; color: var(--dg);
+      padding: 6px 14px; border-radius: 99px; cursor: pointer;
+      font-size: .75rem; font-weight: 600; transition: .2s;
+    }
+    .sml-btn:hover { background: var(--g); color: #fff; }
+    .sml-btn.pk { border-color: var(--pk); color: #c0607a; }
+    .sml-btn.pk:hover { background: var(--pk); color: #fff; }
+    .p1-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .nav-btn {
+      border: 2px solid var(--g); background: #fff; color: var(--dg);
+      padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: .82rem; transition: .2s;
+    }
+    .nav-btn:hover { background: var(--g); color: #fff; }
+    .nav-btn:disabled { opacity: .3; cursor: not-allowed; }
+    .flip-btn {
+      flex: 1; border: none;
+      background: linear-gradient(135deg,var(--dg),#6aaa55);
+      color: #fff; padding: 9px 14px; border-radius: 20px;
+      cursor: pointer; font-weight: 700; font-size: .85rem; transition: .2s;
+    }
+    .flip-btn:hover { transform: scale(1.03); }
+    .p1-dots { display: flex; justify-content: center; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; }
+    .pd { width: 7px; height: 7px; border-radius: 50%; background: #e0e0e0; transition: .25s; cursor: pointer; }
+    .pd.seen { background: var(--g); }
+    .pd.cur { background: var(--dg); transform: scale(1.4); }
+    .p1-finish {
+      width: 100%; padding: 12px;
+      background: linear-gradient(135deg,var(--dg),#6aaa55);
+      color: #fff; border: none; border-radius: 14px;
+      font-size: .95rem; font-weight: 700; cursor: pointer; transition: .2s;
+      display: none; margin-top: 4px;
+    }
+    .p1-finish.show { display: block; animation: fadeUp .4s ease; }
+    .p1-finish:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--sh); }
+
+    /* ── Phase 2 & 3 chung ── */
+    .prog-wrap { margin-bottom: 12px; }
+    .prog-lbl { display: flex; justify-content: space-between; font-size: .7rem; color: #999; margin-bottom: 4px; }
+    .prog-bar { height: 7px; background: #eee; border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg,var(--g),var(--dg)); border-radius: 99px; transition: width .4s; }
+    .stats { display: flex; justify-content: center; gap: 14px; margin-bottom: 12px; }
+    .sc { background: rgba(157,193,131,.12); border: 1.5px solid rgba(157,193,131,.28); border-radius: 12px; padding: 5px 12px; text-align: center; }
+    .sc-n { font-size: 1.1rem; font-weight: 700; color: var(--dg); }
+    .sc-l { font-size: .6rem; color: #aaa; }
+    .spd-row { display: flex; justify-content: center; gap: 7px; margin-bottom: 10px; }
+    .spd-btn {
+      border: 1.5px solid var(--g); background: #fff; color: var(--dg);
+      padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: .74rem; font-weight: 600; transition: .2s;
+    }
+    .spd-btn.on, .spd-btn:hover { background: var(--g); color: #fff; }
+    .aud-row { display: flex; justify-content: center; margin-bottom: 8px; }
+    .big-aud {
+      width: 60px; height: 60px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg,var(--g),var(--dg));
+      color: #fff; font-size: 23px; cursor: pointer; transition: .25s;
+      box-shadow: 0 6px 16px rgba(157,193,131,.4);
+    }
+    .big-aud:hover { transform: scale(1.08); }
+    .big-aud.pl { animation: aPulse .7s ease infinite alternate; }
+    @keyframes aPulse {
+      from { box-shadow: 0 6px 16px rgba(157,193,131,.3); }
+      to { box-shadow: 0 6px 28px rgba(79,121,66,.6); }
+    }
+    .vc-note { font-size: .65rem; color: #ccc; text-align: center; margin-bottom: 8px; }
+    .vc-note.highlight { color: var(--dg); font-weight: 700; font-size: .75rem; }
+    .inp-wrap { position: relative; margin-bottom: 7px; }
+    .d-inp {
+      width: 100%; padding: 12px 46px 12px 15px;
+      border: 2px solid #ddd; border-radius: 13px;
+      font-size: .98rem; font-family: inherit; outline: none; transition: .25s;
+    }
+    .d-inp:focus { border-color: var(--g); box-shadow: 0 0 0 3px rgba(157,193,131,.18); }
+    .d-inp.ok { border-color: #2ecc71; }
+    .d-inp.bad { border-color: #e74c3c; }
+    .enter-btn {
+      position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+      width: 29px; height: 29px; border-radius: 50%;
+      background: var(--g); border: none; color: #fff; font-size: 13px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .2s;
+    }
+    .enter-btn:hover { background: var(--dg); }
+    .diff-zone { font-size: .95rem; font-weight: 600; text-align: center; min-height: 26px; padding: 3px 4px; letter-spacing: .02em; }
+    .dok { color: #2ecc71; }
+    .derr { color: #e74c3c; text-decoration: underline wavy #e74c3c; }
+    .dmiss { color: #e74c3c; background: rgba(231,76,60,.1); border-radius: 3px; padding: 0 2px; }
+    .main-fb { font-size: .88rem; font-weight: 700; text-align: center; min-height: 20px; margin: 3px 0; }
+    .main-fb.ok { color: #2ecc71; }
+    .main-fb.bad { color: #e74c3c; }
+    .det-box {
+      background: rgba(157,193,131,.1); border: 1.5px solid rgba(157,193,131,.28);
+      border-radius: 12px; padding: 10px 13px; margin: 6px 0; display: none; animation: fadeUp .3s ease;
+    }
+    .det-box.show { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .det-w { font-weight: 700; color: #333; font-size: .92rem; margin-bottom: 2px; }
+    .det-i { font-style: italic; color: var(--wd); font-size: .8rem; margin-bottom: 2px; }
+    .det-t { color: var(--dg); font-weight: 700; font-size: .86rem; white-space: pre-line; }
+    .hint-ln { font-size: .75rem; color: #bbb; text-align: center; min-height: 15px; margin: 2px 0; }
+    .att-dots { display: flex; justify-content: center; gap: 5px; margin-bottom: 7px; }
+    .ad { width: 8px; height: 8px; border-radius: 50%; background: #e0e0e0; transition: .2s; }
+    .ad.ok { background: #2ecc71; }
+    .ad.bad { background: #e74c3c; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 10px; }
+    .btn {
+      border: 2px solid var(--g); background: #fff; color: var(--dg);
+      padding: 7px 15px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: .8rem; transition: .2s;
+    }
+    .btn:hover { background: var(--g); color: #fff; }
+    .btn.nxt { background: var(--dg); color: #fff; border-color: var(--dg); }
+    .btn.nxt:hover { background: #3a5e31; }
+    .btn.sk { border-color: #ddd; color: #aaa; }
+    .btn.sk:hover { border-color: #bbb; color: #888; background: #f8f8f8; }
+    .btn.ht { border-color: var(--pk); color: #c0607a; }
+    .btn.ht:hover { background: var(--pk); color: #fff; }
+    .back-lnk { text-align: center; padding-top: 12px; }
+    .back-lnk a { color: var(--dg); font-size: .76rem; font-weight: 700; text-decoration: none; }
+    .chip-zone {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      min-height: 52px; border: 2px dashed rgba(157,193,131,.6);
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
+      align-items: center; justify-content: center; background: #fff; transition: .3s;
+    }
+    .chip-zone.source { background: transparent; border-color: transparent; padding: 4px; }
+    .word-chip {
+      background: #fff; border: 2px solid var(--g); border-radius: 10px;
+      padding: 8px 14px; font-weight: 700; color: var(--dg);
+      cursor: pointer; transition: .2s; user-select: none;
+      box-shadow: 0 4px 10px rgba(157,193,131,.15); font-size: .95rem;
+    }
+    .word-chip:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(157,193,131,.3); border-color: var(--dg); }
+    .word-chip.used { visibility: hidden; pointer-events: none; }
+    .bad-shake { animation: shake .4s; border-color: #e74c3c !important; background: rgba(231,76,60,.05); }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+    /* ── Phase 4: Tổng kết ── */
+    #report-card {
+      background: #fff; border: 2px solid var(--g);
+      border-radius: 18px; padding: 18px 16px;
+      margin-bottom: 14px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .rc-header-row { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid rgba(157,193,131,.2); }
+    .rc-logo-icon { font-size: 1.8rem; }
+    .rc-title-block .rc-tt { font-size: .88rem; font-weight: 700; color: var(--dg); }
+    .rc-title-block .rc-st { font-size: .66rem; color: #999; }
+    .rc-meta-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; font-size: .78rem; font-weight: 600; color: #555; }
+    .rc-meta-row input {
+      border: none; border-bottom: 1.5px solid #ddd;
+      font-family: 'Quicksand', sans-serif; font-size: .82rem; font-weight: 700;
+      color: var(--dg); outline: none; width: 130px; background: transparent;
+    }
+    .rc-meta-row span { color: #999; font-weight: 500; }
+    .rc-score-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .rc-score-card { border-radius: 12px; padding: 12px 6px; text-align: center; border: 2px solid; }
+    .rc-score-card.v { border-color: rgba(157,193,131,.5); background: rgba(157,193,131,.06); }
+    .rc-score-card.s { border-color: rgba(255,183,197,.5); background: rgba(255,183,197,.06); }
+    .rc-score-card.t { border-color: rgba(79,121,66,.4); background: rgba(79,121,66,.04); }
+    .rcs-n { font-size: 1.3rem; font-weight: 700; color: var(--dg); }
+    .rcs-l { font-size: .62rem; color: #aaa; margin-top: 2px; }
+    .rcs-bar-wrap { height: 5px; background: rgba(0,0,0,.08); border-radius: 99px; margin: 6px 4px 3px; overflow: hidden; }
+    .rcs-bar-fill { height: 100%; border-radius: 99px; transition: width .8s ease; width: 0%; }
+    .rc-score-card.v .rcs-bar-fill { background: var(--dg); }
+    .rc-score-card.s .rcs-bar-fill { background: #c0607a; }
+    .rc-score-card.t .rcs-bar-fill { background: var(--dg); }
+    .rcs-p { font-size: .72rem; font-weight: 700; }
+    .rc-score-card.v .rcs-p { color: var(--dg); }
+    .rc-score-card.s .rcs-p { color: #c0607a; }
+    .rc-score-card.t .rcs-p { color: var(--dg); }
+    .badge-wrap { text-align: center; }
+    .badge { display: inline-block; padding: 6px 22px; border-radius: 99px; font-size: .85rem; font-weight: 700; }
+    .b-exc { background: #d4edda; color: #155724; }
+    .b-gd { background: #cce5ff; color: #004085; }
+    .b-ok { background: #fff3cd; color: #856404; }
+    .b-avg { background: #fde8d0; color: #7c4500; }
+    .b-try { background: #f8d7da; color: #721c24; }
+    .rc-badge-desc { font-size: .76rem; color: #666; text-align: center; font-style: italic; line-height: 1.4; margin: 0; }
+    .ana-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ana-item { background: rgba(157,193,131,.06); border: 1.5px solid rgba(157,193,131,.22); border-radius: 11px; padding: 10px 6px; text-align: center; }
+    .ana-num { font-size: 1.35rem; font-weight: 700; color: var(--dg); line-height: 1; }
+    .ana-num span { font-size: .7rem; color: #aaa; font-weight: 600; }
+    .ana-lbl { font-size: .66rem; color: #777; margin-top: 3px; font-weight: 600; }
+    .rc-hard-box {
+      background: rgba(231,76,60,.04); border: 1.5px dashed rgba(231,76,60,.25);
+      border-radius: 10px; padding: 10px 12px; font-size: .78rem; color: #555;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    }
+    .hard-chip { display: inline-block; background: #fff; border: 1.5px solid rgba(231,76,60,.35); border-radius: 6px; padding: 3px 10px; font-weight: 700; color: #c0392b; font-size: .78rem; }
+    .rc-review-title { font-size: .76rem; font-weight: 700; color: var(--dg); margin-bottom: 6px; }
+    .rc-review-list { display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+    .review-card {
+      display: flex; align-items: center; gap: 8px;
+      background: #fafdf8; border: 1px solid rgba(157,193,131,.18);
+      border-radius: 10px; padding: 8px 10px; font-size: .8rem; transition: .2s;
+    }
+    .review-card.miss { background: rgba(231,76,60,.03); border-color: rgba(231,76,60,.15); }
+    .review-card .rv-idx { font-weight: 700; color: #aaa; min-width: 22px; font-size: .7rem; }
+    .review-card .rv-word { font-weight: 700; color: #333; min-width: 70px; font-size: .85rem; }
+    .review-card .rv-ipa { font-size: .62rem; font-style: italic; color: var(--wd); margin-left: 2px; }
+    .review-card .rv-meaning { color: #666; flex: 1; font-size: .78rem; }
+    .review-card .rv-icons { display: flex; gap: 6px; font-size: 1rem; }
+    .rv-ok { color: #27ae60; }
+    .rv-retry { color: #e67e22; }
+    .rv-miss { color: #e74c3c; }
+    .rc-legend-inline { display: flex; gap: 12px; font-size: .7rem; font-weight: 600; color: #888; margin-bottom: 4px; flex-wrap: wrap; }
+    .rc-review-empty { background: rgba(46,204,113,.07); border: 1.5px solid rgba(46,204,113,.25); border-radius: 10px; padding: 12px 14px; text-align: center; color: #27ae60; font-size: .84rem; font-weight: 700; }
+    .rc-cmt { border: 1.5px solid rgba(157,193,131,.3); border-radius: 10px; padding: 10px 12px; }
+    .rc-cmt-t { font-size: .73rem; font-weight: 700; color: var(--dg); margin-bottom: 6px; }
+    .rc-cmt-area {
+      width: 100%; border: 1.5px solid rgba(157,193,131,.25); border-radius: 8px;
+      padding: 8px 10px; font-family: 'Quicksand', sans-serif; font-size: .8rem;
+      color: #444; resize: none; outline: none; background: rgba(255,255,255,.5); line-height: 1.6;
+    }
+    .rc-cmt-area:focus { border-color: var(--g); }
+    .rc-ft { text-align: center; font-size: .68rem; color: #ccc; padding-top: 10px; border-top: 1px solid #f0f0f0; }
+    .shot-btn {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg,#f0a0b5,#e07090);
+      color: #fff; border: none; border-radius: 14px;
+      font-size: .93rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; transition: .2s; margin-bottom: 8px;
+    }
+    .shot-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(224,112,144,.4); }
+    .shot-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .p4-restart {
+      width: 100%; padding: 10px;
+      border: 2px solid var(--g); background: #fff; color: var(--dg);
+      border-radius: 14px; font-size: .86rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: .2s; margin-bottom: 6px;
+    }
+    .p4-restart:hover { background: var(--g); color: #fff; }
+
+    .voice-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(79,121,66,.08); border: 1px solid rgba(79,121,66,.2);
+      border-radius: 99px; padding: 3px 10px;
+      font-size: .63rem; font-weight: 700; color: var(--dg);
+      margin-bottom: 8px;
+    }
+    .voice-dot { width: 6px; height: 6px; border-radius: 50%; background: #2ecc71; animation: blink 1.8s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(255,255,255,.96);
+      flex-direction: column; align-items: center; justify-content: center;
+      z-index: 999; animation: fadeUp .35s ease;
+    }
+    .modal.show { display: flex; }
+    .mo-em { font-size: 2.4rem; margin-bottom: 8px; }
+    .mo-tt { font-size: 1.25rem; font-weight: 700; color: var(--dg); margin-bottom: 5px; }
+    .mo-msg { font-size: .88rem; color: #666; text-align: center; max-width: 280px; margin-bottom: 18px; line-height: 1.5; }
+    .mo-sc { background: rgba(157,193,131,.1); border: 2px solid var(--g); border-radius: 16px; padding: 12px 24px; text-align: center; margin-bottom: 16px; }
+    .mo-sc-n { font-size: 1.5rem; font-weight: 700; color: var(--dg); }
+    .mo-sc-l { font-size: .75rem; color: #888; }
+    .mo-btns { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 260px; }
+    .mo-btn { width: 100%; padding: 10px; border-radius: 20px; font-family: inherit; font-weight: 700; cursor: pointer; font-size: .9rem; transition: .2s; border: none; }
+    .mo-btn.pri { background: linear-gradient(135deg,var(--dg),#6aaa55); color: #fff; }
+    .mo-btn.sec { background: #fff; border: 2px solid var(--g); color: var(--dg); }
+    .mo-btn:hover { transform: translateY(-1px); }
+    @media(max-width:480px) { body { padding: 6px 4px 45px; } .card { border-radius: 16px; } .hdr { padding: 12px 12px 10px; } .hdr h1 { font-size: 1.05rem; } .stp-lb { font-size: .55rem; } .pnl { padding: 12px; } .flip-wrap { height: 190px; } .fc-word { font-size: 1.9rem; } .fc-meaning { font-size: 1.2rem; } .rc-score-row { gap: 5px; } .rcs-n { font-size: 1rem; } .rcs-l { font-size: .56rem; } .ana-num { font-size: 1.1rem; } .ana-lbl { font-size: .6rem; } .word-chip { padding: 6px 10px; font-size: .85rem; } .btn { padding: 6px 11px; font-size: .74rem; } .review-card { font-size: .74rem; gap: 5px; } }
+    @media(min-width:768px) { .card { max-width: 780px; } .hdr h1 { font-size: 1.4rem; } .hdr .sub { font-size: .78rem; } .pnl { padding: 20px 24px; } .flip-wrap { height: 250px; } .fc-word { font-size: 2.8rem; } .fc-meaning { font-size: 1.7rem; } .rc-score-row { gap: 12px; } .ana-grid { grid-template-columns: repeat(4,1fr); } .rc-review-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .rc-meta-row { font-size: .82rem; } }
+    @media(min-width:1024px) { .card { max-width: 860px; border-radius: 26px; } .hdr { padding: 18px 28px 14px; } .hdr h1 { font-size: 1.55rem; } .pnl { padding: 22px 28px; } .flip-wrap { height: 270px; } .fc-word { font-size: 3rem; } .fc-meaning { font-size: 1.8rem; } .rc-review-list { grid-template-columns: 1fr 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="modal" id="modal"><div class="mo-em" id="mo-em">🎉</div><div class="mo-tt" id="mo-tt">Hoàn thành!</div><div class="mo-sc"><div class="mo-sc-n" id="mo-scn">—</div><div class="mo-sc-l" id="mo-scl">Điểm số</div></div><div class="mo-msg" id="mo-msg">Tiếp tục lộ trình học nhé!</div><div class="mo-btns"><button class="mo-btn pri" id="mo-next">Sang phần tiếp ➔</button><button class="mo-btn sec" id="mo-retry">Làm lại phần này 🔄</button></div></div>
+
+<div class="card">
+  <div class="hdr"><h1>🌿 Khu Vườn Của Hiếu · Bài 3</h1><div class="sub">Gia đình & Đồ vật · Giáo viên: Hiếu Học HSK</div></div>
+  <div class="stepper"><div class="stp active" id="stp1" onclick="jumpPhase(1)"><div class="stp-ic">📚</div><div class="stp-lb">Học<br>Từ</div></div><div class="stp" id="stp2" onclick="jumpPhase(2)"><div class="stp-ic">🧩</div><div class="stp-lb">Sắp Xếp<br>Câu</div></div><div class="stp" id="stp3" onclick="jumpPhase(3)"><div class="stp-ic">🎧</div><div class="stp-lb">Nghe<br>Chép</div></div><div class="stp" id="stp4" onclick="jumpPhase(4)"><div class="stp-ic">📊</div><div class="stp-lb">Tổng<br>Kết</div></div></div>
+
+  <div class="pnl active" id="pnl1"><div class="p1-ctr" id="p1ctr">Thẻ 1 / 14</div><div class="flip-wrap" id="flipWrap" onclick="toggleFlip()"><div class="flip-inner" id="flipInner"><div class="fc-face fc-front"><div class="fc-word" id="fc-word">Grandfather</div><div class="fc-ipa" id="fc-ipa">/ˈɡrænfɑːðə(r)/</div><div class="fc-tap">👆 Nhấn để lật · Nghe bên dưới</div></div><div class="fc-face fc-back"><div class="fc-meaning" id="fc-meaning">Ông</div><div class="fc-ex"><div class="fc-ex-en" id="fc-exen">Who is this? It’s my grandfather.</div><div class="fc-ex-ipa" id="fc-exipa"></div><div class="fc-ex-vn" id="fc-exvn">Đây là ai? Đó là ông của tôi.</div></div></div></div></div><div class="p1-aud"><button class="sml-btn" onclick="playWord()">🔊 Nghe từ</button><button class="sml-btn pk" onclick="playSentence()">🔊 Nghe câu</button></div><div class="p1-nav"><button class="nav-btn" id="p1prev" onclick="p1Nav(-1)" disabled>← Trước</button><button class="flip-btn" id="p1flipBtn" onclick="toggleFlip()">🔄 Lật thẻ</button><button class="nav-btn" id="p1next" onclick="p1Nav(1)">Tiếp →</button></div><div class="p1-dots" id="p1dots"></div><button class="p1-finish" id="p1finish" onclick="finishPhase1()">✅ Đã xem hết! Sang phần Sắp Xếp Câu ➔</button><div class="back-lnk"><a href="index.html">🌿 Quay về trang chủ</a></div></div>
+
+  <div class="pnl" id="pnl2"><div class="prog-wrap"><div class="prog-lbl"><span id="p2prog">Câu 1 / 14</span><span id="p2pct">0%</span></div><div class="prog-bar"><div class="prog-fill" id="p2fill" style="width:0%"></div></div></div><div class="stats"><div class="sc"><div class="sc-n" id="p2cor">0</div><div class="sc-l">Đúng</div></div><div class="sc"><div class="sc-n" id="p2stk">0</div><div class="sc-l">Streak 🔥</div></div><div class="sc"><div class="sc-n" id="p2wrg">0</div><div class="sc-l">Sai</div></div></div><div class="aud-row"><button class="big-aud" id="p2aud" onclick="p2Play()">🔊</button></div><div class="vc-note highlight">Nghe và chạm vào các từ bên dưới để sắp xếp thành câu đúng:</div><div class="att-dots" id="p2dots"></div><div class="chip-zone" id="p2target"></div><div class="chip-zone source" id="p2source"></div><div class="main-fb" id="p2fb"></div><div class="det-box" id="p2det"><div class="det-w" id="p2dw"></div><div class="det-i" id="p2di"></div><div class="det-t" id="p2dt"></div></div><div class="hint-ln" id="p2hint"></div><div class="btn-row"><button class="btn" onclick="p2Check()">Kiểm tra</button><button class="btn ht" onclick="p2Hint()">💡 Gợi ý</button><button class="btn sk" onclick="p2Skip()">⏭ Bỏ qua</button><button class="btn nxt" id="p2nxt" style="display:none" onclick="p2Next()">Tiếp ➔</button></div><div class="back-lnk"><a href="index.html">🌿 Quay về trang chủ</a></div></div>
+
+  <div class="pnl" id="pnl3"><div class="prog-wrap"><div class="prog-lbl"><span id="p3prog">Câu 1 / 14</span><span id="p3pct">0%</span></div><div class="prog-bar"><div class="prog-fill" id="p3fill" style="width:0%"></div></div></div><div class="stats"><div class="sc"><div class="sc-n" id="p3cor">0</div><div class="sc-l">Đúng</div></div><div class="sc"><div class="sc-n" id="p3stk">0</div><div class="sc-l">Streak 🔥</div></div><div class="sc"><div class="sc-n" id="p3wrg">0</div><div class="sc-l">Sai</div></div></div><div class="spd-row"><button class="spd-btn" onclick="setSpeed('slow',this)">🐢 Chậm</button><button class="spd-btn on" onclick="setSpeed('normal',this)">▶️ Thường</button><button class="spd-btn" onclick="setSpeed('fast',this)">🚀 Nhanh</button></div><div class="aud-row"><button class="big-aud" id="p3aud" onclick="p3Play()">🔊</button></div><div style="text-align:center;margin-bottom:6px"><div class="voice-badge" id="vcBadge"><div class="voice-dot"></div><span id="vcNote3">Đang tải giọng đọc...</span></div></div><div class="att-dots" id="p3dots"></div><div class="inp-wrap"><input class="d-inp" id="p3inp" placeholder="Nghe và gõ câu vừa nghe..." autocomplete="off" spellcheck="false"><button class="enter-btn" onclick="p3Check()">↵</button></div><div class="diff-zone" id="p3diff"></div><div class="main-fb" id="p3fb"></div><div class="det-box" id="p3det"><div class="det-w" id="p3dw"></div><div class="det-i" id="p3di"></div><div class="det-t" id="p3dt"></div></div><div class="hint-ln" id="p3hint"></div><div class="btn-row"><button class="btn" onclick="p3Check()">Kiểm tra</button><button class="btn ht" onclick="p3Hint()">💡 Gợi ý</button><button class="btn sk" onclick="p3Skip()">⏭ Bỏ qua</button><button class="btn nxt" id="p3nxt" style="display:none" onclick="p3Next()">Tiếp ➔</button></div><div class="back-lnk"><a href="index.html">🌿 Quay về trang chủ</a></div></div>
+
+  <div class="pnl" id="pnl4"><div id="report-card"><div class="rc-header-row"><div class="rc-logo-icon">🌿</div><div class="rc-title-block"><div class="rc-tt">BÁO CÁO HỌC TẬP · BÀI 3</div><div class="rc-st">Khu Vườn Của Hiếu – Giáo viên: Hiếu Học HSK</div></div></div><div class="rc-meta-row"><div>👤 <span>Học sinh:</span> <input id="rcName" placeholder="Nhập tên..." autocomplete="off"></div><div>📅 <span>Ngày:</span> <span id="rcDate" style="color:#4f7942;">—</span></div></div><div class="rc-score-row"><div class="rc-score-card v"><div class="rcs-n" id="rc-vs">—</div><div class="rcs-l">🧩 Sắp Xếp Câu</div><div class="rcs-bar-wrap"><div class="rcs-bar-fill" id="rc-vbar"></div></div><div class="rcs-p" id="rc-vp">—</div></div><div class="rc-score-card s"><div class="rcs-n" id="rc-ss">—</div><div class="rcs-l">🎧 Nghe Chép</div><div class="rcs-bar-wrap"><div class="rcs-bar-fill" id="rc-sbar"></div></div><div class="rcs-p" id="rc-sp">—</div></div><div class="rc-score-card t"><div class="rcs-n" id="rc-ts">—</div><div class="rcs-l">Tổng cộng</div><div class="rcs-bar-wrap"><div class="rcs-bar-fill" id="rc-tbar"></div></div><div class="rcs-p" id="rc-tp">—</div></div></div><div class="badge-wrap"><span class="badge" id="rc-badge">—</span></div><p class="rc-badge-desc" id="rc-badge-desc"></p><div class="ana-grid" id="rc-ana"></div><div id="rc-hard"></div><div id="rc-review-section"></div><div class="rc-cmt"><div class="rc-cmt-t">✏️ Nhận xét của giáo viên:</div><textarea class="rc-cmt-area" id="rcComment" rows="2" placeholder="Gõ nhận xét vào đây trước khi chụp ảnh..."></textarea></div><div class="rc-ft">🌿 Chúc em học tốt! · Giáo viên: Hiếu Học HSK</div></div><button class="shot-btn" id="shotBtn" onclick="captureReport()">📸 Copy ảnh → Mở Zalo → Dán để gửi Thầy Hiếu</button><button class="p4-restart" onclick="restartAll()">🔄 Làm lại toàn bộ bài học</button><div class="back-lnk" style="padding-bottom:8px"><a href="index.html">🌿 Quay về trang chủ</a></div></div>
+</div>
+
+<script>
+  const V = [
+    {w:"Grandfather", ip:"/ˈɡrænfɑːðə(r)/", m:"Ông", ex:"Who is this? It’s my grandfather.", ep:"", et:"Đây là ai? Đó là ông của tôi."},
+    {w:"Grandmother", ip:"/ˈɡrænmʌðə(r)/", m:"Bà", ex:"Who is that? It’s my grandmother.", ep:"", et:"Kia là ai? Đó là bà của tôi."},
+    {w:"Cousin", ip:"/ˈkʌzn/", m:"Anh/chị/em họ", ex:"Who is she? She is my cousin.", ep:"", et:"Cô ấy là ai? Cô ấy là em họ của tôi."},
+    {w:"Classmate", ip:"/ˈklɑːsmeɪt/", m:"Bạn cùng lớp", ex:"Who are those? They are our classmates.", ep:"", et:"Kia là những ai? Họ là bạn cùng lớp của chúng tôi."},
+    {w:"Banana", ip:"/bəˈnɑːnə/", m:"Quả chuối", ex:"What is that? It’s a banana.", ep:"", et:"Kia là cái gì? Nó là một quả chuối."},
+    {w:"Cake", ip:"/keɪk/", m:"Bánh ngọt", ex:"What is that? It is a cake.", ep:"", et:"Kia là cái gì? Nó là một cái bánh."},
+    {w:"Bag", ip:"/bæɡ/", m:"Cái túi", ex:"What is it? It is my bag.", ep:"", et:"Nó là cái gì? Nó là cái túi của tôi."},
+    {w:"Desk", ip:"/desk/", m:"Bàn học", ex:"What is this? It’s a desk.", ep:"", et:"Đây là cái gì? Nó là một cái bàn học."},
+    {w:"Chair", ip:"/tʃeə(r)/", m:"Cái ghế", ex:"What is that? It is a chair.", ep:"", et:"Kia là cái gì? Nó là một cái ghế."},
+    {w:"Shirt", ip:"/ʃɜːt/", m:"Áo sơ mi", ex:"What are these? They are shirts.", ep:"", et:"Đây là những cái gì? Chúng là những chiếc áo sơ mi."},
+    {w:"Hat", ip:"/hæt/", m:"Cái mũ", ex:"What is this? It’s my hat.", ep:"", et:"Đây là cái gì? Nó là cái mũ của tôi."},
+    {w:"Jeans", ip:"/dʒiːnz/", m:"Quần jeans", ex:"What are those? They are his jeans.", ep:"", et:"Kia là những cái gì? Chúng là quần jeans của anh ấy."},
+    {w:"Pillow", ip:"/ˈpɪləʊ/", m:"Cái gối", ex:"What are those? They are pillows.", ep:"", et:"Kia là những cái gì? Chúng là những cái gối."},
+    {w:"Sock", ip:"/sɒk/", m:"Chiếc tất", ex:"What are those? They are her socks.", ep:"", et:"Kia là những cái gì? Chúng là những chiếc tất của cô ấy."}
+  ];
+
+  const N = V.length;
+  let curPhase = 1, p1i = 0, p1Seen = new Set(), p1Flip = false, p1Done = false;
+  let p2 = { i:0, ans:false, att:0, fails:Array(N).fill(0), res:Array(N).fill(null), cor:0, wrg:0, stk:0 };
+  let p2Chips = [], p2Target = [];
+  let p3 = { i:0, ans:false, att:0, fails:Array(N).fill(0), res:Array(N).fill(null), cor:0, wrg:0, stk:0 };
+
+  const SPEED_MAP = { slow: 0.6, normal: 0.8, fast: 1.05 };
+  let speedMode = 'normal', bestVoice = null;
+  const VOICE_PRIORITY = [/google us english/i, /google english/i, /microsoft aria/i, /microsoft jenny/i, /microsoft guy/i, /microsoft zira/i, /microsoft david/i, /samantha/i, /karen/i, /daniel/i];
+  function pickBestVoice() {
+    const all = window.speechSynthesis.getVoices();
+    if (!all.length) return;
+    for (const pat of VOICE_PRIORITY) {
+      const v = all.find(v => pat.test(v.name) && v.lang.startsWith('en'));
+      if (v) { bestVoice = v; break; }
+    }
+    if (!bestVoice) bestVoice = all.find(v => v.lang === 'en-US') || all.find(v => v.lang.startsWith('en'));
+    const noteBadge = document.getElementById('vcNote3');
+    if (noteBadge) noteBadge.textContent = bestVoice ? '🎙 ' + bestVoice.name : '(giọng mặc định)';
+  }
+  if (window.speechSynthesis.onvoiceschanged !== undefined) window.speechSynthesis.onvoiceschanged = pickBestVoice;
+  [0, 200, 600, 1200, 2500].forEach(t => setTimeout(pickBestVoice, t));
+  setInterval(() => { const ss = window.speechSynthesis; if (ss.speaking || ss.pending) { ss.pause(); ss.resume(); } }, 14000);
+
+  function speak(text, isSentence, btnId) {
+    try { window.speechSynthesis.cancel(); } catch(e) {}
+    setTimeout(() => {
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US'; u.volume = 1.0; u.pitch = 1.0;
+        if (isSentence) u.rate = SPEED_MAP[speedMode];
+        else u.rate = Math.max(0.55, SPEED_MAP[speedMode] - 0.15);
+        if (bestVoice) u.voice = bestVoice;
+        if (btnId) { const btn = document.getElementById(btnId); if (btn) { btn.classList.add('pl'); u.onend = u.onerror = () => btn.classList.remove('pl'); } }
+        window.speechSynthesis.speak(u);
+      } catch(e) { console.warn(e); }
+    }, 120);
+  }
+  function setSpeed(mode, btn) { speedMode = mode; document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('on')); btn.classList.add('on'); }
+
+  function norm(s) { return s.trim().toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' '); }
+  function normListening(s) { if (!s) return ''; return s.trim().toLowerCase().replace(/[^\w\s']/g, '').replace(/\s+/g, ' ').trim(); }
+  function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function setFb(id, txt, cls) { const el=document.getElementById(id); el.textContent=txt; el.className='main-fb'+(cls?' '+cls:''); }
+  function renderDots(id, att, answered) { let h=''; for(let i=0;i<5;i++){ let cls='ad'; if(i<att) cls += answered&&i===att-1?' ok':' bad'; h+=`<div class="${cls}"></div>`; } document.getElementById(id).innerHTML=h; }
+  function updateStepper() { for(let i=1;i<=4;i++){ const el=document.getElementById('stp'+i); el.className='stp'; if(i<curPhase) el.classList.add('done'); if(i===curPhase) el.classList.add('active'); } }
+  function jumpPhase(n){ if(n===2&&!p1Done&&curPhase<2) return; goPhase(n); }
+  function goPhase(n){ curPhase=n; document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('active')); document.getElementById('pnl'+n).classList.add('active'); updateStepper(); if(n===1) p1Render(); if(n===2) p2Update(); if(n===3) p3Update(); if(n===4) renderSummary(); }
+  function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+  function showModal(nextPhase, em, tt, msg, priTxt, secTxt){
+    document.getElementById('mo-em').textContent=em; document.getElementById('mo-tt').textContent=tt; document.getElementById('mo-msg').textContent=msg;
+    document.getElementById('mo-scn').style.display='none'; document.getElementById('mo-scl').style.display='none';
+    document.getElementById('mo-next').textContent=priTxt; document.getElementById('mo-retry').textContent=secTxt;
+    document.getElementById('mo-next').onclick=()=>{ closeModal(); goPhase(nextPhase); };
+    document.getElementById('mo-retry').onclick=()=>{ closeModal(); resetPhase(curPhase); };
+    document.getElementById('modal').classList.add('show');
+  }
+  function showModalScore(nextPhase, em, tt, score, outof, priTxt, secTxt){
+    document.getElementById('mo-em').textContent=em; document.getElementById('mo-tt').textContent=tt; document.getElementById('mo-msg').textContent='';
+    document.getElementById('mo-scn').style.display='block'; document.getElementById('mo-scl').style.display='block';
+    document.getElementById('mo-scn').textContent=score+' / '+outof; document.getElementById('mo-scl').textContent='Điểm số · '+Math.round(score/outof*100)+'%';
+    document.getElementById('mo-next').textContent=priTxt; document.getElementById('mo-retry').textContent=secTxt;
+    document.getElementById('mo-next').onclick=()=>{ closeModal(); goPhase(nextPhase); };
+    document.getElementById('mo-retry').onclick=()=>{ closeModal(); resetPhase(curPhase); };
+    document.getElementById('modal').classList.add('show');
+  }
+
+  // Phase 1
+  function p1Render(){ const v=V[p1i]; document.getElementById('fc-word').textContent=v.w; document.getElementById('fc-ipa').textContent=v.ip; document.getElementById('fc-meaning').textContent=v.m; document.getElementById('fc-exen').textContent=v.ex; document.getElementById('fc-exipa').textContent=v.ep||''; document.getElementById('fc-exvn').textContent=v.et; document.getElementById('p1ctr').textContent=`Thẻ ${p1i+1} / ${N}`; if(p1Flip){ p1Flip=false; document.getElementById('flipWrap').classList.remove('flipped'); document.getElementById('p1flipBtn').textContent='🔄 Lật thẻ'; } document.getElementById('p1prev').disabled=(p1i===0); document.getElementById('p1next').textContent=p1i<N-1?'Tiếp →':'(hết)'; document.getElementById('p1next').disabled=(p1i===N-1); p1Seen.add(p1i); buildP1Dots(); if(p1Seen.size===N) document.getElementById('p1finish').classList.add('show'); }
+  function toggleFlip(){ p1Flip=!p1Flip; document.getElementById('flipWrap').classList.toggle('flipped',p1Flip); document.getElementById('p1flipBtn').textContent=p1Flip?'🔄 Xem từ':'🔄 Lật thẻ'; }
+  function p1Nav(d){ p1i=Math.max(0,Math.min(N-1,p1i+d)); p1Render(); }
+  function buildP1Dots(){ let h=''; for(let i=0;i<N;i++){ let cls='pd'; if(p1Seen.has(i)) cls+=' seen'; if(i===p1i) cls+=' cur'; h+=`<div class="${cls}" onclick="p1JumpDot(${i})"></div>`; } document.getElementById('p1dots').innerHTML=h; }
+  function p1JumpDot(i){ p1i=i; p1Render(); }
+  function playWord() { speak(V[p1i].w, false); }
+  function playSentence() { speak(V[p1i].ex, true); }
+  function finishPhase1(){ p1Done=true; showModal(2,'📚','Học Từ xong rồi!',`Đã xem ${p1Seen.size}/${N} thẻ từ vựng`,'Sang Sắp Xếp Câu ➔','Xem lại thẻ 🔄'); }
+
+  // Phase 2
+  function p2Update(){ const s=p2, pct=Math.round(s.i/N*100); document.getElementById('p2prog').textContent=`Câu ${s.i+1} / ${N}`; document.getElementById('p2pct').textContent=pct+'%'; document.getElementById('p2fill').style.width=pct+'%'; document.getElementById('p2cor').textContent=s.cor; document.getElementById('p2stk').textContent=s.stk; document.getElementById('p2wrg').textContent=s.wrg; setFb('p2fb','',''); document.getElementById('p2det').classList.remove('show'); document.getElementById('p2hint').textContent=''; document.getElementById('p2nxt').style.display='none'; s.ans=false; s.att=0; p2Chips=V[s.i].ex.replace(/[.,!?;:]/g,'').trim().split(/\s+/).sort(()=>Math.random()-.5); p2Target=[]; renderP2Chips(); renderDots('p2dots',0,false); setTimeout(()=>speak(V[s.i].ex, true, 'p2aud'), 500); }
+  function renderP2Chips(){ document.getElementById('p2source').innerHTML=p2Chips.map((w,i)=>p2Target.includes(i)?`<div class="word-chip used">${w}</div>`:`<div class="word-chip" onclick="p2MoveToTarget(${i})">${w}</div>`).join(''); document.getElementById('p2target').innerHTML=p2Target.map((origIdx,pos)=>`<div class="word-chip" onclick="p2MoveToSource(${pos})">${p2Chips[origIdx]}</div>`).join(''); }
+  function p2MoveToTarget(i){ if(!p2.ans){ p2Target.push(i); renderP2Chips(); } }
+  function p2MoveToSource(pos){ if(!p2.ans){ p2Target.splice(pos,1); renderP2Chips(); } }
+  function p2Play(){ speak(V[p2.i].ex, true, 'p2aud'); }
+  function p2Check(){ const s=p2; if(s.ans){ p2Next(); return; } if(p2Target.length===0) return; const userSent=p2Target.map(idx=>p2Chips[idx]).join(' ').toLowerCase(); const correctSent=norm(V[s.i].ex); s.att++; if(userSent===correctSent){ s.ans=true; s.cor++; s.stk++; s.res[s.i]='ok'; setFb('p2fb','✨ Chính xác!','ok'); showDet2(); document.getElementById('p2nxt').style.display='inline-block'; setTimeout(()=>speak(V[s.i].ex, true, 'p2aud'), 400); } else { s.stk=0; s.wrg++; s.fails[s.i]++; document.getElementById('p2target').classList.add('bad-shake'); setTimeout(()=>document.getElementById('p2target').classList.remove('bad-shake'),500); setFb('p2fb','Chưa đúng, nghe lại và sắp xếp lại! 🎧','bad'); if(s.att>=3) document.getElementById('p2hint').textContent='👀 Đáp án: '+V[s.i].ex; setTimeout(()=>p2Play(), 300); } renderDots('p2dots',s.att,s.ans); document.getElementById('p2cor').textContent=s.cor; document.getElementById('p2stk').textContent=s.stk; document.getElementById('p2wrg').textContent=s.wrg; }
+  function p2Hint(){ document.getElementById('p2hint').textContent='💡 Gợi ý: '+V[p2.i].ex; }
+  function p2Skip(){ p2.fails[p2.i]++; p2.res[p2.i]='skip'; p2Target=[]; const temp=[...p2Chips]; norm(V[p2.i].ex).split(' ').forEach(w=>{ const idx=temp.findIndex(c=>c&&c.toLowerCase()===w); if(idx!==-1){ p2Target.push(idx); temp[idx]=null; }}); renderP2Chips(); setFb('p2fb','Đã bỏ qua.',''); showDet2(); p2.ans=true; document.getElementById('p2nxt').style.display='inline-block'; setTimeout(()=>speak(V[p2.i].ex, true, 'p2aud'), 400); }
+  function showDet2(){ const v=V[p2.i]; document.getElementById('p2dw').textContent='✅ '+v.ex; document.getElementById('p2di').textContent=v.ep||''; document.getElementById('p2dt').textContent='📖 Dịch nghĩa: '+v.et+'\n💡 Trọng tâm: '+v.w+' ('+v.m+')'; document.getElementById('p2det').classList.add('show'); }
+  function p2Next(){ if(p2.i<N-1){ p2.i++; p2Update(); } else showModalScore(3,'🧩','Sắp Xếp Câu hoàn thành!',p2.cor,N,'Sang Nghe Chép ➔','Làm lại Sắp Xếp Câu 🔄'); }
+
+  // Phase 3
+  function p3Update(){ const s=p3, pct=Math.round(s.i/N*100); document.getElementById('p3prog').textContent=`Câu ${s.i+1} / ${N}`; document.getElementById('p3pct').textContent=pct+'%'; document.getElementById('p3fill').style.width=pct+'%'; document.getElementById('p3cor').textContent=s.cor; document.getElementById('p3stk').textContent=s.stk; document.getElementById('p3wrg').textContent=s.wrg; document.getElementById('p3inp').value=''; document.getElementById('p3inp').className='d-inp'; document.getElementById('p3diff').innerHTML=''; setFb('p3fb','',''); document.getElementById('p3det').classList.remove('show'); document.getElementById('p3hint').textContent=''; document.getElementById('p3nxt').style.display='none'; s.ans=false; s.att=0; renderDots('p3dots',0,false); document.getElementById('p3inp').focus(); setTimeout(()=>speak(V[s.i].ex, true, 'p3aud'), 500); }
+  function p3Play(){ speak(V[p3.i].ex, true, 'p3aud'); }
+  function p3Check(){ const s=p3; if(s.ans){ p3Next(); return; } const raw=document.getElementById('p3inp').value; if(!raw.trim()) return; const userNorm = normListening(raw), correctNorm = normListening(V[s.i].ex); s.att++; if(userNorm === correctNorm){ s.ans=true; s.cor++; s.stk++; s.res[s.i]='ok'; document.getElementById('p3inp').classList.add('ok'); setFb('p3fb','✨ Chính xác!','ok'); document.getElementById('p3diff').innerHTML=`<span class="dok">${esc(V[s.i].ex)}</span>`; showDet3(); document.getElementById('p3nxt').style.display='inline-block'; setTimeout(()=>speak(V[s.i].ex, true, 'p3aud'), 400); } else { s.stk=0; s.wrg++; s.fails[s.i]++; document.getElementById('p3inp').classList.add('bad'); setTimeout(()=>document.getElementById('p3inp').classList.remove('bad'),500); setFb('p3fb','Chưa đúng, nghe lại! 🎧 (Bỏ qua dấu câu, dấu gạch)','bad'); const uRawNorm = norm(raw), cRawNorm = norm(V[s.i].ex); let h=''; const uw=uRawNorm.split(' '), cw=cRawNorm.split(' '); for(let i=0;i<Math.max(uw.length,cw.length);i++){ if(!uw[i]) h+=`<span class="dmiss">[${esc(cw[i]||'')}]</span> `; else if(uw[i]===cw[i]) h+=`<span class="dok">${esc(uw[i])}</span> `; else h+=`<span class="derr">${esc(uw[i])}</span> `; } document.getElementById('p3diff').innerHTML=h.trim(); if(s.att>=3) document.getElementById('p3hint').textContent='👀 Đáp án: '+V[s.i].ex; const slowMode = s.att >= 2 ? 'slow' : speedMode; const savedMode = speedMode; speedMode = slowMode; setTimeout(()=>{ p3Play(); speedMode = savedMode; }, 300); } renderDots('p3dots',s.att,s.ans); document.getElementById('p3cor').textContent=s.cor; document.getElementById('p3stk').textContent=s.stk; document.getElementById('p3wrg').textContent=s.wrg; }
+  function p3Hint(){ document.getElementById('p3hint').textContent='💡 '+V[p3.i].ex.split(' ').map((w,i)=>i===0?w:w[0]+'___').join(' '); }
+  function p3Skip(){ p3.fails[p3.i]++; p3.res[p3.i]='skip'; document.getElementById('p3diff').innerHTML=`<span class="dok">${esc(V[p3.i].ex)}</span>`; setFb('p3fb','Đã bỏ qua.',''); showDet3(); p3.ans=true; document.getElementById('p3nxt').style.display='inline-block'; setTimeout(()=>speak(V[p3.i].ex, true, 'p3aud'), 400); }
+  function showDet3(){ const v=V[p3.i]; document.getElementById('p3dw').textContent=v.ex; document.getElementById('p3di').textContent=v.ep||''; document.getElementById('p3dt').textContent='→ '+v.et; document.getElementById('p3det').classList.add('show'); }
+  function p3Next(){ if(p3.i<N-1){ p3.i++; p3Update(); } else showModalScore(4,'🎉','Hoàn thành toàn bộ bài!',p3.cor,N,'Xem Tổng Kết 📊','Làm lại Nghe Chép 🔄'); }
+
+  // Phase 4
+  function renderSummary(){
+    document.getElementById('rcDate').textContent=new Date().toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
+    let p2First=0,p2Retry=0,p2Miss=0, p3First=0,p3Retry=0,p3Miss=0, problemItems=[];
+    V.forEach((v,i)=>{ const r2=p2.res[i],f2=p2.fails[i],r3=p3.res[i],f3=p3.fails[i]; if(r2==='ok'&&f2===0) p2First++; else if(r2==='ok') p2Retry++; else p2Miss++; if(r3==='ok'&&f3===0) p3First++; else if(r3==='ok') p3Retry++; else p3Miss++; if(f2>0||f3>0||r2!=='ok'||r3!=='ok') problemItems.push({v,i,r2,f2,r3,f3}); });
+    const vs=p2.cor, ss=p3.cor, tot=vs+ss, vp=Math.round(vs/N*100), sp=Math.round(ss/N*100), tp=Math.round(tot/(N*2)*100);
+    document.getElementById('rc-vs').textContent=vs+'/'+N; document.getElementById('rc-vp').textContent=vp+'%'; document.getElementById('rc-ss').textContent=ss+'/'+N; document.getElementById('rc-sp').textContent=sp+'%'; document.getElementById('rc-ts').textContent=tot+'/'+(N*2); document.getElementById('rc-tp').textContent=tp+'%';
+    setTimeout(()=>{ document.getElementById('rc-vbar').style.width=vp+'%'; document.getElementById('rc-sbar').style.width=sp+'%'; document.getElementById('rc-tbar').style.width=tp+'%'; },100);
+    const firstTot=p2First+p3First, firstRate=firstTot/(N*2), missTotal=p2Miss+p3Miss; const badge=document.getElementById('rc-badge'), descEl=document.getElementById('rc-badge-desc'); let autoTip='';
+    if(tp>=90){ badge.textContent='🌟 Xuất sắc'; badge.className='badge b-exc'; descEl.textContent=`Tuyệt vời! Em làm đúng ${tp}% và thành thạo ${Math.round(firstRate*100)}% ngay lần đầu.`; autoTip=`Rất xuất sắc! Em nắm vững từ vựng bài 3. Tiếp tục duy trì phong độ!`; }
+    else if(tp>=75){ badge.textContent='👏 Giỏi'; badge.className='badge b-gd'; descEl.textContent=`Kết quả tốt! Hãy ôn lại ${missTotal} từ còn yếu.`; autoTip=`Kết quả giỏi! Em cần ôn thêm phần nghe/sắp xếp câu cho ${missTotal} từ còn yếu.`; }
+    else if(tp>=60){ badge.textContent='👍 Khá'; badge.className='badge b-ok'; descEl.textContent=`Cố gắng tốt! Tập trung ôn lại ${problemItems.length} từ chưa vững.`; autoTip=`Khá tốt! Em cần luyện thêm. Xem lại thẻ từ bước 1.`; }
+    else if(tp>=45){ badge.textContent='✊ Trung bình'; badge.className='badge b-avg'; descEl.textContent=`Em cần ôn lại từ vựng bước 1 rồi thực hành lại.`; autoTip=`Cần cố gắng thêm! Hãy dành thời gian xem thẻ từ mỗi ngày.`; }
+    else { badge.textContent='💪 Cần cố gắng'; badge.className='badge b-try'; descEl.textContent=`Hãy xem lại thẻ từ thật kỹ trước khi làm bài.`; autoTip=`Cần luyện tập thêm! Xem lại thẻ từ, nghe đi nghe lại trước nhé.`; }
+    const weakerSkill=vp<sp-10?'Sắp Xếp Câu':sp<vp-10?'Nghe Chép':''; if(weakerSkill) autoTip+=` Kỹ năng ${weakerSkill} còn yếu hơn, cần luyện thêm.`; document.getElementById('rcComment').placeholder=autoTip;
+    document.getElementById('rc-ana').innerHTML=`<div class="ana-item"><div class="ana-num">${firstTot}<span>/${N*2}</span></div><div class="ana-lbl">🥇 Đúng ngay lần đầu</div></div><div class="ana-item"><div class="ana-num">${p2Retry+p3Retry}<span>/${N*2}</span></div><div class="ana-lbl">🔄 Đúng sau luyện tập</div></div><div class="ana-item"><div class="ana-num">${missTotal}<span>/${N*2}</span></div><div class="ana-lbl">📌 Chưa đúng lần nào</div></div><div class="ana-item"><div class="ana-num">${Math.round(firstRate*100)}<span>%</span></div><div class="ana-lbl">⚡ Thành thạo thực sự</div></div>`;
+    const hardItems=problemItems.filter(x=>x.f2+x.f3>0).sort((a,b)=>(b.f2+b.f3)-(a.f2+a.f3)).slice(0,6);
+    document.getElementById('rc-hard').innerHTML=hardItems.length ? `<div class="rc-hard-box">⚠️ <b>Từ khó nhất:</b> ${hardItems.map(x=>`<span class="hard-chip">${esc(x.v.w)}</span>`).join('')}</div>` : '';
+    const revEl=document.getElementById('rc-review-section');
+    if(problemItems.length===0){ revEl.innerHTML='<div class="rc-review-empty">🌟 Tuyệt vời! Tất cả từ đều trả lời đúng ngay lần đầu!</div>'; }
+    else { const shown=problemItems.slice(0,12),extra=problemItems.length-shown.length; const cards=shown.map(({v,i,r2,f2,r3,f3})=>{ const icon2=r2==='ok'?(f2===0?'✅':'⚡'):'✗'; const icon3=r3==='ok'?(f3===0?'✅':'⚡'):'✗'; const cls2=r2==='ok'?(f2===0?'rv-ok':'rv-retry'):'rv-miss'; const cls3=r3==='ok'?(f3===0?'rv-ok':'rv-retry'):'rv-miss'; return `<div class="review-card ${(r2!=='ok'||r3!=='ok')?'miss':''}"><span class="rv-idx">#${i+1}</span><span class="rv-word">${esc(v.w)}</span><span class="rv-ipa">${esc(v.ip)}</span><span class="rv-meaning">${esc(v.m)}</span><span class="rv-icons"><span class="${cls2}">${icon2}</span><span class="${cls3}">${icon3}</span></span></div>`; }).join(''); const extraNote=extra>0?`<div style="text-align:center;font-size:.72rem;color:#aaa;padding:4px 0;">...và ${extra} từ khác</div>`:''; revEl.innerHTML=`<div class="rc-review-title">📋 Từ cần ôn lại (${problemItems.length}/${N})</div><div class="rc-legend-inline"><span>✅ Đúng ngay</span><span>⚡ Sau luyện tập</span><span>✗ Chưa đúng</span></div><div class="rc-review-list">${cards}</div>${extraNote}`; }
+  }
+  async function captureReport(){
+    const btn=document.getElementById('shotBtn'); btn.disabled=true; btn.textContent='⏳ Đang tạo ảnh...';
+    try { const el=document.getElementById('report-card'); const canvas=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false, onclone:(doc)=>{ const nameInp=doc.getElementById('rcName'),nameOrig=document.getElementById('rcName'); if(nameInp&&nameOrig){ nameInp.style.color='#4f7942'; nameInp.setAttribute('value',nameOrig.value); } const ta=doc.getElementById('rcComment'),taOrig=document.getElementById('rcComment'); if(ta&&taOrig){ const div=doc.createElement('div'); div.style.cssText='font-size:.8rem;color:#444;line-height:1.6;padding:2px 0;white-space:pre-wrap;min-height:2em;'; div.textContent=taOrig.value||taOrig.placeholder||''; ta.parentNode.replaceChild(div,ta); } }}); canvas.toBlob(async (blob)=>{ if(!blob) throw new Error('Lỗi tạo ảnh'); const hsName=(document.getElementById('rcName').value||'hoc-sinh').replace(/\s+/g,'-'); const fileName=`bao-cao-${hsName}-lesson3.png`; try { await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); btn.textContent='✅ Đã sao chép! Mở Zalo → Dán (Ctrl+V) để gửi Thầy Hiếu 📲'; btn.disabled=false; } catch(e){ const url=URL.createObjectURL(blob); const link=document.createElement('a'); link.download=fileName; link.href=url; link.click(); URL.revokeObjectURL(url); btn.textContent='✅ Đã tải ảnh! Vào Zalo đính kèm file để gửi Thầy Hiếu 📎'; btn.disabled=false; } },'image/png'); } catch(e){ btn.textContent='❌ Lỗi, thử lại'; btn.disabled=false; console.error(e); }
+  }
+  function resetPhase(n){ if(n===2){ p2={i:0,ans:false,att:0,fails:Array(N).fill(0),res:Array(N).fill(null),cor:0,wrg:0,stk:0}; p2Update(); } if(n===3){ p3={i:0,ans:false,att:0,fails:Array(N).fill(0),res:Array(N).fill(null),cor:0,wrg:0,stk:0}; p3Update(); } }
+  function restartAll(){ p1i=0; p1Seen.clear(); p1Flip=false; p1Done=false; resetPhase(2); resetPhase(3); goPhase(1); }
+
+  document.getElementById('p3inp').addEventListener('keydown', e=>{ if(e.key==='Enter'){ if(p3.ans) p3Next(); else p3Check(); } });
+  document.addEventListener('keydown', e=>{ if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return; if(e.key===' '||e.key==='r'){ e.preventDefault(); if(curPhase===1){ if(p1Flip) playSentence(); else playWord(); } if(curPhase===2) p2Play(); if(curPhase===3) p3Play(); } if(e.key==='ArrowRight'&&curPhase===1) p1Nav(1); if(e.key==='ArrowLeft'&&curPhase===1) p1Nav(-1); if(e.key==='f'&&curPhase===1) toggleFlip(); });
+  p1Render();
+</script>
+</body>
+</html>

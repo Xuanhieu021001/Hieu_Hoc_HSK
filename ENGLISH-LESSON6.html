@@ -1,0 +1,1018 @@
+html = r"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 6 – Unit 6: Thì Hiện Tại Đơn – Phủ định</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --g: #9dc183; --dg: #4f7942; --sky: #d0f0f7; --pk: #ffb7c5;
+      --wd: #8b5a2b; --cr: rgba(255,255,255,.95); --sh: rgba(79,121,66,.12);
+      --card-radius: 22px; --ok: #2ecc71; --err: #e74c3c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      padding: 14px 10px 50px;
+      background: var(--sky);
+      background-image: linear-gradient(to bottom,rgba(255,255,255,.3),rgba(208,240,247,.5)),
+        url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1350&q=80');
+      background-size: cover; background-attachment: fixed;
+      display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+    }
+    .card {
+      background: var(--cr); border-radius: var(--card-radius);
+      box-shadow: 0 10px 40px var(--sh); border: 2.5px solid var(--g);
+      backdrop-filter: blur(12px); width: 100%; max-width: 680px;
+      overflow: hidden; margin-top: 8px;
+    }
+    .hdr { background: linear-gradient(135deg,var(--dg),#6aaa55); color:#fff; padding:15px 20px 11px; text-align:center; }
+    .hdr h1 { font-size:1.25rem; font-weight:700; margin-bottom:3px; letter-spacing:.3px; }
+    .hdr .sub { font-size:.75rem; opacity:.9; font-weight:500; }
+
+    .g-stats { display:flex; justify-content:center; gap:15px; padding:8px; background:rgba(255,255,255,.9); border-bottom:1px solid #eee; font-size:.8rem; font-weight:700; color:#555; }
+    .g-stats span { color:var(--dg); font-size:.9rem; }
+    .g-stats .r { color:var(--ok); }
+    .g-stats .w { color:var(--err); }
+
+    .stepper { display:flex; padding:10px 6px 8px; background:rgba(255,255,255,.8); border-bottom:2px solid rgba(157,193,131,.2); overflow-x:auto; scrollbar-width:none; }
+    .stepper::-webkit-scrollbar { display:none; }
+    .stp { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; transition:.2s; position:relative; min-width:65px; }
+    .stp::after { content:''; position:absolute; top:14px; left:50%; width:100%; height:2px; background:#e8e8e8; z-index:0; }
+    .stp:last-child::after { display:none; }
+    .stp-ic { width:30px; height:30px; border-radius:50%; background:#e8e8e8; display:flex; align-items:center; justify-content:center; font-size:.85rem; transition:.2s; z-index:1; position:relative; }
+    .stp-lb { font-size:.62rem; font-weight:700; color:#bbb; text-align:center; line-height:1.2; }
+    .stp.done .stp-ic { background:var(--g); }
+    .stp.done::after { background:var(--g); }
+    .stp.active .stp-ic { background:var(--dg); box-shadow:0 0 0 4px rgba(79,121,66,.2); }
+    .stp.done .stp-lb,.stp.active .stp-lb { color:var(--dg); }
+
+    .pnl { display:none; padding:16px 18px; animation:fadeIn .3s ease; }
+    .pnl.active { display:block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
+
+    /* PHASE 1: VOCAB */
+    .cat-row { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:15px; }
+    .cat-btn { border:1.5px solid var(--g); background:#fff; color:var(--dg); padding:6px 12px; border-radius:99px; cursor:pointer; font-size:.75rem; font-weight:700; transition:.2s; font-family:inherit; }
+    .cat-btn.on,.cat-btn:hover { background:var(--g); color:#fff; }
+
+    .flip-wrap { perspective:1000px; height:230px; cursor:pointer; max-width:320px; margin:0 auto 15px; }
+    .flip-inner { position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .5s ease; }
+    .flip-wrap.flipped .flip-inner { transform:rotateY(180deg); }
+    .fc-face { position:absolute; width:100%; height:100%; border-radius:18px; backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; box-shadow:0 6px 20px rgba(0,0,0,.06); }
+    .fc-front { background:linear-gradient(145deg,#fff,rgba(157,193,131,.1)); border:2px solid rgba(157,193,131,.4); }
+    .fc-back { background:linear-gradient(145deg,rgba(255,183,197,.15),rgba(157,193,131,.08)); border:2px solid rgba(255,183,197,.5); transform:rotateY(180deg); }
+    .fc-ic { font-size:2.8rem; margin-bottom:5px; }
+    .fc-word { font-size:2.2rem; font-weight:800; color:var(--dg); margin-bottom:2px; }
+    .fc-ipa { font-size:.9rem; font-style:italic; color:var(--wd); margin-bottom:8px; font-weight:600; }
+    .fc-tap { font-size:.68rem; color:#aaa; margin-top:5px; font-weight:600; }
+    .fc-meaning { font-size:1.4rem; font-weight:800; color:var(--dg); margin-bottom:8px; text-align:center; }
+    .fc-ex { font-size:.9rem; font-weight:700; color:#444; text-align:center; line-height:1.4; }
+
+    .p1-aud { display:flex; justify-content:center; gap:8px; margin-bottom:12px; }
+    .sml-btn { border:1.5px solid var(--g); background:#fff; color:var(--dg); padding:6px 14px; border-radius:99px; cursor:pointer; font-size:.75rem; font-weight:700; transition:.2s; font-family:inherit; }
+    .sml-btn:hover { background:var(--g); color:#fff; }
+    .sml-btn.pk { border-color:var(--pk); color:#c0607a; }
+    .sml-btn.pk:hover { background:var(--pk); color:#fff; }
+
+    .p1-nav { display:flex; justify-content:center; align-items:center; gap:15px; }
+    .nav-btn { width:40px; height:40px; border-radius:50%; border:2px solid var(--g); background:#fff; color:var(--dg); font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:.2s; }
+    .nav-btn:hover { background:var(--g); color:#fff; }
+    .p1-ctr { font-size:.85rem; font-weight:700; color:#777; min-width:60px; text-align:center; }
+
+    /* PHASE 2: DOESN'T/DON'T GAME */
+    .prog-wrap { margin-bottom:15px; }
+    .prog-lbl { display:flex; justify-content:space-between; font-size:.75rem; font-weight:700; color:#888; margin-bottom:5px; }
+    .prog-bar { height:8px; background:#eee; border-radius:99px; overflow:hidden; }
+    .prog-fill { height:100%; background:linear-gradient(90deg,var(--g),var(--dg)); border-radius:99px; transition:width .4s; }
+
+    .lgnd { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:15px; }
+    .lg-p { padding:4px 10px; border-radius:12px; font-size:.7rem; font-weight:700; border:1.5px solid; }
+    .lg-in { color:#2980b9; border-color:#3498db; background:#ebf5fb; }
+    .lg-on { color:#d35400; border-color:#e67e22; background:#fdf2e9; }
+
+    .p-disp { background:#fff; border-radius:18px; padding:25px 20px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,.05); border:2px solid rgba(157,193,131,.3); margin-bottom:15px; }
+    .p-typ { font-size:.7rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#999; margin-bottom:5px; }
+    .p-phr { font-size:1.15rem; font-weight:800; color:var(--dg); margin-bottom:5px; line-height:1.5; }
+    .p-exp { font-size:.85rem; color:#555; display:none; margin-top:15px; padding:10px; background:rgba(157,193,131,.1); border-radius:10px; font-weight:600; border-left:4px solid var(--dg); text-align:left; }
+
+    .p-chs { display:flex; gap:14px; justify-content:center; margin-bottom:15px; }
+    .pb { flex:1; max-width:150px; padding:14px 0; border-radius:14px; border:2.5px solid transparent; font-family:inherit; font-size:1rem; font-weight:800; cursor:pointer; transition:.2s; }
+    .pb.in { background:#ebf5fb; border-color:#3498db; color:#2980b9; }
+    .pb.on { background:#fdf2e9; border-color:#e67e22; color:#d35400; }
+    .pb:hover:not(:disabled) { filter:brightness(.95); transform:translateY(-2px); }
+    .pb.ok { background:var(--ok); border-color:var(--ok); color:#fff; transform:scale(1.05); }
+    .pb.err { background:var(--err); border-color:var(--err); color:#fff; }
+    .pb:disabled { cursor:default; }
+
+    .btn-nxt { display:none; width:100%; padding:12px; background:linear-gradient(135deg,var(--dg),#6aaa55); color:#fff; border:none; border-radius:14px; font-size:.95rem; font-weight:700; cursor:pointer; font-family:inherit; transition:.2s; }
+    .btn-nxt.show { display:block; animation:fadeIn .3s ease; }
+    .btn-nxt:hover { transform:translateY(-2px); box-shadow:0 4px 12px var(--sh); }
+
+    /* PHASE 3: DICTATION */
+    .yt-container {
+      position:relative; width:100%; border-radius:16px;
+      overflow:hidden; background:#000; margin-bottom:14px;
+      box-shadow:0 6px 24px rgba(0,0,0,.18); aspect-ratio:16/9;
+    }
+    .yt-container iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+    .yt-overlay { position:absolute; inset:0; z-index:2; pointer-events:none; }
+    .yt-logo-btn {
+      position:absolute; bottom:10px; right:10px; z-index:3;
+      display:flex; align-items:center; gap:5px;
+      background:rgba(0,0,0,.72); color:#fff;
+      padding:5px 10px; border-radius:6px;
+      font-size:.7rem; font-weight:700;
+      text-decoration:none; cursor:pointer; transition:background .2s;
+      pointer-events:auto;
+    }
+    .yt-logo-btn:hover { background:#ff0000; }
+    .yt-logo-btn svg { width:18px; height:13px; flex-shrink:0; }
+
+    .sent-card {
+      background:linear-gradient(135deg,rgba(79,121,66,.07),rgba(157,193,131,.05));
+      border:2px solid rgba(157,193,131,.35); border-radius:16px;
+      padding:14px 16px; margin-bottom:12px; text-align:center;
+    }
+    .sent-num { font-size:.65rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#aaa; margin-bottom:4px; }
+    .sent-ipa { font-size:.78rem; color:#888; font-style:italic; font-weight:600; display:none; }
+    .sent-vi  { font-size:.8rem; color:#777; font-weight:600; display:none; margin-top:4px; }
+    .sent-ans { font-size:1.05rem; font-weight:800; color:var(--dg); display:none; margin-top:6px; }
+
+    .yt-controls { display:flex; gap:8px; justify-content:center; margin-bottom:12px; flex-wrap:wrap; }
+    .yt-btn {
+      display:flex; align-items:center; gap:6px;
+      padding:9px 18px; border-radius:99px; border:2px solid var(--g);
+      background:#fff; color:var(--dg); font-family:inherit;
+      font-size:.82rem; font-weight:700; cursor:pointer; transition:.2s;
+      min-height:44px;
+    }
+    .yt-btn:hover:not(:disabled) { background:var(--g); color:#fff; }
+    .yt-btn:disabled { opacity:.4; cursor:default; }
+    .yt-btn.primary {
+      background:linear-gradient(135deg,var(--dg),#6aaa55);
+      color:#fff; border-color:transparent;
+      box-shadow:0 4px 14px rgba(79,121,66,.3);
+    }
+    .yt-btn.primary:hover:not(:disabled) { filter:brightness(1.08); }
+    .yt-btn.playing {
+      background:var(--pk); border-color:var(--pk); color:#fff;
+      animation:pulse-play .9s ease infinite alternate;
+    }
+    @keyframes pulse-play {
+      from { box-shadow:0 0 0 0 rgba(255,183,197,.4); }
+      to   { box-shadow:0 0 0 8px rgba(255,183,197,0); }
+    }
+
+    .yt-status { text-align:center; font-size:.75rem; font-weight:700; color:#aaa; margin-bottom:12px; min-height:18px; transition:color .2s; }
+    .yt-status.playing { color:var(--dg); }
+    .yt-status.paused  { color:#e67e22; }
+
+    .word-slots {
+      display:flex; flex-wrap:wrap; gap:8px 10px;
+      justify-content:center; align-items:flex-end;
+      min-height:40px; margin-bottom:10px; padding:4px 0;
+    }
+    .ws { display:flex; flex-direction:column; align-items:center; gap:3px; min-width:28px; }
+    .ws-letters { font-size:.95rem; font-weight:800; letter-spacing:.5px; min-width:20px; text-align:center; min-height:22px; line-height:1; padding:0 2px; transition:color .15s; }
+    .ws-letters.neutral { color:#bbb; }
+    .ws-letters.correct { color:var(--ok); }
+    .ws-letters.wrong   { color:var(--err); }
+    .ws-line { height:3px; width:100%; min-width:28px; border-radius:2px; background:#ddd; transition:background .15s; }
+    .ws-line.neutral { background:#ddd; }
+    .ws-line.correct { background:var(--ok); }
+    .ws-line.wrong   { background:var(--err); }
+
+    .inp-wrap { position:relative; margin-bottom:10px; }
+    .d-inp { width:100%; padding:14px 54px 14px 16px; border:2.5px solid #ddd; border-radius:14px; font-size:1rem; font-weight:600; font-family:inherit; outline:none; transition:.25s; text-align:center; }
+    .d-inp:focus { border-color:var(--g); }
+    .d-inp.dok  { border-color:var(--ok); background:rgba(46,204,113,.05); }
+    .d-inp.derr { border-color:var(--err); background:rgba(231,76,60,.05); }
+    .enter-btn { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--g); border:none; color:#fff; font-size:18px; font-weight:bold; cursor:pointer; transition:.2s; touch-action:manipulation; }
+    .enter-btn:active { background:var(--dg); transform:translateY(-50%) scale(.93); }
+
+    .fb-msg { font-size:.9rem; font-weight:700; text-align:center; min-height:20px; margin:5px 0 10px; }
+    .fb-msg.ok  { color:var(--ok); }
+    .fb-msg.err { color:var(--err); }
+
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px; }
+    .action-btn { border:2px solid var(--g); background:#fff; color:var(--dg); padding:10px 20px; border-radius:20px; cursor:pointer; font-weight:700; font-size:.85rem; font-family:inherit; transition:.2s; min-height:44px; touch-action:manipulation; }
+    .action-btn:hover { background:var(--g); color:#fff; }
+    .action-btn.sk { border-color:#ddd; color:#aaa; }
+    .action-btn.sk:hover { border-color:#bbb; color:#888; background:#f8f8f8; }
+
+    /* PHASE 4: PRACTICE */
+    .q-wrap { display:flex; flex-direction:column; gap:12px; }
+    .qc { background:#fff; border-radius:16px; padding:16px; box-shadow:0 4px 12px rgba(0,0,0,.04); border:2px solid rgba(157,193,131,.2); }
+    .qc-n { font-size:.7rem; font-weight:800; color:#aaa; text-transform:uppercase; margin-bottom:6px; }
+    .qc-t { font-size:1rem; font-weight:700; color:#333; margin-bottom:12px; line-height:1.5; }
+    .qc-blk { display:inline-block; width:80px; border-bottom:3px solid #ccc; text-align:center; font-weight:800; color:transparent; margin:0 4px; }
+    .qc-blk.filled { color:var(--ok); border-color:var(--ok); }
+    .qc-opts { display:flex; flex-direction:column; gap:8px; }
+    .qo { padding:10px 14px; border-radius:12px; border:2px solid #eee; background:#fafafa; font-family:inherit; font-size:.9rem; font-weight:700; color:#444; cursor:pointer; text-align:left; transition:.2s; min-height:44px; }
+    .qo:hover:not(:disabled) { border-color:var(--g); background:#fff; transform:translateX(3px); }
+    .qo.ok  { background:rgba(46,204,113,.1); border-color:var(--ok); color:var(--ok); }
+    .qo.err { background:rgba(231,76,60,.1); border-color:var(--err); color:var(--err); }
+    .qo:disabled { cursor:default; }
+    .qc-exp { display:none; margin-top:10px; padding:8px 12px; border-radius:10px; background:#fdf2e9; font-size:.8rem; color:#d35400; font-weight:700; border-left:3px solid #e67e22; }
+
+    /* PHASE 5: SUMMARY */
+    .sum-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:15px; }
+    .sum-c { background:rgba(157,193,131,.08); border:2px solid rgba(157,193,131,.3); border-radius:16px; padding:16px 10px; text-align:center; }
+    .sc-ic { font-size:1.8rem; margin-bottom:5px; }
+    .sc-n { font-size:1.5rem; font-weight:800; color:var(--dg); }
+    .sc-l { font-size:.75rem; color:#777; font-weight:600; margin-top:2px; }
+
+    .sum-box { background:linear-gradient(135deg,rgba(255,183,197,.2),rgba(157,193,131,.15)); border:2px solid var(--pk); border-radius:20px; padding:20px; text-align:center; margin-bottom:15px; }
+    .sb-pts { font-size:3rem; font-weight:800; color:#c0607a; line-height:1; margin-bottom:5px; }
+    .sb-lbl { font-size:.85rem; font-weight:700; color:#555; }
+
+    .restart-btn { width:100%; padding:14px; border:2px solid var(--g); background:#fff; color:var(--dg); border-radius:16px; font-size:1rem; font-weight:800; cursor:pointer; font-family:inherit; transition:.2s; margin-top:10px; }
+    .restart-btn:hover { background:var(--g); color:#fff; }
+
+    .shot-btn { width:100%; padding:14px; border:2.5px solid var(--dg); background:linear-gradient(135deg,var(--dg),#6aaa55); color:#fff; border-radius:16px; font-size:1rem; font-weight:800; cursor:pointer; font-family:inherit; transition:.2s; margin-top:10px; display:flex; align-items:center; justify-content:center; gap:8px; touch-action:manipulation; }
+    .shot-btn:hover { filter:brightness(1.08); transform:translateY(-1px); box-shadow:0 6px 18px rgba(79,121,66,.35); }
+    .shot-btn:active { transform:translateY(0); }
+    .shot-btn.loading { opacity:.7; cursor:default; pointer-events:none; }
+
+    .shot-tip { display:none; margin-top:10px; padding:10px 14px; background:rgba(46,204,113,.08); border:1.5px solid rgba(46,204,113,.3); border-radius:12px; font-size:.78rem; font-weight:700; color:#2e7d5a; text-align:center; line-height:1.6; animation:fadeIn .3s ease; }
+    .shot-tip.show { display:block; }
+
+    /* Effects */
+    .fbo { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0); font-size:64px; z-index:999; pointer-events:none; transition:transform .25s,opacity .25s; opacity:0; }
+    .fbo.show { transform:translate(-50%,-50%) scale(1.1); opacity:1; }
+    .fbo.out  { transform:translate(-50%,-50%) scale(1.8); opacity:0; }
+    @keyframes cf { 0%{transform:translateY(-20px) rotate(0);opacity:1;} 100%{transform:translateY(105vh) rotate(720deg);opacity:0;} }
+    .cpc { position:fixed; pointer-events:none; border-radius:50%; animation:cf linear forwards; z-index:998; }
+
+    @media(max-width:480px){
+      .card{border-radius:16px;} .hdr h1{font-size:1.1rem;} .pnl{padding:12px;}
+      .cat-btn{padding:5px 10px;font-size:.7rem;} .fc-word{font-size:1.8rem;}
+      .fc-meaning{font-size:1.2rem;} .p-phr{font-size:1rem;}
+      .d-inp{font-size:.95rem;} .qo{font-size:.85rem;} .sb-pts{font-size:2.5rem;}
+      .yt-btn{font-size:.78rem; padding:10px 14px;}
+      .ws-letters{font-size:.82rem;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="main-card">
+  <div class="hdr">
+    <h1>🌿 Khu Vườn Của Hiếu</h1>
+    <div class="sub">Unit 6: Thì Hiện Tại Đơn – Phủ định (don't / doesn't)</div>
+  </div>
+
+  <div class="g-stats">
+    <div>⭐ <span id="gs-s">0</span></div>
+    <div>✅ <span id="gs-r" class="r">0</span></div>
+    <div>❌ <span id="gs-w" class="w">0</span></div>
+  </div>
+
+  <div class="stepper">
+    <div class="stp active" id="stp1" onclick="goPhase(1)"><div class="stp-ic">📚</div><div class="stp-lb">Từ Vựng</div></div>
+    <div class="stp" id="stp2" onclick="goPhase(2)"><div class="stp-ic">🎯</div><div class="stp-lb">Don't/<br>Doesn't</div></div>
+    <div class="stp" id="stp3" onclick="goPhase(3)"><div class="stp-ic">🎧</div><div class="stp-lb">Nghe Chép</div></div>
+    <div class="stp" id="stp4" onclick="goPhase(4)"><div class="stp-ic">✏️</div><div class="stp-lb">Luyện Tập</div></div>
+    <div class="stp" id="stp5" onclick="goPhase(5)"><div class="stp-ic">📊</div><div class="stp-lb">Tổng Kết</div></div>
+  </div>
+
+  <!-- PHASE 1: VOCAB -->
+  <div class="pnl active" id="pnl1">
+    <div class="cat-row">
+      <button class="cat-btn on" onclick="loadCat('v1',this)">🏃 Động từ</button>
+      <button class="cat-btn" onclick="loadCat('n1',this)">📦 Danh từ</button>
+    </div>
+    <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" id="v-prog" style="width:0%"></div></div></div>
+    <div class="flip-wrap" id="v-flip" onclick="flipCard()">
+      <div class="flip-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-ic" id="v-ic">🏢</div>
+          <div class="fc-word" id="v-w">work</div>
+          <div class="fc-ipa" id="v-ip">/wɜːk/</div>
+          <div class="fc-tap">👆 Nhấn để lật · Nghe bên dưới</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-meaning" id="v-vi">làm việc</div>
+          <div class="fc-ex" id="v-ex">He doesn't work on Sunday.</div>
+        </div>
+      </div>
+    </div>
+    <div class="p1-aud">
+      <button class="sml-btn" onclick="playW()">🔊 Nghe từ</button>
+      <button class="sml-btn pk" onclick="playE()">🔊 Nghe câu</button>
+    </div>
+    <div class="p1-nav">
+      <button class="nav-btn" onclick="prevV()">◀</button>
+      <div class="p1-ctr" id="v-ctr">1 / 10</div>
+      <button class="nav-btn" onclick="nextV()">▶</button>
+    </div>
+  </div>
+
+  <!-- PHASE 2: DON'T / DOESN'T GAME -->
+  <div class="pnl" id="pnl2">
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span id="p-ctr">Câu 0 / 0</span><span id="p-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="p-prog" style="width:0%"></div></div>
+    </div>
+    <div class="lgnd">
+      <span class="lg-p lg-in">don't → I / You / We / They</span>
+      <span class="lg-p lg-on">doesn't → He / She / It / tên riêng</span>
+    </div>
+    <div class="p-disp">
+      <div class="p-typ" id="p-typ">📝 Chọn phủ định đúng</div>
+      <div class="p-phr" id="p-phr">He _____ work on Sunday.</div>
+      <div class="p-exp" id="p-exp">Giải thích</div>
+    </div>
+    <div class="p-chs">
+      <button class="pb in" id="pb-in" onclick="chkP('dont')" style="font-size:1rem;">don't</button>
+      <button class="pb on" id="pb-on" onclick="chkP('doesnt')" style="font-size:1rem;">doesn't</button>
+    </div>
+    <button class="btn-nxt" id="p-nxt" onclick="nxtP()">Tiếp tục ➔</button>
+  </div>
+
+  <!-- PHASE 3: DICTATION -->
+  <div class="pnl" id="pnl3">
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span id="d-ctr">Câu 1 / 20</span><span id="d-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="d-prog" style="width:0%"></div></div>
+    </div>
+
+    <div class="yt-container">
+      <iframe id="yt-iframe"
+        src="https://www.youtube.com/embed/QL57VlZtZAk?enablejsapi=1&controls=0&disablekb=1&modestbranding=1&rel=0&playsinline=1&fs=0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+      <div class="yt-overlay"></div>
+      <a class="yt-logo-btn" href="https://youtu.be/QL57VlZtZAk?si=cxk2tdun-TRog_GD" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23.495 2.656a3.016 3.016 0 00-2.122-2.135C19.505 0 12 0 12 0S4.495 0 2.627.521A3.016 3.016 0 00.505 2.656 31.65 31.65 0 000 8.5a31.65 31.65 0 00.505 5.844 3.016 3.016 0 002.122 2.135C4.495 17 12 17 12 17s7.505 0 9.373-.521a3.016 3.016 0 002.122-2.135A31.65 31.65 0 0024 8.5a31.65 31.65 0 00-.505-5.844z" fill="#FF0000"/>
+          <path d="M9.545 12.077L15.818 8.5 9.545 4.923v7.154z" fill="#fff"/>
+        </svg>
+        Xem trên YouTube
+      </a>
+    </div>
+
+    <div class="sent-card">
+      <div class="sent-num" id="d-sent-num">Câu 1 / 20</div>
+      <div class="sent-ipa" id="d-sent-ipa"></div>
+      <div class="sent-vi"  id="d-sent-vi"></div>
+      <div class="sent-ans" id="d-sent-ans"></div>
+    </div>
+
+    <div class="yt-controls">
+      <button class="yt-btn primary" id="d-play-btn" onclick="ytPlayCurrent()">▶ Phát câu này</button>
+      <button class="yt-btn" id="d-replay-btn" onclick="ytReplayCurrent()" disabled>🔁 Nghe lại</button>
+    </div>
+    <div class="yt-status" id="yt-status">Nhấn ▶ để nghe câu đầu tiên</div>
+
+    <div class="word-slots" id="word-slots"></div>
+
+    <div class="inp-wrap">
+      <input type="text" class="d-inp" id="d-inp"
+        placeholder="Nghe và gõ lại câu tiếng Anh..."
+        autocomplete="off" autocorrect="off" autocapitalize="off"
+        spellcheck="false" inputmode="text">
+      <button class="enter-btn" id="d-ent" type="button" onclick="chkD()">↵</button>
+    </div>
+
+    <div class="fb-msg" id="d-fb"></div>
+
+    <div class="btn-row">
+      <button class="action-btn" type="button" onclick="chkD()">✔ Kiểm tra</button>
+      <button class="action-btn sk" type="button" onclick="skipD()">⏭ Bỏ qua</button>
+    </div>
+    <button class="btn-nxt" id="d-nxt" type="button" onclick="nxtD()">Tiếp tục ➔</button>
+  </div>
+
+  <!-- PHASE 4: PRACTICE -->
+  <div class="pnl" id="pnl4">
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span id="q-ctr">Tiến độ</span><span id="q-pct">0 / 0</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="q-prog" style="width:0%"></div></div>
+    </div>
+    <div class="q-wrap" id="q-wrap"></div>
+    <button class="btn-nxt" id="q-nxt" style="margin-top:15px;" onclick="goPhase(5)">Xem Tổng Kết ➔</button>
+  </div>
+
+  <!-- PHASE 5: SUMMARY -->
+  <div class="pnl" id="pnl5">
+    <div id="sum-capture">
+      <div class="sum-box">
+        <div class="sb-pts" id="su-pts">0</div>
+        <div class="sb-lbl">Tổng điểm Tích lũy – Unit 6: Thì Hiện Tại Đơn – Phủ định</div>
+      </div>
+      <div class="sum-grid">
+        <div class="sum-c"><div class="sc-ic">🎯</div><div class="sc-n" id="su-p">0/12</div><div class="sc-l">Don't / Doesn't</div></div>
+        <div class="sum-c"><div class="sc-ic">🎧</div><div class="sc-n" id="su-d">0/20</div><div class="sc-l">Nghe Chép</div></div>
+        <div class="sum-c"><div class="sc-ic">✏️</div><div class="sc-n" id="su-q">0/10</div><div class="sc-l">Luyện Tập</div></div>
+        <div class="sum-c"><div class="sc-ic">🌟</div><div class="sc-n" id="su-a">0%</div><div class="sc-l">Độ chính xác</div></div>
+      </div>
+    </div>
+    <button class="shot-btn" id="shot-btn" type="button" onclick="doScreenshot()">
+      📸 Chụp kết quả gửi giáo viên
+    </button>
+    <div class="shot-tip" id="shot-tip">
+      ✅ Đã lưu ảnh vào bộ nhớ!<br>
+      Mở Zalo → chọn cuộc trò chuyện với giáo viên → nhấn <strong>📎 Đính kèm</strong> → chọn ảnh vừa lưu → gửi 🚀
+    </div>
+    <button class="restart-btn" onclick="resetAll()">🔄 Học lại từ đầu</button>
+  </div>
+
+</div>
+<div class="fbo" id="fbo"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+var VD = {
+  v1: [
+    {w:'work',    ph:'/wɜːk/',        vi:'làm việc',     ex:"He doesn't work on Sunday.",              ic:'🏢'},
+    {w:'swim',    ph:'/swɪm/',        vi:'bơi lội',      ex:"They don't swim at the weekend.",          ic:'🏊'},
+    {w:'drive',   ph:'/draɪv/',       vi:'lái xe',       ex:"They don't drive to work.",                ic:'🚗'},
+    {w:'share',   ph:'/ʃeə(r)/',      vi:'dùng chung',   ex:"He doesn't share the room.",               ic:'🤝'},
+    {w:'phone',   ph:'/fəʊn/',        vi:'gọi điện',     ex:"She doesn't phone me at night.",            ic:'📱'},
+    {w:'get up',  ph:'/ɡet ʌp/',      vi:'thức dậy',     ex:"My son doesn't get up early.",             ic:'⏰'},
+    {w:'teach',   ph:'/tiːtʃ/',       vi:'dạy học',      ex:"Linda doesn't teach English.",              ic:'👨‍🏫'},
+    {w:'jog',     ph:'/dʒɒɡ/',        vi:'chạy bộ',      ex:"They don't jog in the morning.",           ic:'🏃'},
+    {w:'buy',     ph:'/baɪ/',         vi:'mua',          ex:"His daughter doesn't buy food here.",       ic:'🛒'},
+    {w:'water',   ph:'/ˈwɔːtə(r)/',   vi:'tưới nước',    ex:"My father doesn't water the plants.",      ic:'💧'}
+  ],
+  n1: [
+    {w:'meat',      ph:'/miːt/',              vi:'thịt',             ex:"I don't eat meat.",                         ic:'🥩'},
+    {w:'plant',     ph:'/plɑːnt/',            vi:'cây trồng',        ex:"These plants don't get water.",             ic:'🌱'},
+    {w:'weekend',   ph:'/ˌwiːkˈend/',         vi:'cuối tuần',        ex:"We don't work at the weekend.",             ic:'📅'},
+    {w:'flat',      ph:'/flæt/',              vi:'căn hộ',           ex:"He doesn't live in a flat.",                ic:'🏢'},
+    {w:'café',      ph:'/ˈkæfeɪ/',            vi:'quán cà phê',      ex:"His daughter doesn't work at the café.",    ic:'☕'},
+    {w:'free time', ph:'/friː taɪm/',         vi:'thời gian rảnh',   ex:"She doesn't have much free time.",          ic:'⏱️'},
+    {w:'ice cream', ph:'/ˈaɪs kriːm/',        vi:'kem',              ex:"I don't eat ice cream at night.",           ic:'🍦'},
+    {w:'gym',       ph:'/dʒɪm/',              vi:'phòng tập',        ex:"They don't go to the gym.",                 ic:'💪'},
+    {w:'food',      ph:'/fuːd/',              vi:'đồ ăn',            ex:"He doesn't buy food here.",                 ic:'🍽️'},
+    {w:'hospital',  ph:'/ˈhɒspɪtl/',         vi:'bệnh viện',        ex:"Linda doesn't work at the hospital.",       ic:'🏥'}
+  ]
+};
+
+var PREPS = [
+  {p:"He _____ work at the weekend.",          a:'doesnt', t:'📝 Chủ ngữ: He',            e:"He (ngôi 3 số ít) → doesn't + nguyên mẫu: doesn't work"},
+  {p:"They _____ drive to work.",              a:'dont',   t:'📝 Chủ ngữ: They',           e:"They (số nhiều) → don't + nguyên mẫu: don't drive"},
+  {p:"She _____ phone me.",                    a:'doesnt', t:'📝 Chủ ngữ: She',             e:"She (ngôi 3 số ít) → doesn't + nguyên mẫu: doesn't phone"},
+  {p:"I _____ eat meat.",                      a:'dont',   t:'📝 Chủ ngữ: I',              e:"I → don't + nguyên mẫu: don't eat"},
+  {p:"He _____ share the flat.",               a:'doesnt', t:'📝 Chủ ngữ: He',             e:"He (ngôi 3 số ít) → doesn't + nguyên mẫu: doesn't share"},
+  {p:"My son _____ get up early.",             a:'doesnt', t:'📝 Chủ ngữ: My son',         e:"My son = He (ngôi 3 số ít) → doesn't get up"},
+  {p:"Linda _____ teach English at school.",   a:'doesnt', t:'📝 Chủ ngữ: Linda',          e:"Linda = She (ngôi 3 số ít) → doesn't teach"},
+  {p:"They _____ jog in the morning.",         a:'dont',   t:'📝 Chủ ngữ: They',           e:"They (số nhiều) → don't + nguyên mẫu: don't jog"},
+  {p:"His daughter _____ buy food.",           a:'doesnt', t:'📝 Chủ ngữ: His daughter',   e:"His daughter = She (ngôi 3 số ít) → doesn't buy"},
+  {p:"We _____ work at the weekend.",          a:'dont',   t:'📝 Chủ ngữ: We',             e:"We (số nhiều) → don't + nguyên mẫu: don't work"},
+  {p:"These plants _____ get water.",          a:'dont',   t:'📝 Chủ ngữ: These plants',   e:"These plants (số nhiều) → don't get"},
+  {p:"They _____ go to the gym.",              a:'dont',   t:'📝 Chủ ngữ: They',           e:"They (số nhiều) → don't + nguyên mẫu: don't go"}
+];
+
+var DICTS = [
+  {en:"He doesn't work at the weekend.",                  ipa:"/hiː ˈdʌznt wɜːk æt ðə ˈwiːkend/",              vi:"Anh ấy không làm việc vào cuối tuần.",               start:0,   end:2.8},
+  {en:"They don't drive to work.",                        ipa:"/ðeɪ dəʊnt draɪv tə wɜːk/",                     vi:"Họ không lái xe đi làm.",                            start:3,   end:5.8},
+  {en:"She doesn't phone me in her free time.",           ipa:"/ʃiː ˈdʌznt fəʊn miː ɪn hɜː friː taɪm/",       vi:"Cô ấy không gọi điện cho tôi vào thời gian rảnh.",   start:6,   end:9.5},
+  {en:"John doesn't like swimming.",                      ipa:"/dʒɒn ˈdʌznt laɪk ˈswɪmɪŋ/",                   vi:"John không thích bơi lội.",                          start:9,   end:12.5},
+  {en:"He doesn't share the flat with his brother.",      ipa:"/hiː ˈdʌznt ʃeə ðə flæt wɪð hɪz ˈbrʌðə/",     vi:"Anh ấy không ở chung căn hộ với anh trai.",         start:12,  end:15.5},
+  {en:"My son doesn't get up at 6:30.",                   ipa:"/maɪ sʌn ˈdʌznt ɡet ʌp æt sɪks ˈθɜːti/",      vi:"Con trai tôi không dậy lúc 6 giờ 30.",              start:15,  end:18.5},
+  {en:"Linda doesn't teach English at school.",           ipa:"/ˈlɪndə ˈdʌznt tiːtʃ ˈɪŋɡlɪʃ æt skuːl/",      vi:"Linda không dạy tiếng Anh ở trường.",               start:18,  end:21.5},
+  {en:"They don't jog in the morning.",                   ipa:"/ðeɪ dəʊnt dʒɒɡ ɪn ðə ˈmɔːnɪŋ/",              vi:"Họ không chạy bộ buổi sáng.",                       start:21,  end:24.5},
+  {en:"His daughter doesn't buy food at the supermarket.",ipa:"/hɪz ˈdɔːtə ˈdʌznt baɪ fuːd æt ðə ˈsuːpəmɑːkɪt/",vi:"Con gái anh ấy không mua đồ ăn ở siêu thị.",    start:24,  end:28.5},
+  {en:"My father doesn't water the plants.",              ipa:"/maɪ ˈfɑːðə ˈdʌznt ˈwɔːtə ðə plɑːnts/",       vi:"Bố tôi không tưới cây.",                            start:28,  end:32.5},
+  {en:"I don't eat meat.",                                ipa:"/aɪ dəʊnt iːt miːt/",                           vi:"Tôi không ăn thịt.",                                start:32,  end:34.5},
+  {en:"These plants don't get water.",                    ipa:"/ðiːz plɑːnts dəʊnt ɡet ˈwɔːtə/",             vi:"Những cây này không được tưới nước.",                start:34,  end:37.5},
+  {en:"We don't work at the weekend.",                    ipa:"/wiː dəʊnt wɜːk æt ðə ˈwiːkend/",              vi:"Chúng tôi không làm việc vào cuối tuần.",           start:37,  end:40.5},
+  {en:"He doesn't live in a flat.",                       ipa:"/hiː ˈdʌznt lɪv ɪn ə flæt/",                   vi:"Anh ấy không sống ở căn hộ.",                       start:40,  end:44.5},
+  {en:"His daughter doesn't work at that cafe.",          ipa:"/hɪz ˈdɔːtə ˈdʌznt wɜːk æt ðæt ˈkæfeɪ/",     vi:"Con gái anh ấy không làm ở quán đó.",               start:44,  end:48.5},
+  {en:"He doesn't buy food here.",                        ipa:"/hiː ˈdʌznt baɪ fuːd hɪə/",                    vi:"Anh ấy không mua đồ ăn ở đây.",                     start:48,  end:51.5},
+  {en:"Linda doesn't work at the hospital.",              ipa:"/ˈlɪndə ˈdʌznt wɜːk æt ðə ˈhɒspɪtl/",         vi:"Linda không làm việc ở bệnh viện.",                 start:51,  end:55.5},
+  {en:"She doesn't have much free time.",                 ipa:"/ʃiː ˈdʌznt hæv mʌtʃ friː taɪm/",             vi:"Cô ấy không có nhiều thời gian rảnh.",              start:55,  end:58.5},
+  {en:"I don't eat ice cream at night.",                  ipa:"/aɪ dəʊnt iːt ˈaɪs kriːm æt naɪt/",           vi:"Tôi không ăn kem vào buổi tối.",                    start:58,  end:62.5},
+  {en:"They don't go to the gym.",                        ipa:"/ðeɪ dəʊnt ɡəʊ tə ðə dʒɪm/",                  vi:"Họ không đi tập gym.",                              start:62,  end:66.5}
+];
+
+var QS = [
+  {q:"He ______ work at the weekend.",          opts:["A. don't","B. doesn't"],   a:1, e:"He (ngôi 3 số ít) → doesn't + nguyên mẫu (work)."},
+  {q:"They ______ drive to work.",              opts:["A. don't","B. doesn't"],   a:0, e:"They (số nhiều) → don't + nguyên mẫu (drive)."},
+  {q:"I ______ eat meat.",                      opts:["A. don't","B. doesn't"],   a:0, e:"I → don't + nguyên mẫu (eat)."},
+  {q:"She ______ phone me in her free time.",   opts:["A. don't","B. doesn't"],   a:1, e:"She (ngôi 3 số ít) → doesn't + nguyên mẫu (phone)."},
+  {q:"We ______ work at the weekend.",          opts:["A. don't","B. doesn't"],   a:0, e:"We (số nhiều) → don't + nguyên mẫu (work)."},
+  {q:"Linda ______ teach English at school.",   opts:["A. don't","B. doesn't"],   a:1, e:"Linda = She (ngôi 3 số ít) → doesn't + nguyên mẫu (teach)."},
+  {q:"My son ______ get up at 6:30.",           opts:["A. don't","B. doesn't"],   a:1, e:"My son = He (ngôi 3 số ít) → doesn't + nguyên mẫu (get up)."},
+  {q:"These plants ______ get water.",          opts:["A. don't","B. doesn't"],   a:0, e:"These plants (số nhiều) → don't + nguyên mẫu (get)."},
+  {q:"His daughter ______ buy food here.",      opts:["A. don't","B. doesn't"],   a:1, e:"His daughter = She (ngôi 3 số ít) → doesn't + nguyên mẫu (buy)."},
+  {q:"They ______ go to the gym.",              opts:["A. don't","B. doesn't"],   a:0, e:"They (số nhiều) → don't + nguyên mẫu (go)."}
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var gS=0,gR=0,gW=0,curPh=1;
+var vC='v1',vI=0,vF=false;
+var pL=[],pI=0,pC=0;
+var dI=0,dC=0,dAns=false;
+var qA=[],qC=0;
+
+/* ============================================================
+   YOUTUBE PLAYER
+   ============================================================ */
+var ytPlayer=null, ytReady=false, pollTimer=null;
+
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player('yt-iframe', {
+    events: {
+      onReady: function() {
+        ytReady = true;
+        try { ytPlayer.mute(); } catch(e) {}
+      },
+      onStateChange: function(ev) { onYTStateChange(ev.data); }
+    }
+  });
+}
+
+function onYTStateChange(state) {
+  if (state === 1) {
+    try { ytPlayer.unMute(); } catch(e) {}
+    startPollTimer();
+    setYtStatus('playing','▶ Đang phát…');
+    var btn=document.getElementById('d-play-btn');
+    btn.classList.add('playing'); btn.textContent='⏸ Đang phát…';
+  } else {
+    stopPollTimer();
+    if (state===2 || state===0) {
+      setYtStatus('paused','⏸ Đã dừng – hãy gõ câu bạn vừa nghe');
+      var btn=document.getElementById('d-play-btn');
+      btn.classList.remove('playing'); btn.textContent='▶ Phát câu này';
+    }
+  }
+}
+
+function startPollTimer() {
+  stopPollTimer();
+  pollTimer = setInterval(function() {
+    if (!ytPlayer||!ytReady) return;
+    try {
+      if (ytPlayer.getCurrentTime() >= DICTS[dI].end) {
+        ytPlayer.pauseVideo();
+        stopPollTimer();
+      }
+    } catch(e) { stopPollTimer(); }
+  }, 100);
+}
+
+function stopPollTimer() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer=null; }
+}
+
+function setYtStatus(cls,msg) {
+  var el=document.getElementById('yt-status');
+  el.className='yt-status'+(cls?' '+cls:'');
+  el.textContent=msg;
+}
+
+function ytPlayCurrent() {
+  if (!ytReady) { setYtStatus('','Đang tải player YouTube…'); return; }
+  if (dAns) return;
+  try {
+    ytPlayer.seekTo(DICTS[dI].start, true);
+    ytPlayer.playVideo();
+    document.getElementById('d-replay-btn').disabled=false;
+  } catch(e) { setYtStatus('','Lỗi phát – thử lại'); }
+}
+
+function ytReplayCurrent() {
+  if (!ytReady||dAns) return;
+  try {
+    ytPlayer.seekTo(DICTS[dI].start, true);
+    ytPlayer.playVideo();
+  } catch(e) {}
+}
+
+/* ============================================================
+   WORD SLOTS
+   ============================================================ */
+function buildSlots() {
+  var container=document.getElementById('word-slots');
+  container.innerHTML='';
+  var words=DICTS[dI].en.replace(/[.,!?;:]/g,'').split(' ');
+  words.forEach(function(w,i) {
+    var div=document.createElement('div');
+    div.className='ws'; div.id='ws-'+i;
+    var lineW=Math.max(28,w.length*9)+'px';
+    div.innerHTML=
+      '<div class="ws-letters neutral" id="wsl-'+i+'">'+'_'.repeat(w.length)+'</div>'+
+      '<div class="ws-line neutral" id="wsb-'+i+'" style="width:'+lineW+'"></div>';
+    container.appendChild(div);
+  });
+}
+
+function updateSlots(raw) {
+  var typed=raw.replace(/[.,!?;:]/g,'').split(/\s+/).filter(function(x){return x.length>0;});
+  var target=DICTS[dI].en.replace(/[.,!?;:]/g,'').split(' ');
+  target.forEach(function(word,i) {
+    var letEl=document.getElementById('wsl-'+i);
+    var barEl=document.getElementById('wsb-'+i);
+    if(!letEl||!barEl) return;
+    if(i<typed.length) {
+      var state=typed[i].toLowerCase()===word.toLowerCase()?'correct':'wrong';
+      letEl.textContent=typed[i];
+      letEl.className='ws-letters '+state;
+      barEl.className='ws-line '+state;
+    } else {
+      letEl.textContent='_'.repeat(word.length);
+      letEl.className='ws-letters neutral';
+      barEl.className='ws-line neutral';
+    }
+  });
+}
+
+/* ============================================================
+   UTILS
+   ============================================================ */
+function sh(a){return a.sort(function(){return Math.random()-.5;});}
+function nL(s){return s.trim().toLowerCase().replace(/[^\w\s']/g,'').replace(/\s+/g,' ').trim();}
+
+function uBar(){
+  document.getElementById('gs-s').textContent=gS;
+  document.getElementById('gs-r').textContent=gR;
+  document.getElementById('gs-w').textContent=gW;
+}
+function sFb(e){
+  var el=document.getElementById('fbo');
+  el.textContent=e; el.classList.remove('out'); el.classList.add('show');
+  setTimeout(function(){el.classList.remove('show');el.classList.add('out');},750);
+  setTimeout(function(){el.classList.remove('out');},1050);
+}
+function conf(){
+  var cs=['#4f7942','#9dc183','#e8a030','#f7c96a','#2ecc71','#3498db'];
+  for(var i=0;i<12;i++){(function(i){
+    setTimeout(function(){
+      var p=document.createElement('div'); p.className='cpc';
+      var sz=6+Math.random()*8;
+      p.style.cssText='left:'+Math.random()*100+'vw;top:-20px;width:'+sz+'px;height:'+sz+'px;background:'+cs[~~(Math.random()*cs.length)]+';border-radius:'+(Math.random()>.5?'50%':'3px')+';animation-duration:'+(2+Math.random()*2)+'s;animation-delay:'+(Math.random()*.3)+'s;';
+      document.body.appendChild(p); setTimeout(function(){p.remove();},4000);
+    },i*40);
+  })(i);}
+}
+
+var bVoice=null;
+function pVoice(){
+  var all=window.speechSynthesis.getVoices(); if(!all.length) return;
+  var pats=[/google us english/i,/microsoft aria/i,/samantha/i,/susan/i,/karen/i];
+  for(var i=0;i<pats.length;i++){
+    var v=all.find(function(v){return pats[i].test(v.name)&&v.lang.startsWith('en');});
+    if(v){bVoice=v;break;}
+  }
+  if(!bVoice) bVoice=all.find(function(v){return v.lang==='en-US';})||all.find(function(v){return v.lang.startsWith('en');});
+}
+if(window.speechSynthesis.onvoiceschanged!==undefined) window.speechSynthesis.onvoiceschanged=pVoice;
+setTimeout(pVoice,200);
+function spk(txt,isSent){
+  try{window.speechSynthesis.cancel();}catch(e){}
+  setTimeout(function(){
+    try{
+      var u=new SpeechSynthesisUtterance(txt);
+      u.lang='en-US'; u.rate=isSent?0.75:0.6;
+      if(bVoice) u.voice=bVoice;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  },120);
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function goPhase(n){
+  curPh=n;
+  document.querySelectorAll('.pnl').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('pnl'+n).classList.add('active');
+  for(var i=1;i<=5;i++){
+    var el=document.getElementById('stp'+i);
+    el.className='stp';
+    if(i<n) el.classList.add('done');
+    if(i===n) el.classList.add('active');
+  }
+  if(n===2&&pI===0) rP();
+  if(n===3) initDPhase();
+  if(n===5) rSum();
+}
+
+/* ============================================================
+   PHASE 1: VOCAB
+   ============================================================ */
+function loadCat(c,b){
+  vC=c; vI=0; vF=false;
+  document.querySelectorAll('.cat-btn').forEach(function(btn){btn.classList.remove('on');});
+  b.classList.add('on');
+  document.getElementById('v-flip').classList.remove('flipped');
+  rV();
+}
+function rV(){
+  var a=VD[vC],c=a[vI];
+  document.getElementById('v-ic').textContent=c.ic;
+  document.getElementById('v-w').textContent=c.w;
+  document.getElementById('v-ip').textContent=c.ph;
+  document.getElementById('v-vi').textContent=c.vi;
+  document.getElementById('v-ex').textContent=c.ex;
+  document.getElementById('v-ctr').textContent=(vI+1)+' / '+a.length;
+  document.getElementById('v-prog').style.width=((vI+1)/a.length*100)+'%';
+}
+function flipCard(){vF=!vF;document.getElementById('v-flip').classList.toggle('flipped',vF);}
+function nextV(){var a=VD[vC];vI=(vI+1)%a.length;vF=false;document.getElementById('v-flip').classList.remove('flipped');setTimeout(rV,30);}
+function prevV(){var a=VD[vC];vI=(vI-1+a.length)%a.length;vF=false;document.getElementById('v-flip').classList.remove('flipped');setTimeout(rV,30);}
+function playW(){spk(VD[vC][vI].w,false);}
+function playE(){spk(VD[vC][vI].ex,true);}
+
+/* ============================================================
+   PHASE 2: DON'T / DOESN'T GAME
+   ============================================================ */
+function initP(){pL=sh([].concat(PREPS));pI=0;pC=0;}
+function rP(){
+  if(pI>=pL.length) return;
+  var q=pL[pI];
+  document.getElementById('p-typ').textContent=q.t;
+  document.getElementById('p-phr').textContent=q.p;
+  document.getElementById('p-exp').style.display='none';
+  ['pb-in','pb-on'].forEach(function(id){
+    var b=document.getElementById(id); b.disabled=false;
+    b.className='pb '+id.split('-')[1];
+  });
+  document.getElementById('p-nxt').classList.remove('show');
+  document.getElementById('p-prog').style.width=(pI/pL.length*100)+'%';
+  document.getElementById('p-ctr').textContent='Câu '+(pI+1)+' / '+pL.length;
+  document.getElementById('p-pct').textContent=Math.round(pI/pL.length*100)+'%';
+}
+function chkP(ans){
+  if(document.getElementById('pb-in').disabled) return;
+  ['pb-in','pb-on'].forEach(function(id){document.getElementById(id).disabled=true;});
+  var q=pL[pI];
+  var mapAns={dont:'in', doesnt:'on'};
+  var ok=(ans===q.a);
+  if(ok){pC++;gR++;gS+=4;sFb('🌟');conf();}else{gW++;sFb('💪');}
+  document.getElementById('pb-'+mapAns[ans]).classList.add(ok?'ok':'err');
+  if(!ok) document.getElementById('pb-'+mapAns[q.a]).classList.add('ok');
+  document.getElementById('p-exp').textContent='💡 '+q.e;
+  document.getElementById('p-exp').style.display='block';
+  document.getElementById('p-nxt').classList.add('show');
+  uBar();
+}
+function nxtP(){
+  pI++;
+  if(pI<pL.length){
+    rP();
+  } else {
+    document.getElementById('p-prog').style.width='100%';
+    document.getElementById('p-pct').textContent='100%';
+    document.getElementById('p-typ').textContent='🎉 Hoàn thành!';
+    document.getElementById('p-phr').textContent='Đúng '+pC+'/'+pL.length;
+    document.getElementById('p-nxt').textContent='Sang Nghe Chép ➔';
+    document.getElementById('p-nxt').onclick=function(){goPhase(3);};
+    conf();
+  }
+}
+
+/* ============================================================
+   PHASE 3: DICTATION
+   ============================================================ */
+function initDPhase(){
+  if(dI===0&&!dAns) dC=0;
+  renderDSentence();
+}
+
+function renderDSentence(){
+  dAns=false;
+  var total=DICTS.length, pct=Math.round(dI/total*100);
+  document.getElementById('d-ctr').textContent='Câu '+(dI+1)+' / '+total;
+  document.getElementById('d-pct').textContent=pct+'%';
+  document.getElementById('d-prog').style.width=pct+'%';
+  document.getElementById('d-sent-num').textContent='Câu '+(dI+1)+' / '+total;
+  document.getElementById('d-sent-ipa').style.display='none';
+  document.getElementById('d-sent-vi').style.display='none';
+  document.getElementById('d-sent-ans').style.display='none';
+
+  var inp=document.getElementById('d-inp');
+  inp.value=''; inp.className='d-inp'; inp.disabled=false;
+  document.getElementById('d-ent').disabled=false;
+  document.getElementById('d-fb').textContent='';
+  document.getElementById('d-fb').className='fb-msg';
+  document.getElementById('d-nxt').classList.remove('show');
+  document.getElementById('d-nxt').onclick=nxtD;
+  document.getElementById('d-nxt').textContent='Tiếp tục ➔';
+
+  var pb=document.getElementById('d-play-btn');
+  pb.classList.remove('playing'); pb.textContent='▶ Phát câu này'; pb.disabled=false;
+  document.getElementById('d-replay-btn').disabled=true;
+
+  setYtStatus('','Nhấn ▶ để nghe câu '+(dI+1));
+  buildSlots();
+}
+
+function chkD(){
+  if(dAns) return;
+  var inp=document.getElementById('d-inp');
+  var raw=inp.value;
+  if(!raw.trim()) return;
+
+  var q=DICTS[dI], uN=nL(raw), cN=nL(q.en);
+
+  if(uN===cN){
+    dAns=true; dC++; gR++; gS+=5;
+    inp.className='d-inp dok';
+    document.getElementById('d-fb').textContent='✨ Chính xác! +5 điểm';
+    document.getElementById('d-fb').className='fb-msg ok';
+    q.en.replace(/[.,!?;:]/g,'').split(' ').forEach(function(w,i){
+      var l=document.getElementById('wsl-'+i),b=document.getElementById('wsb-'+i);
+      if(l){l.textContent=w;l.className='ws-letters correct';}
+      if(b) b.className='ws-line correct';
+    });
+    sFb('🌟'); conf();
+    revealSentInfo();
+    showNextBtn();
+  } else {
+    gW++;
+    inp.classList.add('derr');
+    setTimeout(function(){inp.classList.remove('derr');},400);
+    document.getElementById('d-fb').textContent='Chưa đúng, nghe lại và thử tiếp! 🎧';
+    document.getElementById('d-fb').className='fb-msg err';
+    updateSlots(raw);
+    setTimeout(ytReplayCurrent, 500);
+  }
+  uBar();
+}
+
+function skipD(){
+  if(dAns) return;
+  dAns=true;
+  document.getElementById('d-fb').textContent='⏭ Đã bỏ qua – đây là đáp án:';
+  document.getElementById('d-fb').className='fb-msg';
+  DICTS[dI].en.replace(/[.,!?;:]/g,'').split(' ').forEach(function(w,i){
+    var l=document.getElementById('wsl-'+i),b=document.getElementById('wsb-'+i);
+    if(l){l.textContent=w;l.className='ws-letters correct';}
+    if(b) b.className='ws-line correct';
+  });
+  revealSentInfo();
+  showNextBtn();
+}
+
+function revealSentInfo(){
+  var q=DICTS[dI];
+  document.getElementById('d-sent-ipa').textContent=q.ipa;
+  document.getElementById('d-sent-ipa').style.display='block';
+  document.getElementById('d-sent-vi').textContent='→ '+q.vi;
+  document.getElementById('d-sent-vi').style.display='block';
+  document.getElementById('d-sent-ans').textContent=q.en;
+  document.getElementById('d-sent-ans').style.display='block';
+  document.getElementById('d-inp').disabled=true;
+  document.getElementById('d-ent').disabled=true;
+  stopPollTimer();
+}
+
+function showNextBtn(){
+  var btn=document.getElementById('d-nxt');
+  btn.classList.add('show');
+  if(dI>=DICTS.length-1){
+    btn.textContent='Sang Luyện Tập ➔';
+    btn.onclick=function(){goPhase(4);};
+  } else {
+    btn.textContent='Tiếp tục ➔';
+    btn.onclick=nxtD;
+  }
+}
+
+function nxtD(){
+  stopPollTimer(); dI++;
+  if(dI<DICTS.length){
+    renderDSentence();
+  } else {
+    document.getElementById('d-prog').style.width='100%';
+    document.getElementById('d-pct').textContent='100%';
+    document.getElementById('d-ctr').textContent='🎉 Hoàn thành!';
+    var nxt=document.getElementById('d-nxt');
+    nxt.textContent='Sang Luyện Tập ➔';
+    nxt.onclick=function(){goPhase(4);};
+    nxt.classList.add('show');
+    conf(); conf();
+  }
+}
+
+document.getElementById('d-inp').addEventListener('input',function(){
+  if(!dAns) updateSlots(this.value);
+});
+document.getElementById('d-inp').addEventListener('keydown',function(e){
+  if(e.key==='Enter') { e.preventDefault(); chkD(); }
+});
+
+/* ============================================================
+   PHASE 4: PRACTICE
+   ============================================================ */
+function initQ(){qA=new Array(QS.length).fill(null);qC=0;bQ();}
+function bQ(){
+  var w=document.getElementById('q-wrap'); w.innerHTML='';
+  QS.forEach(function(q,i){
+    var c=document.createElement('div'); c.className='qc'; c.id='qc-'+i;
+    var txt=q.q.replace(/_{3,}/,'<span class="qc-blk" id="qb-'+i+'">______</span>');
+    c.innerHTML=
+      '<div class="qc-n">Câu '+(i+1)+' / '+QS.length+'</div>'+
+      '<div class="qc-t">'+txt+'</div>'+
+      '<div class="qc-opts">'+
+        q.opts.map(function(o,oi){
+          return '<button class="qo" id="qo-'+i+'-'+oi+'" onclick="chkQ('+i+','+oi+')">'+o+'</button>';
+        }).join('')+
+      '</div>'+
+      '<div class="qc-exp" id="qe-'+i+'">'+q.e+'</div>';
+    w.appendChild(c);
+  });
+  document.getElementById('q-pct').textContent='0 / '+QS.length;
+}
+function chkQ(qi,oi){
+  if(qA[qi]!==null) return;
+  qA[qi]=oi;
+  var q=QS[qi],ok=(oi===q.a);
+  for(var i=0;i<q.opts.length;i++){
+    var b=document.getElementById('qo-'+qi+'-'+i); b.disabled=true;
+    if(i===q.a) b.classList.add('ok');
+    else if(i===oi&&!ok) b.classList.add('err');
+  }
+  var blk=document.getElementById('qb-'+qi);
+  if(blk){blk.textContent=q.opts[q.a].replace(/^[A-Z]\.\s*/,'');blk.classList.add('filled');}
+  document.getElementById('qe-'+qi).style.display='block';
+  if(ok){qC++;gR++;gS+=5;sFb('🌟');conf();}else{gW++;sFb('💪');}
+  uBar();
+  var done=qA.filter(function(x){return x!==null;}).length;
+  document.getElementById('q-pct').textContent=done+' / '+QS.length;
+  document.getElementById('q-prog').style.width=(done/QS.length*100)+'%';
+  if(done===QS.length){document.getElementById('q-nxt').classList.add('show');conf();conf();}
+}
+
+/* ============================================================
+   PHASE 5: SUMMARY
+   ============================================================ */
+function rSum(){
+  document.getElementById('su-pts').textContent=gS;
+  document.getElementById('su-p').textContent=pC+'/'+PREPS.length;
+  document.getElementById('su-d').textContent=dC+'/'+DICTS.length;
+  document.getElementById('su-q').textContent=qC+'/'+QS.length;
+  var t=gR+gW;
+  document.getElementById('su-a').textContent=(t>0?Math.round(gR/t*100):0)+'%';
+  document.getElementById('shot-tip').classList.remove('show');
+  conf(); conf();
+}
+
+function doScreenshot(){
+  var btn=document.getElementById('shot-btn');
+  btn.classList.add('loading');
+  btn.textContent='⏳ Đang chụp…';
+  var target=document.getElementById('sum-capture');
+  html2canvas(target,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false})
+    .then(function(canvas){
+      canvas.toBlob(function(blob){
+        var file=new File([blob],'ket-qua-unit6.png',{type:'image/png'});
+        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+          navigator.share({files:[file],title:'Kết quả Unit 6 – Khu Vườn Của Hiếu'})
+            .then(function(){btn.textContent='✅ Đã chia sẻ!';btn.classList.remove('loading');})
+            .catch(function(){fallbackDownload(canvas,btn);});
+        } else {
+          fallbackDownload(canvas,btn);
+        }
+      },'image/png');
+    })
+    .catch(function(){btn.textContent='❌ Thử lại';btn.classList.remove('loading');});
+}
+
+function fallbackDownload(canvas,btn){
+  var link=document.createElement('a');
+  link.download='ket-qua-unit6-khu-vuon-cua-nga.png';
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+  btn.textContent='📸 Chụp kết quả gửi giáo viên';
+  btn.classList.remove('loading');
+  document.getElementById('shot-tip').classList.add('show');
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+function resetAll(){
+  gS=0;gR=0;gW=0;uBar();
+  vC='v1';vI=0;vF=false;
+  document.querySelectorAll('#pnl1 .cat-btn').forEach(function(b,i){b.classList.toggle('on',i===0);});
+  initP(); initQ();
+  dI=0; dC=0; dAns=false;
+  document.getElementById('v-flip').classList.remove('flipped');
+  rV(); rP();
+  stopPollTimer();
+  if(ytPlayer&&ytReady){try{ytPlayer.stopVideo();}catch(e){}}
+  goPhase(1);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+initP(); initQ(); rV(); rP();
+</script>
+</body>
+</html>

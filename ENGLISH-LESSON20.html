@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 20: Thì Tương Lai Hoàn Thành – Future Perfect</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1e;--g1:#141b2d;--g2:#1e293b;--glass:rgba(255,255,255,0.07);--text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;--blue:#3b82f6;--cyan:#06b6d4;--pink:#ec4899;--purple:#a855f7;--orange:#f59e0b;--green:#22c55e;--red:#ef4444;--r:16px;--yellow:#facc15}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--g2);border-radius:3px}
+.wrap{max-width:1400px;width:96%;margin:0 auto;padding:20px 20px 120px}
+
+/* Header */
+.hdr{text-align:center;margin-bottom:28px;padding:28px 24px;background:linear-gradient(135deg,rgba(168,85,247,.12),rgba(6,182,212,.12),rgba(236,72,153,.1));border:1px solid var(--glass);border-radius:var(--r);backdrop-filter:blur(12px)}
+.hdr h1{font-size:2rem;font-weight:800;background:linear-gradient(135deg,#38bdf8,#a855f7,#ec4899);-webkit-background-clip:text;color:transparent;margin-bottom:6px}
+.hdr p{color:var(--text2);font-size:.92rem}
+
+/* Nav */
+.nav{display:flex;gap:8px;margin-bottom:22px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex:none;padding:9px 16px;background:var(--g1);border:1px solid var(--glass);color:var(--text2);border-radius:24px;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .3s;white-space:nowrap}
+.nb.on{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(99,102,241,.3)}
+.nb span{margin-right:5px}
+.nb:hover:not(.on){border-color:var(--purple);color:var(--text)}
+
+/* Sections */
+.sec{display:none;animation:fi .45s ease}.sec.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}50%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-80px) rotate(720deg);opacity:0}}
+
+/* Home */
+.stats{display:flex;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.st{flex:1;min-width:120px;background:var(--g1);border:1px solid var(--glass);padding:16px;border-radius:var(--r);text-align:center}
+.sv{font-size:1.8rem;font-weight:800;color:var(--cyan);margin-bottom:4px}
+.sl{font-size:.72rem;color:var(--text2);text-transform:uppercase;letter-spacing:1.2px;font-weight:700}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.hc{background:var(--g1);border:1px solid var(--glass);padding:22px;border-radius:var(--r);cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.hc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0}
+.hc:nth-child(1)::before{background:var(--cyan)}.hc:nth-child(2)::before{background:var(--orange)}.hc:nth-child(3)::before{background:var(--pink)}.hc:nth-child(4)::before{background:var(--green)}.hc:nth-child(5)::before{background:var(--purple)}.hc:nth-child(6)::before{background:var(--yellow)}
+.hc:hover{transform:translateY(-5px);border-color:var(--purple);box-shadow:0 12px 30px rgba(139,92,246,.12)}
+.hc .ci{font-size:2.4rem;margin-bottom:10px}
+.hc h3{font-size:1rem;margin-bottom:6px;font-weight:700}
+.hc p{font-size:.78rem;color:var(--text2)}
+.hc .badge{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.08);padding:3px 10px;border-radius:12px;font-size:.65rem;font-weight:700}
+
+/* Buttons */
+.btn{border:none;padding:10px 22px;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.94)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.bp{background:var(--g2);color:var(--text)}.bp:hover{background:var(--text3)}
+.bs{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff}.bs:hover{box-shadow:0 0 20px rgba(139,92,246,.4)}
+.bg{background:linear-gradient(135deg,var(--green),var(--cyan));color:#fff}
+.bbk{background:none;border:none;color:var(--text2);font-size:.92rem;cursor:pointer;padding:6px;display:flex;align-items:center;gap:4px}.bbk:hover{color:var(--text)}
+.blg{width:100%;padding:14px;font-size:1.05rem}
+.bsm{padding:6px 14px;font-size:.82rem;border-radius:10px}
+
+/* Global Card */
+.gc{background:var(--g1);border:1px solid var(--glass);padding:26px;border-radius:var(--r);margin-bottom:18px}
+.stitle{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.stitle h2{font-size:1.35rem;font-weight:800}
+
+/* Lesson */
+.lbl h3{color:var(--pink);margin-bottom:14px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.rbox{background:rgba(255,255,255,.025);border-left:4px solid var(--blue);padding:18px;border-radius:0 12px 12px 0;margin-bottom:18px;font-size:.95rem}
+.rbox.warn{border-left-color:var(--orange)}
+.rbox.err{border-left-color:var(--red)}
+.rbox code{background:rgba(139,92,246,.15);padding:2px 8px;border-radius:6px;color:var(--purple);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.9rem}
+.wt{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9rem;background:var(--bg);border-radius:12px;overflow:hidden}
+.wt th{background:rgba(139,92,246,.12);padding:14px;text-align:left;color:var(--purple);font-weight:700}
+.wt td{padding:12px 14px;border-bottom:1px solid var(--glass)}
+.wt tr:last-child td{border-bottom:none}
+.wt tr:hover td{background:rgba(255,255,255,.015)}
+.ex{color:var(--cyan);font-style:italic;font-size:.88rem}
+.hi{color:var(--orange);font-weight:700}
+
+/* Vocab */
+.vcard-wrap{perspective:1000px;width:100%;height:420px;max-height:55vh;margin-bottom:22px;cursor:pointer}
+.vcard{width:100%;height:100%;position:relative;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.vcard.flip{transform:rotateY(180deg)}
+.vface{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;border:1px solid var(--glass)}
+.vfront{background:linear-gradient(135deg,var(--g1),var(--g2))}
+.vback{background:linear-gradient(145deg,#1a1040,#1e1b4b);transform:rotateY(180deg)}
+.vw{font-size:3.2rem;font-weight:800;color:var(--cyan);margin-bottom:10px;text-shadow:0 2px 12px rgba(6,182,212,.2)}
+.vipa{font-family:'JetBrains Mono',monospace;color:var(--pink);font-size:1.3rem;margin-bottom:14px}
+.vtype{background:rgba(168,85,247,.15);padding:5px 16px;border-radius:12px;font-size:.92rem;font-weight:700;color:var(--purple)}
+.vmn{font-size:2.6rem;font-weight:700;color:#fff;margin-bottom:14px}
+.vc-ctrl{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.ptrk{flex:1;height:10px;background:var(--g1);border-radius:5px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0;transition:width .4s}
+.abtn{background:rgba(255,255,255,.08);border:none;color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:all .2s}
+.abtn:hover{background:var(--purple);transform:scale(1.1)}
+
+/* Drills common */
+.sbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.st2{font-weight:700;font-size:.92rem;white-space:nowrap}
+.timer{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--cyan);background:var(--g1);padding:6px 14px;border-radius:10px;border:1px solid var(--glass);min-width:50px;text-align:center}
+.timer.danger{color:var(--red);border-color:var(--red);animation:shake .3s}
+
+/* MC Drill */
+.mc-card{background:rgba(255,255,255,.02);border:1px solid var(--glass);border-radius:var(--r);padding:26px;margin-bottom:16px}
+.mc-q{font-size:1.15rem;line-height:1.7;margin-bottom:22px}
+.mc-q strong,.mc-q b{color:var(--orange)}
+.mc-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.mc-opt{padding:14px 18px;background:var(--g1);border:2px solid var(--glass);border-radius:12px;cursor:pointer;transition:all .25s;font-weight:600;font-size:.95rem}
+.mc-opt:hover{border-color:var(--cyan);background:rgba(6,182,212,.04);transform:translateY(-2px)}
+.mc-opt.tok{background:rgba(34,197,94,.12);border-color:var(--green);color:var(--green)}
+.mc-opt.tno{background:rgba(239,68,68,.12);border-color:var(--red);color:var(--red)}
+.mc-opt.tdis{pointer-events:none;opacity:.55}
+.mc-opt.tok.tdis{opacity:1}
+.mc-fb{margin-top:14px;font-size:.92rem;padding:14px;border-radius:10px;background:rgba(0,0,0,.25);display:none;line-height:1.6}
+
+/* Conjugation inputs */
+.cj-inp{width:140px;padding:6px 10px;border:2px solid var(--glass);border-radius:8px;background:rgba(0,0,0,.25);color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.95rem;outline:none;text-align:center;font-weight:700;transition:border .3s}
+.cj-inp:focus{border-color:var(--purple);width:160px;box-shadow:0 0 10px rgba(168,85,247,.15)}
+.cj-inp.inp-ok{border-color:var(--green);background:rgba(34,197,94,.08);color:var(--green)}
+.cj-inp.inp-no{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red)}
+
+/* Error correction */
+.ec-sentence{font-size:1.1rem;line-height:1.8;padding:22px;background:var(--bg);border-radius:12px;margin-bottom:18px;border:1px solid var(--glass)}
+.ec-sentence .ec-err{color:var(--red);font-weight:700;text-decoration:line-through wavy var(--red);text-decoration-thickness:2px;cursor:help}
+.ec-sentence .ec-ok{color:var(--green);font-weight:700}
+.ec-radio-group{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.ec-radio{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--g1);border:2px solid var(--glass);border-radius:12px;cursor:pointer;transition:all .25s;font-size:.95rem}
+.ec-radio:hover{border-color:var(--cyan);background:rgba(6,182,212,.04)}
+.ec-radio.selected{border-color:var(--purple);background:rgba(168,85,247,.08)}
+.ec-radio.correct{border-color:var(--green);background:rgba(34,197,94,.1);color:var(--green)}
+.ec-radio.wrong{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red);opacity:.6}
+.ec-radio input[type="radio"]{accent-color:var(--purple);width:18px;height:18px}
+
+/* Audio btn */
+.audio-btn{background:linear-gradient(135deg,var(--cyan),var(--blue));border:none;color:#fff;width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:1.5rem;transition:all .25s;display:inline-flex;align-items:center;justify-content:center;margin-top:12px;box-shadow:0 4px 15px rgba(6,182,212,.3)}
+.audio-btn:hover{transform:scale(1.15);box-shadow:0 6px 20px rgba(6,182,212,.4)}
+.audio-btn:active{transform:scale(.95)}
+.audio-btn.small{width:32px;height:32px;font-size:.9rem;margin:0;box-shadow:none}
+
+/* Vocab table */
+.vtable{width:100%;border-collapse:collapse;font-size:.9rem}
+.vtable th{background:rgba(168,85,247,.12);padding:12px 14px;text-align:left;color:var(--purple);font-weight:700;position:sticky;top:0}
+.vtable td{padding:10px 14px;border-bottom:1px solid var(--glass)}
+.vtable tr:hover td{background:rgba(255,255,255,.02)}
+.vtable .vt-word{color:var(--cyan);font-weight:700;font-size:1rem}
+.vtable .vt-ipa{color:var(--pink);font-family:'JetBrains Mono',monospace;font-size:.85rem}
+.vtable .vt-type{color:var(--purple);font-weight:600;font-size:.82rem}
+
+/* Summary */
+.sum-card{background:var(--g1);border:1px solid var(--glass);padding:24px;border-radius:var(--r);text-align:center;min-width:160px;flex:1}
+.sum-card .label{font-size:1rem;color:var(--text2);margin-bottom:8px}
+.sum-card .val{font-size:2.2rem;font-weight:800}
+.sum-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.medal{font-size:5rem;margin-bottom:12px;animation:pop .5s ease}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g2);color:var(--text);padding:12px 24px;border-radius:12px;font-weight:700;font-size:.92rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999;border:1px solid var(--glass);box-shadow:0 8px 25px rgba(0,0,0,.3)}
+.toast.show{opacity:1}
+
+/* Responsive */
+@media(max-width:768px){
+  .wrap{width:100%;padding:12px 12px 100px}
+  .hdr h1{font-size:1.4rem}
+  .vcard-wrap{height:340px}
+  .vw{font-size:2.4rem}.vmn{font-size:2rem}
+  .mc-opts{grid-template-columns:1fr}
+  .sum-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Header -->
+<div class="hdr">
+  <h1>📘 BÀI 20: THÌ TƯƠNG LAI HOÀN THÀNH</h1>
+  <p>Future Perfect Tense — Người biên soạn: Hiếu Học HSK</p>
+</div>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <button class="nb on" data-s="home"><span>🏠</span>Trang chủ</button>
+  <button class="nb" data-s="theory"><span>📖</span>Lý thuyết</button>
+  <button class="nb" data-s="vocab"><span>🃏</span>Từ vựng</button>
+  <button class="nb" data-s="mcdrill"><span>🎯</span>Trắc nghiệm</button>
+  <button class="nb" data-s="fillin"><span>✍️</span>Viết câu</button>
+  <button class="nb" data-s="errcorr"><span>🔍</span>Sửa lỗi sai</button>
+  <button class="nb" data-s="summary"><span>🏆</span>Tổng kết</button>
+</nav>
+
+<!-- ==================== HOME ==================== -->
+<div class="sec on" id="sec-home">
+  <div class="stats">
+    <div class="st"><div class="sv" id="xpVal">0</div><div class="sl">XP kiếm được</div></div>
+    <div class="st"><div class="sv" id="streakVal">0 🔥</div><div class="sl">Chuỗi đúng</div></div>
+    <div class="st"><div class="sv" id="starVal">⭐ 0</div><div class="sl">Ngôi sao</div></div>
+  </div>
+  <div class="hgrid">
+    <div class="hc" onclick="go('theory')"><div class="ci">📖</div><h3>Lý Thuyết</h3><p>Cấu trúc will have V3, dấu hiệu nhận biết, 3 cách dùng chính</p><div class="badge">KIẾN THỨC</div></div>
+    <div class="hc" onclick="go('vocab')"><div class="ci">🃏</div><h3>Thẻ Từ Vựng</h3><p>20 từ mới kèm V2/V3: finish, build, send, project...</p><div class="badge">20 TỪ</div></div>
+    <div class="hc" onclick="go('mcdrill')"><div class="ci">🎯</div><h3>Trắc Nghiệm</h3><p>15 câu chọn đáp án đúng, đồng hồ đếm ngược 10s</p><div class="badge">15 CÂU</div></div>
+    <div class="hc" onclick="go('fillin')"><div class="ci">✍️</div><h3>Viết Câu</h3><p>15 câu điền khuyết, tự chia động từ với Future Perfect</p><div class="badge">15 CÂU</div></div>
+    <div class="hc" onclick="go('errcorr')"><div class="ci">🔍</div><h3>Sửa Lỗi Sai</h3><p>12 câu tìm và chọn cách sửa đúng cho câu có lỗi ngữ pháp</p><div class="badge">12 CÂU</div></div>
+    <div class="hc" onclick="go('summary')"><div class="ci">🏆</div><h3>Tổng Kết</h3><p>Bảng vàng thành tích, xem lại kết quả tất cả các game</p><div class="badge">BÁO CÁO</div></div>
+  </div>
+</div>
+
+<!-- ==================== THEORY ==================== -->
+<div class="sec" id="sec-theory">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>📖 Lý Thuyết: Thì Tương Lai Hoàn Thành</h2></div>
+
+  <div class="gc">
+    <div class="lbl"><h3>🎯 Thì Tương Lai Hoàn Thành (Future Perfect) là gì?</h3></div>
+    <p>Future Perfect được dùng để diễn tả một hành động <strong style="color:var(--orange)">sẽ hoàn thành trước một thời điểm hoặc trước một hành động khác trong tương lai</strong>. Điểm quan trọng là nhấn mạnh kết quả đã hoàn thành, chứ không nhấn mạnh quá trình thực hiện.</p>
+    <div class="rbox" style="margin-top:16px">
+      <p><b>Cấu trúc cơ bản:</b></p>
+      <p style="font-size:1.3rem;font-weight:800;color:var(--cyan);margin:8px 0">S + will + have + V3</p>
+      <p>💡 <b>Mẹo ghi nhớ:</b> Hãy tự hỏi <i>"Đến lúc đó, việc này đã hoàn thành chưa?"</i> Nếu câu trả lời là ĐÃ, hãy dùng Future Perfect.</p>
+    </div>
+    <p class="ex">→ I <b>will have completed</b> the report by Friday. — Đến thứ Sáu, tôi sẽ hoàn thành báo cáo.</p>
+  </div>
+
+  <div class="gc">
+    <div class="lbl"><h3>📋 Bảng cấu trúc đầy đủ</h3></div>
+    <table class="wt">
+      <tr><th>Thể</th><th>Công thức</th><th>Ví dụ</th></tr>
+      <tr><td><b style="color:var(--green)">Khẳng định (+)</b></td><td>S + <code>will have</code> + V3</td><td>I <span class="hi">will have sent</span> it by 4 p.m.</td></tr>
+      <tr><td><b style="color:var(--red)">Phủ định (–)</b></td><td>S + <code>won't have</code> + V3</td><td>They <span class="hi">won't have arrived</span> by then.</td></tr>
+      <tr><td><b style="color:var(--orange)">Nghi vấn (?)</b></td><td><code>Will</code> + S + <code>have</code> + V3?</td><td><span class="hi">Will</span> you <span class="hi">have finished</span>?</td></tr>
+      <tr><td><b style="color:var(--pink)">Wh-Question</b></td><td>Wh + <code>will</code> + S + <code>have</code> + V3?</td><td>When <span class="hi">will</span> you <span class="hi">have completed</span> it?</td></tr>
+    </table>
+    <div class="rbox err" style="margin-top:14px">
+      <p>⚠️ <b>Lỗi thường gặp:</b> Sau <code>have</code> luôn dùng V3.</p>
+      <p>❌ I will have <s>finish</s> the report. &nbsp;&nbsp; ✅ I will have <b>finished</b> the report.</p>
+    </div>
+  </div>
+
+  <div class="gc">
+    <div class="lbl"><h3>💡 3 Cách Dùng Chính Của Future Perfect</h3></div>
+    <table class="wt">
+      <tr><th style="width:30%">Cách dùng</th><th>Ví dụ</th></tr>
+      <tr><td><b style="color:var(--cyan)">1. Hoàn thành trước 1 thời điểm TL</b><br><span style="font-size:.8rem;color:var(--text2)">by tomorrow, by next week...</span></td><td>I <span class="hi">will have finished</span> it <b>by Friday</b>.</td></tr>
+      <tr><td><b style="color:var(--orange)">2. Hoàn thành trước 1 hành động TL</b><br><span style="font-size:.8rem;color:var(--text2)">Hành động xảy ra sau dùng Present Simple</span></td><td>I <span class="hi">will have prepared</span> it <b>before he gets home</b>.</td></tr>
+      <tr><td><b style="color:var(--pink)">3. Kéo dài đến 1 mốc TL</b><br><span style="font-size:.8rem;color:var(--text2)">Nhấn mạnh khoảng thời gian (for, since)</span></td><td>By next year, I <span class="hi">will have worked</span> here <b>for 5 years</b>.</td></tr>
+    </table>
+    <div class="rbox warn" style="margin-top:14px">
+      <p>⚠️ <b>Lưu ý quan trọng:</b> Sau các từ chỉ thời gian (before, after, when, by the time, until, as soon as), KHÔNG dùng "will".</p>
+      <p>❌ By the time the meeting <s>will start</s>... &nbsp;&nbsp; ✅ By the time the meeting <b>starts</b>...</p>
+    </div>
+  </div>
+
+  <div class="gc">
+    <div class="lbl"><h3>🕐 Dấu Hiệu Nhận Biết</h3></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <span style="background:rgba(168,85,247,.12);padding:8px 16px;border-radius:10px;font-weight:600;font-size:.9rem">by tomorrow</span>
+      <span style="background:rgba(168,85,247,.12);padding:8px 16px;border-radius:10px;font-weight:600;font-size:.9rem">by then</span>
+      <span style="background:rgba(168,85,247,.12);padding:8px 16px;border-radius:10px;font-weight:600;font-size:.9rem">by next week/month/year</span>
+      <span style="background:rgba(168,85,247,.12);padding:8px 16px;border-radius:10px;font-weight:600;font-size:.9rem">by Friday / by 8 a.m.</span>
+      <span style="background:rgba(168,85,247,.12);padding:8px 16px;border-radius:10px;font-weight:600;font-size:.9rem">by the end of...</span>
+      <span style="background:rgba(168,85,247,.12);padding:8px 16px;border-radius:10px;font-weight:600;font-size:.9rem">by the time...</span>
+      <span style="background:rgba(168,85,247,.12);padding:8px 16px;border-radius:10px;font-weight:600;font-size:.9rem">before...</span>
+      <span style="background:rgba(168,85,247,.12);padding:8px 16px;border-radius:10px;font-weight:600;font-size:.9rem">this time next...</span>
+      <span style="background:rgba(168,85,247,.12);padding:8px 16px;border-radius:10px;font-weight:600;font-size:.9rem">... years from now</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VOCAB ==================== -->
+<div class="sec" id="sec-vocab">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🃏 Thẻ Từ Vựng Bài 20</h2></div>
+
+  <!-- Vocab Table -->
+  <div class="gc">
+    <div class="lbl"><h3>📋 Bảng Từ Vựng Đầy Đủ</h3></div>
+    <div style="overflow-x:auto;max-height:500px;overflow-y:auto;border-radius:12px;border:1px solid var(--glass)">
+      <table class="vtable" id="vtableBody"></table>
+    </div>
+  </div>
+
+  <!-- Flashcard -->
+  <div class="gc">
+    <div class="lbl"><h3>🎴 Thẻ Flashcard (nhấp để lật)</h3></div>
+    <p style="color:var(--text2);margin-bottom:16px;text-align:center;font-size:.9rem">👆 Nhấp vào thẻ để lật | 🔊 Nhấn nút loa để nghe phát âm</p>
+    <div class="vcard-wrap" onclick="flipV()">
+      <div class="vcard" id="vcard">
+        <div class="vface vfront" id="vfront"></div>
+        <div class="vface vback" id="vback"></div>
+      </div>
+    </div>
+    <div class="vc-ctrl">
+      <button class="abtn" onclick="prevV()">◀</button>
+      <span id="vcount" style="font-weight:700;color:var(--text2);font-size:.9rem">1/20</span>
+      <div class="ptrk"><div class="pfill" id="vprog"></div></div>
+      <button class="abtn" onclick="nextV()">▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MC DRILL ==================== -->
+<div class="sec" id="sec-mcdrill">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🎯 Trắc Nghiệm: Future Perfect</h2></div>
+  <div class="sbar">
+    <span class="st2" id="mcScore">0 / 15</span>
+    <div class="ptrk"><div class="pfill" id="mcBar" style="width:0"></div></div>
+    <div class="timer" id="mcTimer">10</div>
+  </div>
+  <div id="mcArea"></div>
+</div>
+
+<!-- ==================== FILL-IN ==================== -->
+<div class="sec" id="sec-fillin">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>✍️ Viết Câu: Chia Động Từ</h2></div>
+  <div class="sbar">
+    <span class="st2" id="fiScore">0 / 15</span>
+    <div class="ptrk"><div class="pfill" id="fiBar" style="width:0"></div></div>
+    <div class="timer" id="fiTimer">20</div>
+  </div>
+  <div id="fiArea"></div>
+</div>
+
+<!-- ==================== ERROR CORRECTION ==================== -->
+<div class="sec" id="sec-errcorr">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🔍 Sửa Lỗi Sai: Future Perfect</h2></div>
+  <div class="gc" style="margin-bottom:16px">
+    <p style="color:var(--text2);font-size:.9rem">🧐 Mỗi câu dưới đây có <b style="color:var(--red)">MỘT LỖI SAI</b> về ngữ pháp thì Tương Lai Hoàn Thành. Hãy chọn cách sửa đúng!</p>
+  </div>
+  <div class="sbar">
+    <span class="st2" id="ecScore">0 / 12</span>
+    <div class="ptrk"><div class="pfill" id="ecBar" style="width:0"></div></div>
+  </div>
+  <div id="ecArea"></div>
+</div>
+
+<!-- ==================== SUMMARY ==================== -->
+<div class="sec" id="sec-summary">
+  <div class="stitle"><button class="bbk" onclick="go('home')">← Về</button><h2>🏆 Bảng Vàng Thành Tích</h2></div>
+  <div class="gc" style="text-align:center;padding:40px 24px">
+    <div class="medal" id="sumMedal">🏅</div>
+    <h3 style="color:var(--orange);font-size:1.8rem;margin-bottom:24px">Báo Cáo Kết Quả Huấn Luyện</h3>
+    <div class="sum-row">
+      <div class="sum-card" style="border-color:var(--cyan)">
+        <div class="label">🎯 Trắc Nghiệm</div>
+        <div class="val" style="color:var(--cyan)" id="sumMC">0/15</div>
+      </div>
+      <div class="sum-card" style="border-color:var(--pink)">
+        <div class="label">✍️ Viết Câu</div>
+        <div class="val" style="color:var(--pink)" id="sumFI">0/15</div>
+      </div>
+      <div class="sum-card" style="border-color:var(--green)">
+        <div class="label">🔍 Sửa Lỗi</div>
+        <div class="val" style="color:var(--green)" id="sumEC">0/12</div>
+      </div>
+    </div>
+    <div style="font-size:1.5rem;font-weight:700;margin-bottom:12px">Tổng Điểm XP: <span id="sumXP" style="color:var(--blue);font-size:2.4rem">0</span></div>
+    <div id="sumComment" style="font-size:1.15rem;font-style:italic;color:var(--green);margin-bottom:20px"></div>
+    <div id="sumStars" style="font-size:2rem;margin-bottom:16px"></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ==================== DATA ====================
+const VOCAB = [
+  {word:"finish", mn:"hoàn thành", type:"v.", ipa:"/ˈfɪnɪʃ/", v2:"finished", v3:"finished"},
+  {word:"complete", mn:"hoàn thành", type:"v.", ipa:"/kəmˈpliːt/", v2:"completed", v3:"completed"},
+  {word:"graduate", mn:"tốt nghiệp", type:"v.", ipa:"/ˈɡrædʒueɪt/", v2:"graduated", v3:"graduated"},
+  {word:"arrive", mn:"đến", type:"v.", ipa:"/əˈraɪv/", v2:"arrived", v3:"arrived"},
+  {word:"leave", mn:"rời đi", type:"v.", ipa:"/liːv/", v2:"left", v3:"left"},
+  {word:"build", mn:"xây dựng", type:"v.", ipa:"/bɪld/", v2:"built", v3:"built"},
+  {word:"prepare", mn:"chuẩn bị", type:"v.", ipa:"/prɪˈper/", v2:"prepared", v3:"prepared"},
+  {word:"repair", mn:"sửa chữa", type:"v.", ipa:"/rɪˈper/", v2:"repaired", v3:"repaired"},
+  {word:"deliver", mn:"giao hàng", type:"v.", ipa:"/dɪˈlɪvər/", v2:"delivered", v3:"delivered"},
+  {word:"collect", mn:"thu thập, lấy", type:"v.", ipa:"/kəˈlekt/", v2:"collected", v3:"collected"},
+  {word:"return", mn:"trở về, trả lại", type:"v.", ipa:"/rɪˈtɜːrn/", v2:"returned", v3:"returned"},
+  {word:"send", mn:"gửi", type:"v.", ipa:"/send/", v2:"sent", v3:"sent"},
+  {word:"receive", mn:"nhận", type:"v.", ipa:"/rɪˈsiːv/", v2:"received", v3:"received"},
+  {word:"save", mn:"tiết kiệm", type:"v.", ipa:"/seɪv/", v2:"saved", v3:"saved"},
+  {word:"travel", mn:"du lịch", type:"v.", ipa:"/ˈtrævəl/", v2:"travelled", v3:"travelled"},
+  {word:"meeting", mn:"cuộc họp", type:"n.", ipa:"/ˈmiːtɪŋ/", v2:"", v3:""},
+  {word:"report", mn:"báo cáo", type:"n.", ipa:"/rɪˈpɔːrt/", v2:"", v3:""},
+  {word:"project", mn:"dự án", type:"n.", ipa:"/ˈprɑːdʒekt/", v2:"", v3:""},
+  {word:"course", mn:"khóa học", type:"n.", ipa:"/kɔːrs/", v2:"", v3:""},
+  {word:"package", mn:"bưu kiện", type:"n.", ipa:"/ˈpækɪdʒ/", v2:"", v3:""}
+];
+
+const MC_QS = [
+  {q:"By this time next week, I _____ the project.",opts:["will have finished","will finish","finish","have finished"],ans:"will have finished",exp:"Dấu hiệu 'By this time next week' → Tương lai hoàn thành: will + have + V3."},
+  {q:"She _____ from university by next year.",opts:["will have graduated","will graduated","will graduate","graduates"],ans:"will have graduated",exp:"'by next year' → Tương lai hoàn thành (will have graduated)."},
+  {q:"Will the workers finish the bridge this year? — Yes, they _____ it by December.",opts:["will have built","will build","built","have built"],ans:"will have built",exp:"Nhấn mạnh kết quả hoàn thành trước một mốc thời gian ('by December') → will have built."},
+  {q:"We _____ everything before the meeting starts.",opts:["will have prepared","will prepared","will prepare","prepare"],ans:"will have prepared",exp:"Hoàn thành trước một hành động khác trong tương lai (before + HTĐ) → Tương lai hoàn thành."},
+  {q:"The mechanic _____ my car before I leave.",opts:["will have repaired","will repair","repairs","have repaired"],ans:"will have repaired",exp:"Hành động sửa xe hoàn thành trước khi hành động rời đi diễn ra → will have repaired."},
+  {q:"When I arrive, will you still be working? — No, I _____ everything.",opts:["will have finished","finish","will finish","have finished"],ans:"will have finished",exp:"Nhấn mạnh việc đã hoàn thành xong trước khi người kia đến."},
+  {q:"Will Jack be here at 8? — No, he _____ by then.",opts:["won't have arrived","will arrive","won't arrive","isn't arriving"],ans:"won't have arrived",exp:"Phủ định: won't + have + V3. 'by then' (đến lúc đó) là dấu hiệu."},
+  {q:"Will the packages arrive this morning? — No, they _____ them before noon.",opts:["won't have delivered","won't deliver","don't deliver","will deliver"],ans:"won't have delivered",exp:"Sự việc không hoàn thành trước buổi trưa ('before noon') → Phủ định của TLHT."},
+  {q:"By next Friday, we _____ the project.",opts:["will have completed","will complete","completed","are completing"],ans:"will have completed",exp:"'By next Friday' → hoàn thành trước một thời điểm trong tương lai."},
+  {q:"I _____ the report before the manager arrives.",opts:["will have sent","will send","send","sent"],ans:"will have sent",exp:"Gửi báo cáo xong trước khi sếp đến → will have sent."},
+  {q:"_____ you _____ the course by July?",opts:["Will / have completed","Do / complete","Will / complete","Are / completing"],ans:"Will / have completed",exp:"Câu hỏi TLHT: Will + S + have + V3?"},
+  {q:"How long _____ she _____ here by next year?",opts:["will / have lived","does / live","will / live","is / living"],ans:"will / have lived",exp:"Nhấn mạnh hành động kéo dài đến một mốc thời gian trong TL (by next year) → TLHT."},
+  {q:"The company _____ all the packages by tomorrow morning.",opts:["will have delivered","will deliver","delivers","delivered"],ans:"will have delivered",exp:"'by tomorrow morning' → sẽ hoàn thành việc giao hàng trước sáng mai."},
+  {q:"They _____ enough money by December.",opts:["will have saved","will save","saved","save"],ans:"will have saved",exp:"Tiết kiệm xong một số tiền trước tháng 12 → Tương lai hoàn thành."},
+  {q:"By the time she arrives, we _____ everything.",opts:["will have finished","will finish","finished","finish"],ans:"will have finished",exp:"'By the time' + Hiện tại đơn → Tương lai hoàn thành ở mệnh đề chính."}
+];
+
+const FI_QS = [
+  {t:"By tomorrow, I <blank> (finish) the report.",a:["will have finished"]},
+  {t:"She <blank> (graduate) from university by next year.",a:["will have graduated"]},
+  {t:"We <blank> (not/arrive) by 8 p.m.",a:["won't have arrived|will not have arrived"]},
+  {t:"I <blank> (prepare) everything before you come.",a:["will have prepared"]},
+  {t:"They <blank> (build) the bridge by December.",a:["will have built"]},
+  {t:"<blank> (you/complete) the project by Friday?",a:["Will you have completed"]},
+  {t:"The mechanic <blank> (repair) my car before I leave.",a:["will have repaired"]},
+  {t:"He <blank> (not/receive) the package before noon.",a:["won't have received|will not have received"]},
+  {t:"By next June, I <blank> (work) here for five years.",a:["will have worked"]},
+  {t:"We <blank> (collect) all the documents by tomorrow.",a:["will have collected"]},
+  {t:"She <blank> (return) the book before the library closes.",a:["will have returned"]},
+  {t:"They <blank> (save) enough money by the end of the year.",a:["will have saved"]},
+  {t:"I <blank> (send) the email before the meeting starts.",a:["will have sent"]},
+  {t:"Where <blank> (you/travel) by the end of this year?",a:["will you have traveled|will you have travelled"]},
+  {t:"By the time Dad gets home, I <blank> (cook) dinner.",a:["will have cooked"]}
+];
+
+// ==================== ERROR CORRECTION DATA ====================
+const EC_QS = [
+  {wrong:"I will have finish the report by Friday.",
+   error:"finish",correct:"finished",
+   opts:["I will have finished the report by Friday.","I will finish the report by Friday.","I have finished the report by Friday."],
+   ans:0,exp:"Sau 'have' luôn dùng V3 (Past Participle). finish → finished."},
+  {wrong:"By the time she will arrive, we will have prepared everything.",
+   error:"will arrive",correct:"arrives",
+   opts:["By the time she arrives, we will have prepared everything.","By the time she will arrive, we have prepared everything.","By the time she arrived, we will have prepared everything."],
+   ans:0,exp:"Mệnh đề chỉ thời gian (by the time) dùng Hiện tại đơn, KHÔNG dùng 'will'."},
+  {wrong:"They will have build a new bridge by December.",
+   error:"build",correct:"built",
+   opts:["They will have built a new bridge by December.","They will build a new bridge by December.","They have built a new bridge by December."],
+   ans:0,exp:"V3 của 'build' là 'built' (bất quy tắc). Sau 'have' phải dùng V3."},
+  {wrong:"We will finished the project by next week.",
+   error:"will finished",correct:"will have finished",
+   opts:["We will have finished the project by next week.","We will finish the project by next week.","We finished the project by next week."],
+   ans:0,exp:"Future Perfect cần đủ cấu trúc: will + have + V3. Thiếu 'have'."},
+  {wrong:"Will you have complete the course by July?",
+   error:"complete",correct:"completed",
+   opts:["Will you have completed the course by July?","Will you complete the course by July?","Have you completed the course by July?"],
+   ans:0,exp:"Câu hỏi TLHT: Will + S + have + V3. complete → completed."},
+  {wrong:"She won't has received the package before noon.",
+   error:"has",correct:"have",
+   opts:["She won't have received the package before noon.","She won't has receive the package before noon.","She doesn't have received the package before noon."],
+   ans:0,exp:"Sau won't luôn dùng 'have' (nguyên thể), KHÔNG dùng 'has'."},
+  {wrong:"By next year, I will have work here for five years.",
+   error:"work",correct:"worked",
+   opts:["By next year, I will have worked here for five years.","By next year, I will work here for five years.","By next year, I have worked here for five years."],
+   ans:0,exp:"Sau 'will have' phải dùng V3. work → worked."},
+  {wrong:"The company will have deliver all the packages by tomorrow.",
+   error:"deliver",correct:"delivered",
+   opts:["The company will have delivered all the packages by tomorrow.","The company will deliver all the packages by tomorrow.","The company has delivered all the packages by tomorrow."],
+   ans:0,exp:"V3 của 'deliver' là 'delivered'. Sau 'have' luôn dùng V3."},
+  {wrong:"Before the meeting will start, I will have sent the report.",
+   error:"will start",correct:"starts",
+   opts:["Before the meeting starts, I will have sent the report.","Before the meeting will start, I sent the report.","Before the meeting started, I will have sent the report."],
+   ans:0,exp:"Sau 'before' (mệnh đề thời gian) dùng Hiện tại đơn, không dùng 'will'."},
+  {wrong:"They will have save enough money by December.",
+   error:"save",correct:"saved",
+   opts:["They will have saved enough money by December.","They will save enough money by December.","They saved enough money by December."],
+   ans:0,exp:"Sau 'will have' dùng V3. save → saved."},
+  {wrong:"I will have send the email before the meeting starts.",
+   error:"send",correct:"sent",
+   opts:["I will have sent the email before the meeting starts.","I will send the email before the meeting starts.","I have sent the email before the meeting starts."],
+   ans:0,exp:"V3 của 'send' là 'sent' (bất quy tắc). Sau 'have' phải dùng V3."},
+  {wrong:"By the time he will leave, we will have collected everything.",
+   error:"will leave",correct:"leaves",
+   opts:["By the time he leaves, we will have collected everything.","By the time he will leave, we collected everything.","By the time he left, we will have collected everything."],
+   ans:0,exp:"'By the time' + Hiện tại đơn. KHÔNG dùng 'will' trong mệnh đề thời gian."}
+];
+
+// ==================== GLOBALS ====================
+let xp=0, streak=0, stars=0;
+let mcList,mcDone,mcOK,mcI,mcTimer,mcTL;
+let fiList,fiDone,fiOK,fiI,fiTimer,fiTL;
+let ecList,ecDone,ecOK,ecI;
+
+// ==================== UTILS ====================
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function updateXP(){
+  document.getElementById('xpVal').textContent=xp;
+  document.getElementById('streakVal').textContent=streak+' 🔥';
+  document.getElementById('starVal').textContent='⭐ '+stars;
+}
+const goodMsgs=["🔥 Quá đỉnh!","🧠 IQ vô cực!","🎯 Bắn trúng mục tiêu!","✨ Trùm ngữ pháp!","⚡ Nhanh như điện!","🏆 Học trò cưng của Thầy Hiếu!","💎 Não kim cương!","🚀 Phi thẳng lên sao Hỏa!"];
+const badMsgs=["🤡 Hảo hán sai rồi!","🤣 Cô giáo khóc thét!","🐔 Gà mờ quá!","🥲 Lại đánh rơi nhịp nào rồi?","😅 Sai bét nhè!","🐢 Chậm và sai!","💀 Game over cho não!","📚 Về đọc lý thuyết đi bạn ơi!"];
+const timeoutMsgs=["🐢 Hết giờ! Tốc độ rùa bò quá!","⏰ Hết giờ! Bàn phím hỏng à?","😱 Hết giờ! Ngồi ngủ gật à?","🐌 Ốc sên cũng nhanh hơn!"];
+function rGood(){return goodMsgs[Math.floor(Math.random()*goodMsgs.length)]}
+function rBad(){return badMsgs[Math.floor(Math.random()*badMsgs.length)]}
+function rTimeout(){return timeoutMsgs[Math.floor(Math.random()*timeoutMsgs.length)]}
+
+// ==================== SPEAK ====================
+function speak(text){
+  if(!('speechSynthesis' in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=0.85;u.pitch=1;
+  const voices=window.speechSynthesis.getVoices();
+  const enVoice=voices.find(v=>v.lang.startsWith('en'));
+  if(enVoice)u.voice=enVoice;
+  window.speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}
+
+// ==================== NAVIGATION ====================
+function go(s){
+  document.querySelectorAll('.sec').forEach(el=>el.classList.remove('on'));
+  document.getElementById('sec-'+s).classList.add('on');
+  document.querySelectorAll('.nb').forEach(b=>{b.classList.toggle('on',b.dataset.s===s)});
+  if(s==='vocab'){showV();buildVTable();}
+  if(s==='mcdrill')initMC();
+  if(s==='fillin')initFI();
+  if(s==='errcorr')initEC();
+  if(s==='summary')initSum();
+  if(s==='home')updateXP();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+
+function initSum(){
+  document.getElementById('sumMC').textContent=`${mcOK||0}/15`;
+  document.getElementById('sumFI').textContent=`${fiOK||0}/15`;
+  document.getElementById('sumEC').textContent=`${ecOK||0}/12`;
+  document.getElementById('sumXP').textContent=xp;
+  const total=(mcOK||0)+(fiOK||0)+(ecOK||0);
+  const max=15+15+12;
+  const pct=total/max;
+  let medal='🏅',cmt='🔥 Cháy quá! Trùm ngữ pháp Tương Lai Hoàn Thành hiện hình!',starsHTML='⭐⭐⭐⭐⭐';
+  if(pct<0.9){medal='🥇';starsHTML='⭐⭐⭐⭐';cmt='👏 Xuất sắc! Chỉ cần luyện thêm chút nữa là Perfect!';}
+  if(pct<0.7){medal='🥈';starsHTML='⭐⭐⭐';cmt='👍 Khá lắm! Nhưng thầy Hiếu vẫn muốn bạn làm tốt hơn!';}
+  if(pct<0.5){medal='🥉';starsHTML='⭐⭐';cmt='😅 Thầy Hiếu đang nhìn bạn đầy thất vọng... Học lại lý thuyết đi!';}
+  if(pct<0.3){medal='💩';starsHTML='⭐';cmt='😭 Về nhà học lại từ đầu ngay và luôn! Cô không muốn nói lần 2!';}
+  document.getElementById('sumMedal').textContent=medal;
+  document.getElementById('sumComment').textContent=cmt;
+  document.getElementById('sumStars').textContent=starsHTML;
+}
+
+// ==================== VOCAB TABLE ====================
+function buildVTable(){
+  const groups=[{label:'A. ĐỘNG TỪ — VERBS',filter:'v.'},{label:'B. DANH TỪ — NOUNS',filter:'n.'}];
+  let html='<tr><th style="width:5%">#</th><th style="width:8%">🔊</th><th style="width:20%">Từ vựng</th><th style="width:18%">Phiên âm</th><th style="width:8%">Loại</th><th style="width:16%">V2/V3</th><th>Nghĩa</th></tr>';
+  let idx=1;
+  groups.forEach(g=>{
+    const items=VOCAB.filter(v=>v.type===g.filter);
+    if(items.length===0)return;
+    html+=`<tr><td colspan="7" style="background:rgba(168,85,247,.08);font-weight:800;color:var(--purple);padding:10px 14px;font-size:.95rem">${g.label}</td></tr>`;
+    items.forEach(v=>{
+      let v2v3 = v.type==='v.' ? `<span style="font-size:0.85em;color:var(--text3)">${v.v2}<br>${v.v3}</span>` : '–';
+      html+=`<tr>
+        <td style="color:var(--text3)">${idx++}</td>
+        <td><button class="audio-btn small" onclick="event.stopPropagation();speak('${v.word}')">🔊</button></td>
+        <td class="vt-word">${v.word}</td>
+        <td class="vt-ipa">${v.ipa}</td>
+        <td class="vt-type">${v.type}</td>
+        <td>${v2v3}</td>
+        <td>${v.mn}</td>
+      </tr>`;
+    });
+  });
+  document.getElementById('vtableBody').innerHTML=html;
+}
+
+// ==================== VOCAB FLASHCARD ====================
+let vIdx=0;
+function showV(){
+  const v=VOCAB[vIdx];
+  let v3Info = v.v3 ? `<div style="margin-top:8px;font-size:.85rem;color:var(--text2)">V3: <b style="color:var(--orange)">${v.v3}</b></div>` : '';
+  let v3Back = v.v3 ? `<div style="margin-top:8px;font-size:.9rem;color:var(--orange)">V2: ${v.v2} | V3: ${v.v3}</div>` : '';
+  document.getElementById('vfront').innerHTML=`<div class="vw">${v.word}</div><div class="vipa">${v.ipa}</div><div class="vtype">${v.type}</div>${v3Info}<button class="audio-btn" onclick="event.stopPropagation();speak('${v.word}')">🔊</button>`;
+  document.getElementById('vback').innerHTML=`<div class="vmn">${v.mn}</div><div class="vipa">${v.ipa}</div><div class="vtype">${v.type}</div>${v3Back}<button class="audio-btn" onclick="event.stopPropagation();speak('${v.word}')">🔊</button>`;
+  document.getElementById('vcard').classList.remove('flip');
+  document.getElementById('vcount').textContent=`${vIdx+1}/${VOCAB.length}`;
+  document.getElementById('vprog').style.width=((vIdx+1)/VOCAB.length*100)+'%';
+}
+function flipV(){document.getElementById('vcard').classList.toggle('flip')}
+function nextV(){vIdx=(vIdx+1)%VOCAB.length;showV()}
+function prevV(){vIdx=(vIdx-1+VOCAB.length)%VOCAB.length;showV()}
+
+// ==================== MC DRILL ====================
+function initMC(){
+  mcList=shuffle([...MC_QS]).slice(0,15);mcDone=0;mcOK=0;mcI=0;
+  updateMCScore();showMCQ();
+}
+function showMCQ(){
+  if(mcI>=mcList.length){
+    if(mcTimer)clearInterval(mcTimer);
+    let msg='🏆 Học trò cưng của thầy Hiếu!',emoji='🎉';
+    if(mcOK<10){msg='😂 Cô giáo khóc thét!';emoji='😅';}
+    if(mcOK<6){msg='🐔 Bị bắt quả tang chưa học bài!';emoji='💀';}
+    if(mcOK>=13){stars++;emoji='🌟';}
+    document.getElementById('mcArea').innerHTML=`<div class="mc-card" style="text-align:center;padding:44px 24px"><div style="font-size:4rem;margin-bottom:12px;animation:pop .5s ease">${emoji}</div><h3 style="color:var(--cyan);font-size:1.5rem;margin-bottom:12px">${msg}</h3><p style="font-size:1.2rem">Đúng <strong>${mcOK}/${mcList.length}</strong> câu</p><button class="btn bs" style="margin-top:22px" onclick="initMC()">🔄 Chơi lại từ đầu</button></div>`;
+    document.getElementById('mcTimer').textContent='✓';
+    return;
+  }
+  const q=mcList[mcI];
+  const opts=shuffle([...q.opts]).map(o=>`<div class="mc-opt" onclick="ansMC(this,'${o.replace(/'/g,"\\'")}')">${o}</div>`).join('');
+  document.getElementById('mcArea').innerHTML=`<div class="mc-card"><div class="mc-q"><b>Câu ${mcI+1}/${mcList.length}:</b> ${q.q}</div><div class="mc-opts">${opts}</div><div class="mc-fb" id="mc-fb"></div></div><div style="text-align:center;margin-top:14px"><button class="btn bp" id="mcNxt" style="display:none" onclick="mcNext()">Tiếp tục ⏭️</button></div>`;
+  startMCTimer();
+}
+function startMCTimer(){
+  mcTL=10;
+  const el=document.getElementById('mcTimer');el.textContent=mcTL;el.classList.remove('danger');
+  if(mcTimer)clearInterval(mcTimer);
+  mcTimer=setInterval(()=>{
+    mcTL--;el.textContent=mcTL;
+    if(mcTL<=3)el.classList.add('danger');
+    if(mcTL<=0){clearInterval(mcTimer);mcTimeUp();}
+  },1000);
+}
+function mcTimeUp(){
+  const q=mcList[mcI];const fb=document.getElementById('mc-fb');
+  document.querySelectorAll('.mc-opt').forEach(o=>{
+    o.classList.add('tdis');
+    if(o.textContent===q.ans)o.classList.add('tok');
+  });
+  const rm=rTimeout();
+  fb.innerHTML=`${rm}<br>Đáp án: <strong>${q.ans}</strong><br><span style="color:var(--text2)">${q.exp}</span>`;
+  fb.style.display='block';fb.style.color='var(--orange)';fb.style.borderLeft='4px solid var(--orange)';
+  streak=0;mcDone++;updateMCScore();
+  document.getElementById('mcNxt').style.display='inline-flex';
+}
+function ansMC(el,val){
+  if(mcTimer)clearInterval(mcTimer);
+  if(el.classList.contains('tdis'))return;
+  const q=mcList[mcI];const fb=document.getElementById('mc-fb');
+  document.querySelectorAll('.mc-opt').forEach(o=>{
+    o.classList.add('tdis');
+    if(o.textContent===q.ans)o.classList.add('tok');
+  });
+  if(val===q.ans){
+    el.classList.add('tok');
+    const rm=rGood();fb.innerHTML=`${rm}<br><span style="color:var(--text2)">${q.exp}</span>`;
+    fb.style.color='var(--green)';fb.style.borderLeft='4px solid var(--green)';
+    mcOK++;xp+=2;streak++;
+    if(streak>=3){xp++;toast('🔥 Combo x'+streak+' — Bonus +1 XP!')}
+  }else{
+    el.classList.add('tno');
+    const rm=rBad();fb.innerHTML=`${rm}<br>Đáp án đúng: <strong>${q.ans}</strong><br><span style="color:var(--text2)">${q.exp}</span>`;
+    fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0;
+  }
+  fb.style.display='block';mcDone++;updateMCScore();
+  document.getElementById('mcNxt').style.display='inline-flex';
+}
+function mcNext(){mcI++;showMCQ()}
+function updateMCScore(){
+  document.getElementById('mcScore').textContent=`${mcOK} / 15`;
+  document.getElementById('mcBar').style.width=(mcDone/15*100)+'%';
+}
+
+// ==================== FILL-IN ====================
+function initFI(){
+  fiList=shuffle([...FI_QS]).slice(0,15);fiDone=0;fiOK=0;fiI=0;
+  updateFIScore();showFIQ();
+}
+function showFIQ(){
+  if(fiI>=fiList.length){
+    if(fiTimer)clearInterval(fiTimer);
+    let msg='🎉 Đỉnh cao chia động từ!',emoji='🏆';
+    if(fiOK<10){msg='😅 Bấm nhầm hay chưa thuộc bài thế?';emoji='😐';}
+    if(fiOK<6){msg='😭 Về học lại ngay và luôn!';emoji='💀';}
+    if(fiOK>=13){stars++;emoji='🌟';}
+    document.getElementById('fiArea').innerHTML=`<div class="mc-card" style="text-align:center;padding:44px 24px"><div style="font-size:4rem;margin-bottom:12px;animation:pop .5s ease">${emoji}</div><h3 style="color:var(--cyan);font-size:1.5rem;margin-bottom:12px">${msg}</h3><p style="font-size:1.2rem">Đúng <strong>${fiOK}/${fiList.length}</strong> câu</p><button class="btn bs" style="margin-top:22px" onclick="initFI()">🔄 Gõ lại từ đầu</button></div>`;
+    document.getElementById('fiTimer').textContent='✓';
+    return;
+  }
+  const q=fiList[fiI];
+  let parts=q.t.split('<blank>');
+  let html=`<div class="mc-card" id="fic${fiI}"><div class="mc-q"><b>Câu ${fiI+1}/${fiList.length}:</b> `;
+  parts.forEach((p,i)=>{
+    html+=p;
+    if(i<q.a.length) html+=`<input class="cj-inp" id="fii${fiI}_${i}" placeholder="..." autocomplete="off">`;
+  });
+  html+=`</div><div class="mc-fb" id="fif${fiI}"></div></div>`;
+  html+=`<div style="text-align:center;margin-top:14px;display:flex;gap:12px;justify-content:center"><button class="btn bg" onclick="checkFI()">✅ Kiểm tra</button><button class="btn bp" id="fiNxt" style="display:none" onclick="fiNext()">Tiếp tục ⏭️</button></div>`;
+  document.getElementById('fiArea').innerHTML=html;
+  setTimeout(()=>{const inp=document.getElementById(`fii${fiI}_0`);if(inp)inp.focus()},100);
+  startFITimer();
+}
+function startFITimer(){
+  fiTL=20;
+  const el=document.getElementById('fiTimer');el.textContent=fiTL;el.classList.remove('danger');
+  if(fiTimer)clearInterval(fiTimer);
+  fiTimer=setInterval(()=>{
+    fiTL--;el.textContent=fiTL;
+    if(fiTL<=5)el.classList.add('danger');
+    if(fiTL<=0){clearInterval(fiTimer);fiTimeUp();}
+  },1000);
+}
+function fiTimeUp(){
+  const q=fiList[fiI];const fb=document.getElementById('fif'+fiI);
+  q.a.forEach((ans,bi)=>{
+    const inp=document.getElementById(`fii${fiI}_${bi}`);
+    inp.disabled=true;inp.classList.add('inp-no');
+  });
+  const rm=rTimeout();
+  fb.innerHTML=`${rm}<br>Đáp án đúng: <strong>${q.a.join(' / ').replace(/\|/g,' hoặc ')}</strong>`;
+  fb.style.display='block';fb.style.color='var(--orange)';fb.style.borderLeft='4px solid var(--orange)';
+  streak=0;fiDone++;updateFIScore();
+  document.getElementById('fiNxt').style.display='inline-flex';
+}
+function checkFI(){
+  if(fiTimer)clearInterval(fiTimer);
+  const q=fiList[fiI];const fb=document.getElementById('fif'+fiI);
+  let allOK=true;
+  q.a.forEach((ans,bi)=>{
+    const inp=document.getElementById(`fii${fiI}_${bi}`);
+    const u=inp.value.trim().toLowerCase().replace(/\s+/g,' ').replace(/['ʼ]/g,"'");
+    inp.disabled=true;
+    const validAns=ans.toLowerCase().split('|');
+    if(validAns.includes(u)){inp.classList.add('inp-ok')}
+    else{inp.classList.add('inp-no');allOK=false}
+  });
+  if(allOK){
+    const rm=rGood();fb.innerHTML=rm;fb.style.color='var(--green)';fb.style.borderLeft='4px solid var(--green)';
+    fiOK++;xp+=3;streak++;
+    if(streak>=3){xp++;toast('🔥 Combo x'+streak+' — Bonus +1 XP!')}
+  }else{
+    const rm=rBad();
+    fb.innerHTML=`${rm}<br>Đáp án đúng: <strong>${q.a.join(' / ').replace(/\|/g,' hoặc ')}</strong>`;
+    fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0;
+  }
+  fb.style.display='block';fiDone++;updateFIScore();
+  document.getElementById('fiNxt').style.display='inline-flex';
+}
+function fiNext(){fiI++;showFIQ()}
+function updateFIScore(){
+  document.getElementById('fiScore').textContent=`${fiOK} / 15`;
+  document.getElementById('fiBar').style.width=(fiDone/15*100)+'%';
+}
+
+// ==================== ERROR CORRECTION ====================
+function initEC(){
+  ecList=shuffle([...EC_QS]).slice(0,12);ecDone=0;ecOK=0;ecI=0;
+  updateECScore();showECQ();
+}
+function showECQ(){
+  if(ecI>=ecList.length){
+    let msg='🏆 Mắt tinh như đại bàng!',emoji='🎉';
+    if(ecOK<8){msg='😂 Mắt mờ hay não mờ?';emoji='😅';}
+    if(ecOK<5){msg='😭 Về ôn lại ngữ pháp ngay!';emoji='💀';}
+    if(ecOK>=10){stars++;emoji='🌟';}
+    document.getElementById('ecArea').innerHTML=`<div class="mc-card" style="text-align:center;padding:44px 24px"><div style="font-size:4rem;margin-bottom:12px;animation:pop .5s ease">${emoji}</div><h3 style="color:var(--cyan);font-size:1.5rem;margin-bottom:12px">${msg}</h3><p style="font-size:1.2rem">Đúng <strong>${ecOK}/${ecList.length}</strong> câu</p><button class="btn bs" style="margin-top:22px" onclick="initEC()">🔄 Sửa lại từ đầu</button></div>`;
+    return;
+  }
+  const q=ecList[ecI];
+  // Highlight the error in the wrong sentence
+  const highlightedWrong = q.wrong.replace(q.error, `<span class="ec-err">${q.error}</span>`);
+
+  let optsHTML = '';
+  const shuffledIdxs = shuffle([0,1,2]);
+  shuffledIdxs.forEach(idx=>{
+    optsHTML+=`<label class="ec-radio" data-idx="${idx}" onclick="selectEC(this)">
+      <input type="radio" name="ec${ecI}" value="${idx}">
+      <span>${q.opts[idx]}</span>
+    </label>`;
+  });
+
+  document.getElementById('ecArea').innerHTML=`
+    <div class="mc-card">
+      <div class="mc-q"><b>Câu ${ecI+1}/${ecList.length}:</b> Câu sau có lỗi sai. Hãy chọn cách sửa đúng:</div>
+      <div class="ec-sentence">❌ ${highlightedWrong}</div>
+      <div class="ec-radio-group" id="ecOpts">${optsHTML}</div>
+      <div style="text-align:center;margin-top:14px;display:flex;gap:12px;justify-content:center">
+        <button class="btn bg" id="ecCheckBtn" onclick="checkEC()" disabled>✅ Xác nhận</button>
+        <button class="btn bp" id="ecNxt" style="display:none" onclick="ecNext()">Tiếp tục ⏭️</button>
+      </div>
+      <div class="mc-fb" id="ecFb"></div>
+    </div>`;
+}
+function selectEC(el){
+  document.querySelectorAll('.ec-radio').forEach(r=>r.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('input').checked=true;
+  document.getElementById('ecCheckBtn').disabled=false;
+}
+function checkEC(){
+  const q=ecList[ecI];
+  const selected=document.querySelector('input[name="ec'+ecI+'"]:checked');
+  if(!selected)return;
+  const val=parseInt(selected.value);
+  const fb=document.getElementById('ecFb');
+
+  // Disable all options
+  document.querySelectorAll('.ec-radio').forEach(r=>{
+    const idx=parseInt(r.dataset.idx);
+    r.style.pointerEvents='none';
+    if(idx===q.ans) r.classList.add('correct');
+    else if(r.classList.contains('selected')&&idx!==q.ans) r.classList.add('wrong');
+    else r.style.opacity='0.4';
+  });
+
+  if(val===q.ans){
+    const rm=rGood();
+    fb.innerHTML=`${rm}<br><span style="color:var(--text2)">${q.exp}</span>`;
+    fb.style.color='var(--green)';fb.style.borderLeft='4px solid var(--green)';
+    ecOK++;xp+=3;streak++;
+    if(streak>=3){xp++;toast('🔥 Combo x'+streak+' — Bonus +1 XP!')}
+  }else{
+    const rm=rBad();
+    fb.innerHTML=`${rm}<br>Đáp án đúng: <strong>${q.opts[q.ans]}</strong><br><span style="color:var(--text2)">${q.exp}</span>`;
+    fb.style.color='var(--red)';fb.style.borderLeft='4px solid var(--red)';streak=0;
+  }
+  fb.style.display='block';ecDone++;updateECScore();
+  document.getElementById('ecCheckBtn').style.display='none';
+  document.getElementById('ecNxt').style.display='inline-flex';
+}
+function ecNext(){ecI++;showECQ()}
+function updateECScore(){
+  document.getElementById('ecScore').textContent=`${ecOK} / 12`;
+  document.getElementById('ecBar').style.width=(ecDone/12*100)+'%';
+}
+
+// ==================== INIT ====================
+buildVTable();
+updateXP();
+</script>
+</body>
+</html>

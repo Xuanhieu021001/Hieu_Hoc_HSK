@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VocabMaster - Luyện Từ Vựng Tiếng Anh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+/* style.css - Premium Dark Theme */
+:root {
+    --bg-color: #0a0a1a;
+    --card-bg: rgba(26, 26, 46, 0.9);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --primary: #6C5CE7;
+    --primary-gradient: linear-gradient(135deg, #6C5CE7, #a855f7);
+    --success: #00B894;
+    --error: #FF7675;
+    --warning: #FDCB6E;
+    --text-main: #f1f1f1;
+    --text-muted: #8892b0;
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-hover: rgba(255, 255, 255, 0.1);
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* Summary Table */
+.summary-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: var(--transition);
+}
+.summary-table tbody tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+.summary-table td {
+    padding: 15px;
+    vertical-align: middle;
+}
+.st-word {
+    color: var(--primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.st-pronunciation {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+.st-meaning {
+    color: var(--success);
+    font-size: 1.1rem;
+}
+.st-example {
+    font-style: italic;
+    margin-bottom: 5px;
+}
+.st-example-meaning {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+.st-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.st-btn-speak {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.st-btn-speak:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.1);
+}
+
+/* Scrollbar for Summary Table */
+.table-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.table-container::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.1);
+}
+.table-container::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--surface-hover);
+    border-radius: 4px;
+}
+
+#app-container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography */
+.gradient-text {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 25px 0 15px 0;
+    border-left: 4px solid var(--primary);
+    padding-left: 10px;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Home Screen Stats */
+.dashboard-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(12px);
+    margin-bottom: 20px;
+}
+
+.progress-ring-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.progress-ring__circle-bg {
+    stroke: var(--surface);
+}
+
+.progress-ring__circle {
+    stroke: var(--primary);
+    stroke-dasharray: 326.72;
+    stroke-dashoffset: 326.72;
+    transition: stroke-dashoffset 1s ease-in-out;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.progress-ring-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.progress-ring-text span {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.progress-ring-text small {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.stats-row {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+    justify-content: space-around;
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.stat-value.success { color: var(--success); }
+.stat-value.warning { color: var(--warning); }
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Category Chips */
+.chip-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.category-chip {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.category-chip:hover {
+    background: var(--surface-hover);
+}
+
+.category-chip.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.category-chip .chip-count {
+    font-size: 0.8rem;
+    background: rgba(0,0,0,0.3);
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+/* Mode Cards */
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.mode-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(12px);
+    text-align: center;
+}
+
+.mode-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
+}
+
+.mode-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.mode-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.mode-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Game Screens Layout */
+.game-screen {
+    justify-content: space-between;
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid var(--card-border);
+}
+
+.progress-bar-container {
+    flex: 1;
+    height: 10px;
+    background: var(--surface);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--primary-gradient);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.progress-text, .score-display, .timer-display {
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.game-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* Buttons */
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+.btn-icon {
+    background: var(--surface);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: 0.2s;
+    border: 1px solid var(--card-border);
+}
+
+.btn-icon:hover {
+    background: var(--surface-hover);
+    transform: scale(1.1);
+}
+
+.btn-primary, .btn-secondary, .btn-nav {
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.5);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: white;
+    border: 1px solid var(--card-border);
+}
+
+.btn-secondary:hover {
+    background: var(--surface-hover);
+}
+
+.btn-nav {
+    background: var(--surface);
+    color: white;
+    border: 1px solid var(--card-border);
+    flex: 1;
+    max-width: 150px;
+}
+
+.btn-nav:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Flashcards */
+.scene--card {
+    width: 100%;
+    max-width: 400px;
+    height: 300px;
+    perspective: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.card__face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card__face--back {
+    transform: rotateY(180deg);
+}
+
+.fc-word {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.fc-pronunciation {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.fc-example {
+    font-style: italic;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.fc-meaning {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--success);
+}
+
+.fc-example-meaning {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.fc-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.speech-result {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    height: 20px;
+}
+
+.hint-text {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* Quiz Options */
+.question-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.quiz-question {
+    font-size: 2rem;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+}
+
+.btn-option {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.1rem;
+    transition: 0.2s;
+}
+
+.btn-option:hover {
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+}
+
+.btn-option.correct {
+    background: rgba(0, 184, 148, 0.2);
+    border-color: var(--success);
+    color: var(--success);
+    animation: pulse 1s infinite;
+}
+
+.btn-option.wrong {
+    background: rgba(255, 118, 117, 0.2);
+    border-color: var(--error);
+    color: var(--error);
+    animation: shake 0.5s;
+}
+
+/* Inputs */
+.input-group {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+    margin: 20px 0;
+}
+
+input[type="text"] {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.1rem;
+    font-family: inherit;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-srs {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    transition: var(--transition);
+    text-transform: uppercase;
+}
+.btn-srs-wrong { background: rgba(255, 118, 117, 0.2); border: 1px solid var(--error); color: var(--error); }
+.btn-srs-wrong:hover { background: var(--error); color: white; }
+
+.btn-srs-hard { background: rgba(253, 203, 110, 0.2); border: 1px solid var(--warning); color: var(--warning); }
+.btn-srs-hard:hover { background: var(--warning); color: #2d3436; }
+
+.btn-srs-easy { background: rgba(0, 184, 148, 0.2); border: 1px solid var(--success); color: var(--success); }
+.btn-srs-easy:hover { background: var(--success); color: white; }
+
+.feedback-msg {
+    min-height: 24px;
+    margin-top: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Matching */
+.match-columns {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.match-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.match-item {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.match-item:hover {
+    background: var(--surface-hover);
+}
+
+.match-item.selected {
+    background: rgba(108, 92, 231, 0.3);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(108, 92, 231, 0.5);
+}
+
+.match-item.correct {
+    border-color: var(--success);
+    background: rgba(0, 184, 148, 0.2);
+    animation: scaleOut 0.5s forwards;
+}
+
+.match-item.wrong {
+    border-color: var(--error);
+    background: rgba(255, 118, 117, 0.2);
+    animation: shake 0.5s;
+}
+
+/* Common text alignments for typing/fill */
+.typing-meaning, .fill-sentence {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.typing-pronunciation, .fill-pronunciation {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.typing-example, .fill-meaning {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Result Screen */
+.result-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    max-width: 500px;
+    margin: auto;
+    width: 100%;
+}
+
+.result-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.result-score {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.score-percent {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.result-msg {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.wrong-answers-container {
+    text-align: left;
+    background: var(--surface);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.wrong-answers-container h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--error);
+}
+
+.wrong-answers-list {
+    list-style: none;
+}
+
+.wrong-answers-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--card-border);
+    font-size: 0.9rem;
+}
+
+.wrong-answers-list li:last-child {
+    border-bottom: none;
+}
+
+.result-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 184, 148, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0); }
+}
+
+@keyframes scaleOut {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.5; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    animation: fall linear forwards;
+    z-index: 9999;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    .match-columns {
+        flex-direction: row;
+        gap: 10px;
+    }
+    .input-group {
+        flex-direction: column;
+    }
+    .btn-submit-typing, .btn-submit-fill {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app-container">
+        
+        <!-- HOME SCREEN -->
+        <section id="home-screen" class="screen active">
+            <header>
+                <h1 class="gradient-text">VocabMaster</h1>
+                <p class="subtitle">Luyện Từ Vựng Tiếng Anh Premium</p>
+            </header>
+
+            <div class="dashboard-stats">
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="progress-ring__circle-bg" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                        <circle class="progress-ring__circle" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                    </svg>
+                    <div class="progress-ring-text">
+                        <span id="overall-percent">0%</span>
+                        <small>Đã thuộc</small>
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-total">0</div>
+                        <div class="stat-label">Tổng từ</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value success" id="stat-learned">0</div>
+                        <div class="stat-label">Đã thuộc</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value warning" id="stat-accuracy">0%</div>
+                        <div class="stat-label">Chính xác</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">Chọn chủ đề</div>
+            <div id="category-container" class="chip-container">
+                <!-- Categories injected by JS -->
+            </div>
+
+            <div class="section-title">Chế độ học</div>
+            <div class="mode-grid">
+                <div class="mode-card" data-mode="summary" style="border: 1px solid var(--primary); background: rgba(108, 92, 231, 0.1);">
+                    <div class="mode-icon">📖</div>
+                    <h3 style="color: var(--primary);">Bảng Tổng Hợp</h3>
+                    <p>Xem toàn bộ từ vựng & nghe phát âm</p>
+                </div>
+                <div class="mode-card" data-mode="flashcard">
+                    <div class="mode-icon">📚</div>
+                    <h3>Thẻ ghi nhớ</h3>
+                    <p>Lật thẻ xem nghĩa, luyện phát âm chuẩn</p>
+                </div>
+                <div class="mode-card" data-mode="quiz">
+                    <div class="mode-icon">🎯</div>
+                    <h3>Trắc nghiệm</h3>
+                    <p>Chọn đáp án đúng, kiểm tra trí nhớ</p>
+                </div>
+                <div class="mode-card" data-mode="typing">
+                    <div class="mode-icon">⌨️</div>
+                    <h3>Viết từ</h3>
+                    <p>Nghe và gõ lại từ tiếng Anh</p>
+                </div>
+                <div class="mode-card" data-mode="match">
+                    <div class="mode-icon">🔗</div>
+                    <h3>Nối từ</h3>
+                    <p>Tìm cặp từ tiếng Anh - Việt tương ứng</p>
+                </div>
+                <div class="mode-card" data-mode="fill">
+                    <div class="mode-icon">📝</div>
+                    <h3>Điền từ</h3>
+                    <p>Vận dụng vào câu thực tế</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLASHCARD SCREEN -->
+        <section id="flashcard-screen" class="screen game-screen">
+            <div class="game-header">
+                <button class="btn-icon btn-home">🏠</button>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="progress-text">Câu <span class="current-q">1</span> / <span class="total-q">0</span></div>
+            </div>
+            
+            <div class="game-content flashcard-content">
+                <div class="scene scene--card">
+                    <div class="card">
+                        <div class="card__face card__face--front">
+                            <h2 class="fc-word">Word</h2>
+                            <div class="fc-pronunciation">/pronunciation/</div>
+                            <button class="btn-icon btn-speak">🔊</button>
+                        </div>
+                        <div class="card__face card__face--back">
+                            <h2 class="fc-word-back">Word</h2>
+                            <div class="fc-pronunciation-back">/pronunciation/</div>
+                            <h3 class="fc-meaning" style="margin: 10px 0; color: var(--success);">Meaning</h3>
+                            
+                            <div class="example-box" style="margin-top: 15px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <div class="fc-example" style="font-style: italic; color: var(--text-main); font-size: 1.1rem; margin-bottom: 5px;">Example sentence</div>
+                                <div class="fc-example-meaning" style="color: var(--text-muted); font-size: 0.95rem;">Example translation</div>
+                                <button class="btn-icon btn-speak-example" style="margin-top: 8px; font-size: 1.5rem;" title="Nghe câu ví dụ chậm rãi">🐌 🔊</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="hint-text">Click hoặc Space để lật thẻ</p>
+            </div>
+            
+            <div class="game-footer">
+                <button class="btn-srs btn-srs-wrong">🔴 Quên</button>
+                <button class="btn-srs btn-srs-hard">🟡 Hơi khó</button>
+                <button class="btn-srs btn-srs-easy">🟢 Đã thuộc</button>
+            </div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quiz-screen" class="screen game-screen">
+            <div class="game-header">
+                <button class="btn-icon btn-home">🏠</button>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="progress-text">Câu <span class="current-q">1</span> / <span class="total-q">0</span></div>
+                <div class="score-display">🔥 <span class="streak-count">0</span> | ⭐ <span class="score-count">0</span></div>
+            </div>
+            
+            <div class="game-content">
+                <div class="question-box">
+                    <h2 class="quiz-question">Question</h2>
+                    <button class="btn-icon btn-speak" style="display:none;">🔊</button>
+                </div>
+                <div class="options-grid">
+                    <!-- Options injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TYPING SCREEN (DICTATION) -->
+        <section id="typing-screen" class="screen game-screen">
+            <div class="game-header">
+                <button class="btn-icon btn-home">🏠</button>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="progress-text">Câu <span class="current-q">1</span> / <span class="total-q">0</span></div>
+                <div class="score-display">⭐ <span class="score-count">0</span></div>
+            </div>
+            
+            <div class="game-content typing-content">
+                <div style="font-size: 4rem; cursor: pointer; animation: pulse 2s infinite;" class="btn-speak-dictation">🔊</div>
+                <h2 style="margin: 15px 0;">Nghe và gõ lại từ</h2>
+                <div class="typing-meaning" style="color: var(--text-muted); margin-bottom: 15px; font-size: 1.1rem;">Meaning hint</div>
+                
+                <div class="input-group" style="margin-top: 20px;">
+                    <input type="text" class="typing-input" placeholder="Gõ từ bạn nghe được..." autocomplete="off" style="text-align: center; font-size: 1.5rem;">
+                    <button class="btn-primary btn-submit-typing">Kiểm tra</button>
+                </div>
+                <button class="btn-secondary btn-hint" style="margin-top: 15px;">💡 Xem gợi ý</button>
+                <div class="feedback-msg" style="margin-top: 15px; font-size: 1.2rem;"></div>
+            </div>
+        </section>
+
+        <!-- MATCHING SCREEN -->
+        <section id="match-screen" class="screen game-screen">
+            <div class="game-header">
+                <button class="btn-icon btn-home">🏠</button>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="progress-text">Nhóm <span class="current-q">1</span> / <span class="total-q">0</span></div>
+                <div class="timer-display">⏱ <span class="timer-count">0:00</span></div>
+            </div>
+            
+            <div class="game-content match-content">
+                <div class="match-columns">
+                    <div class="match-col match-col-en"></div>
+                    <div class="match-col match-col-vi"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILL BLANK SCREEN -->
+        <section id="fill-screen" class="screen game-screen">
+            <div class="game-header">
+                <button class="btn-icon btn-home">🏠</button>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="progress-text">Câu <span class="current-q">1</span> / <span class="total-q">0</span></div>
+                <div class="score-display">⭐ <span class="score-count">0</span></div>
+            </div>
+            
+            <div class="game-content fill-content">
+                <h2 class="fill-sentence">Example _____ here.</h2>
+                <div class="fill-meaning">Meaning hint</div>
+                <div class="fill-pronunciation">/pronunciation/</div>
+                <button class="btn-icon btn-speak">🔊</button>
+                
+                <div class="input-group">
+                    <input type="text" class="fill-input" placeholder="Điền từ..." autocomplete="off">
+                    <button class="btn-primary btn-submit-fill">Kiểm tra</button>
+                </div>
+                <div class="feedback-msg"></div>
+            </div>
+        </section>
+
+        <!-- RESULTS SCREEN -->
+        <section id="result-screen" class="screen">
+            <div class="result-card">
+                <h2 class="result-title">Kết Quả</h2>
+                <div class="result-score">
+                    <span class="score-final">0</span> / <span class="total-final">0</span>
+                    <div class="score-percent">0%</div>
+                </div>
+                <div class="result-msg">Message</div>
+                
+                <div class="wrong-answers-container">
+                    <h3>Cần ôn tập lại:</h3>
+                    <ul class="wrong-answers-list"></ul>
+                </div>
+                
+                <div class="result-actions">
+                    <button class="btn-primary btn-replay">Chơi lại</button>
+                    <button class="btn-secondary btn-home-result">🏠 Về Trang Chủ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUMMARY SCREEN -->
+        <section id="summary-screen" class="screen">
+            <div class="game-header">
+                <button class="btn-icon btn-home">🏠</button>
+                <h2>📖 Bảng Tổng Hợp Từ Vựng</h2>
+                <div class="score-display">Tổng số: <span class="summary-total">0</span> từ</div>
+            </div>
+            
+            <div class="game-content" style="padding: 0; width: 100%; display: block;">
+                <div class="table-container" style="overflow-x: auto; overflow-y: auto; max-height: 70vh; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3);">
+                    <table class="summary-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead style="background: rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 10;">
+                            <tr>
+                                <th style="padding: 15px; border-bottom: 2px solid var(--primary); min-width: 200px;">Từ vựng</th>
+                                <th style="padding: 15px; border-bottom: 2px solid var(--primary); min-width: 150px;">Nghĩa</th>
+                                <th style="padding: 15px; border-bottom: 2px solid var(--primary); min-width: 350px;">Câu ví dụ</th>
+                                <th style="padding: 15px; border-bottom: 2px solid var(--primary); min-width: 150px; text-align: center;">Âm thanh</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-tbody">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+window.CATEGORIES = [
+  { id: "pronouns", name: "Đại từ & Sở hữu", icon: "👤", color: "#6C5CE7" },
+  { id: "family", name: "Gia đình", icon: "👨👩👧👦", color: "#E17055" },
+  { id: "people_jobs", name: "Nghề nghiệp", icon: "👔", color: "#00B894" },
+  { id: "food_drinks", name: "Thức ăn & Đồ uống", icon: "🍎", color: "#FDCB6E" },
+  { id: "clothing", name: "Quần áo", icon: "👕", color: "#FAB1A0" },
+  { id: "objects", name: "Đồ vật", icon: "📦", color: "#74B9FF" },
+  { id: "home", name: "Nhà cửa & Nội thất", icon: "🏠", color: "#A29BFE" },
+  { id: "places", name: "Địa điểm", icon: "📍", color: "#E84393" },
+  { id: "time", name: "Thời gian & Ngày", icon: "⏰", color: "#FD79A8" },
+  { id: "nature", name: "Thiên nhiên", icon: "🌿", color: "#55EFC4" },
+  { id: "verbs", name: "Động từ", icon: "🏃", color: "#FF7675" },
+  { id: "adjectives", name: "Tính từ", icon: "✨", color: "#FFEAA7" },
+  { id: "adverbs", name: "Trạng từ", icon: "⚡", color: "#81ECEC" },
+  { id: "school_work", name: "Học tập & Công việc", icon: "📚", color: "#636E72" },
+  { id: "additional", name: "Từ Vựng Bổ Sung", icon: "➕", color: "#FF7675" }
+];
+
+window.VOCAB_DATA = [
+  { id: 1, word: "I", pronunciation: "/aɪ/", meaning: "tôi", example: "I am happy.", exampleMeaning: "Tôi đang vui.", category: "pronouns" },
+  { id: 2, word: "you", pronunciation: "/juː/", meaning: "bạn", example: "You are kind.", exampleMeaning: "Bạn thật tốt bụng.", category: "pronouns" },
+  { id: 3, word: "we", pronunciation: "/wiː/", meaning: "chúng tôi", example: "We go to school.", exampleMeaning: "Chúng tôi đi học.", category: "pronouns" },
+  { id: 4, word: "they", pronunciation: "/ðeɪ/", meaning: "họ", example: "They are playing.", exampleMeaning: "Họ đang chơi.", category: "pronouns" },
+  { id: 5, word: "she", pronunciation: "/ʃiː/", meaning: "cô ấy", example: "She is a teacher.", exampleMeaning: "Cô ấy là giáo viên.", category: "pronouns" },
+  { id: 6, word: "he", pronunciation: "/hiː/", meaning: "anh ấy", example: "He is a doctor.", exampleMeaning: "Anh ấy là bác sĩ.", category: "pronouns" },
+  { id: 7, word: "it", pronunciation: "/ɪt/", meaning: "nó", example: "It is a cat.", exampleMeaning: "Nó là một con mèo.", category: "pronouns" },
+  { id: 8, word: "my", pronunciation: "/maɪ/", meaning: "của tôi", example: "This is my book.", exampleMeaning: "Đây là sách của tôi.", category: "pronouns" },
+  { id: 9, word: "your", pronunciation: "/jɔːr/", meaning: "của bạn", example: "Is this your car?", exampleMeaning: "Đây là ô tô của bạn phải không?", category: "pronouns" },
+  { id: 10, word: "our", pronunciation: "/aʊər/", meaning: "của chúng tôi", example: "This is our house.", exampleMeaning: "Đây là nhà của chúng tôi.", category: "pronouns" },
+  { id: 11, word: "their", pronunciation: "/ðeər/", meaning: "của họ", example: "Their dog is big.", exampleMeaning: "Con chó của họ rất to.", category: "pronouns" },
+  { id: 12, word: "her", pronunciation: "/hɜːr/", meaning: "của cô ấy", example: "Her dress is beautiful.", exampleMeaning: "Váy của cô ấy rất đẹp.", category: "pronouns" },
+  { id: 13, word: "his", pronunciation: "/hɪz/", meaning: "của anh ấy", example: "His shirt is new.", exampleMeaning: "Áo sơ mi của anh ấy mới.", category: "pronouns" },
+  { id: 14, word: "its", pronunciation: "/ɪts/", meaning: "của nó", example: "Its tail is long.", exampleMeaning: "Đuôi của nó dài.", category: "pronouns" },
+  { id: 15, word: "man", pronunciation: "/mæn/", meaning: "người đàn ông", example: "He is a good man.", exampleMeaning: "Anh ấy là một người đàn ông tốt.", category: "family" },
+  { id: 16, word: "woman", pronunciation: "/ˈwʊmən/", meaning: "phụ nữ", example: "She is a beautiful woman.", exampleMeaning: "Cô ấy là một phụ nữ đẹp.", category: "family" },
+  { id: 17, word: "father", pronunciation: "/ˈfɑːðər/", meaning: "bố", example: "My father is tall.", exampleMeaning: "Bố tôi cao.", category: "family" },
+  { id: 18, word: "mother", pronunciation: "/ˈmʌðər/", meaning: "mẹ", example: "My mother is kind.", exampleMeaning: "Mẹ tôi tốt bụng.", category: "family" },
+  { id: 19, word: "brother", pronunciation: "/ˈbrʌðər/", meaning: "anh/em trai", example: "My brother is tall.", exampleMeaning: "Anh trai tôi cao.", category: "family" },
+  { id: 20, word: "sister", pronunciation: "/ˈsɪstər/", meaning: "chị/em gái", example: "My sister is cute.", exampleMeaning: "Em gái tôi dễ thương.", category: "family" },
+  { id: 21, word: "baby", pronunciation: "/ˈbeɪbi/", meaning: "em bé", example: "The baby is crying.", exampleMeaning: "Em bé đang khóc.", category: "family" },
+  { id: 22, word: "child", pronunciation: "/tʃaɪld/", meaning: "đứa trẻ", example: "The child is playing.", exampleMeaning: "Đứa trẻ đang chơi.", category: "family" },
+  { id: 23, word: "children", pronunciation: "/ˈtʃɪldrən/", meaning: "trẻ em", example: "The children are playing.", exampleMeaning: "Trẻ em đang chơi.", category: "family" },
+  { id: 24, word: "uncle", pronunciation: "/ˈʌŋkl/", meaning: "chú, bác", example: "My uncle is a doctor.", exampleMeaning: "Chú tôi là bác sĩ.", category: "family" },
+  { id: 25, word: "aunt", pronunciation: "/ɑːnt/", meaning: "dì, cô", example: "My aunt is nice.", exampleMeaning: "Dì tôi rất tốt.", category: "family" },
+  { id: 26, word: "parent", pronunciation: "/ˈpeərənt/", meaning: "bố/mẹ", example: "I love my parents.", exampleMeaning: "Tôi yêu bố mẹ tôi.", category: "family" },
+  { id: 27, word: "daughter", pronunciation: "/ˈdɔːtər/", meaning: "con gái", example: "My daughter is cute.", exampleMeaning: "Con gái tôi dễ thương.", category: "family" },
+  { id: 28, word: "son", pronunciation: "/sʌn/", meaning: "con trai", example: "My son is tall.", exampleMeaning: "Con trai tôi cao.", category: "family" },
+  { id: 29, word: "grandfather", pronunciation: "/ˈɡrænfɑːðər/", meaning: "ông", example: "My grandfather is kind.", exampleMeaning: "Ông tôi rất tốt.", category: "family" },
+  { id: 30, word: "grandmother", pronunciation: "/ˈɡrænmʌðər/", meaning: "bà", example: "My grandmother is old.", exampleMeaning: "Bà tôi đã già.", category: "family" },
+  { id: 31, word: "cousin", pronunciation: "/ˈkʌzn/", meaning: "anh/chị/em họ", example: "He is my cousin.", exampleMeaning: "Anh ấy là anh họ tôi.", category: "family" },
+  { id: 32, word: "brother-in-law", pronunciation: "/ˈbrʌðər ɪn lɔː/", meaning: "anh/em rể", example: "He is my brother-in-law.", exampleMeaning: "Anh ấy là anh rể tôi.", category: "family" },
+  { id: 33, word: "sister-in-law", pronunciation: "/ˈsɪstər ɪn lɔː/", meaning: "chị/em dâu", example: "She is my sister-in-law.", exampleMeaning: "Cô ấy là chị dâu tôi.", category: "family" },
+  { id: 34, word: "teacher", pronunciation: "/ˈtiːtʃər/", meaning: "giáo viên", example: "She is my teacher.", exampleMeaning: "Cô ấy là giáo viên của tôi.", category: "people_jobs" },
+  { id: 35, word: "student", pronunciation: "/ˈstjuːdənt/", meaning: "học sinh", example: "I am a student.", exampleMeaning: "Tôi là một học sinh.", category: "people_jobs" },
+  { id: 36, word: "doctor", pronunciation: "/ˈdɒktər/", meaning: "bác sĩ", example: "He is a doctor.", exampleMeaning: "Anh ấy là bác sĩ.", category: "people_jobs" },
+  { id: 37, word: "lawyer", pronunciation: "/ˈlɔɪər/", meaning: "luật sư", example: "She is a lawyer.", exampleMeaning: "Cô ấy là luật sư.", category: "people_jobs" },
+  { id: 38, word: "firefighter", pronunciation: "/ˈfaɪəfaɪtər/", meaning: "lính cứu hỏa", example: "He is a firefighter.", exampleMeaning: "Anh ấy là lính cứu hỏa.", category: "people_jobs" },
+  { id: 39, word: "friend", pronunciation: "/frend/", meaning: "bạn bè", example: "You are my friend.", exampleMeaning: "Bạn là bạn của tôi.", category: "people_jobs" },
+  { id: 40, word: "classmate", pronunciation: "/ˈklɑːsmeɪt/", meaning: "bạn cùng lớp", example: "She is my classmate.", exampleMeaning: "Cô ấy là bạn cùng lớp của tôi.", category: "people_jobs" },
+  { id: 41, word: "dentist", pronunciation: "/ˈdentɪst/", meaning: "nha sĩ", example: "I go to the dentist.", exampleMeaning: "Tôi đi gặp nha sĩ.", category: "people_jobs" },
+  { id: 42, word: "artist", pronunciation: "/ˈɑːtɪst/", meaning: "nghệ sĩ, họa sĩ", example: "She is an artist.", exampleMeaning: "Cô ấy là một nghệ sĩ.", category: "people_jobs" },
+  { id: 43, word: "mechanic", pronunciation: "/mɪˈkænɪk/", meaning: "thợ sửa chữa", example: "He is a mechanic.", exampleMeaning: "Anh ấy là thợ sửa xe.", category: "people_jobs" },
+  { id: 44, word: "boss", pronunciation: "/bɔːs/", meaning: "sếp", example: "My boss is nice.", exampleMeaning: "Sếp của tôi rất tốt.", category: "people_jobs" },
+  { id: 45, word: "president", pronunciation: "/ˈprezɪdənt/", meaning: "chủ tịch", example: "He is the president.", exampleMeaning: "Ông ấy là chủ tịch.", category: "people_jobs" },
+  { id: 46, word: "police", pronunciation: "/pəˈliːs/", meaning: "cảnh sát", example: "Call the police!", exampleMeaning: "Gọi cảnh sát đi!", category: "people_jobs" },
+  { id: 47, word: "thief", pronunciation: "/θiːf/", meaning: "tên trộm", example: "Catch the thief!", exampleMeaning: "Bắt lấy tên trộm!", category: "people_jobs" },
+  { id: 48, word: "customer", pronunciation: "/ˈkʌstəmər/", meaning: "khách hàng", example: "The customer is always right.", exampleMeaning: "Khách hàng luôn đúng.", category: "people_jobs" },
+  { id: 49, word: "visitor", pronunciation: "/ˈvɪzɪtər/", meaning: "du khách, khách", example: "We have a visitor.", exampleMeaning: "Chúng ta có một vị khách.", category: "people_jobs" },
+  { id: 50, word: "guest", pronunciation: "/ɡest/", meaning: "khách", example: "Be our guest.", exampleMeaning: "Hãy làm khách của chúng tôi.", category: "people_jobs" },
+  { id: 51, word: "people", pronunciation: "/ˈpiːpl/", meaning: "mọi người", example: "There are many people.", exampleMeaning: "Có rất nhiều người.", category: "people_jobs" },
+  { id: 52, word: "committee", pronunciation: "/kəˈmɪti/", meaning: "ủy ban", example: "The committee will decide.", exampleMeaning: "Ủy ban sẽ quyết định.", category: "people_jobs" },
+  { id: 53, word: "dog", pronunciation: "/dɒɡ/", meaning: "con chó", example: "I have a dog.", exampleMeaning: "Tôi có một con chó.", category: "objects" },
+  { id: 54, word: "cat", pronunciation: "/kæt/", meaning: "con mèo", example: "The cat is sleeping.", exampleMeaning: "Con mèo đang ngủ.", category: "objects" },
+  { id: 55, word: "book", pronunciation: "/bʊk/", meaning: "sách", example: "I read a book.", exampleMeaning: "Tôi đọc một cuốn sách.", category: "objects" },
+  { id: 56, word: "car", pronunciation: "/kɑːr/", meaning: "ô tô", example: "I drive a car.", exampleMeaning: "Tôi lái một chiếc ô tô.", category: "objects" },
+  { id: 57, word: "box", pronunciation: "/bɒks/", meaning: "cái hộp", example: "The box is heavy.", exampleMeaning: "Cái hộp rất nặng.", category: "objects" },
+  { id: 58, word: "bag", pronunciation: "/bæɡ/", meaning: "cái túi", example: "My bag is heavy.", exampleMeaning: "Túi của tôi nặng.", category: "objects" },
+  { id: 59, word: "desk", pronunciation: "/desk/", meaning: "bàn học", example: "My desk is clean.", exampleMeaning: "Bàn học của tôi sạch sẽ.", category: "objects" },
+  { id: 60, word: "chair", pronunciation: "/tʃeər/", meaning: "cái ghế", example: "Sit on the chair.", exampleMeaning: "Hãy ngồi lên ghế.", category: "objects" },
+  { id: 61, word: "pillow", pronunciation: "/ˈpɪləʊ/", meaning: "cái gối", example: "The pillow is soft.", exampleMeaning: "Cái gối rất mềm.", category: "objects" },
+  { id: 62, word: "clock", pronunciation: "/klɒk/", meaning: "đồng hồ", example: "Look at the clock.", exampleMeaning: "Hãy nhìn đồng hồ.", category: "objects" },
+  { id: 63, word: "keyboard", pronunciation: "/ˈkiːbɔːrd/", meaning: "bàn phím", example: "The keyboard is new.", exampleMeaning: "Bàn phím mới.", category: "objects" },
+  { id: 64, word: "laptop", pronunciation: "/ˈlæptɒp/", meaning: "máy tính xách tay", example: "My laptop is fast.", exampleMeaning: "Máy tính xách tay của tôi rất nhanh.", category: "objects" },
+  { id: 65, word: "computer", pronunciation: "/kəmˈpjuːtər/", meaning: "máy tính", example: "Use the computer.", exampleMeaning: "Hãy dùng máy tính.", category: "objects" },
+  { id: 66, word: "printer", pronunciation: "/ˈprɪntər/", meaning: "máy in", example: "The printer is out of paper.", exampleMeaning: "Máy in hết giấy rồi.", category: "objects" },
+  { id: 67, word: "wallet", pronunciation: "/ˈwɒlɪt/", meaning: "ví", example: "I lost my wallet.", exampleMeaning: "Tôi làm mất ví rồi.", category: "objects" },
+  { id: 68, word: "suitcase", pronunciation: "/ˈsuːtkeɪs/", meaning: "vali", example: "This is my suitcase.", exampleMeaning: "Đây là vali của tôi.", category: "objects" },
+  { id: 69, word: "ticket", pronunciation: "/ˈtɪkɪt/", meaning: "vé", example: "I buy a ticket.", exampleMeaning: "Tôi mua một cái vé.", category: "objects" },
+  { id: 70, word: "key", pronunciation: "/kiː/", meaning: "chìa khóa", example: "Where is the key?", exampleMeaning: "Chìa khóa ở đâu?", category: "objects" },
+  { id: 71, word: "toy", pronunciation: "/tɔɪ/", meaning: "đồ chơi", example: "The baby plays with a toy.", exampleMeaning: "Em bé chơi với đồ chơi.", category: "objects" },
+  { id: 72, word: "violin", pronunciation: "/ˌvaɪəˈlɪn/", meaning: "vi-ô-lông", example: "She plays the violin.", exampleMeaning: "Cô ấy chơi đàn vi-ô-lông.", category: "objects" },
+  { id: 73, word: "guitar", pronunciation: "/ɡɪˈtɑːr/", meaning: "đàn guitar", example: "I play the guitar.", exampleMeaning: "Tôi chơi đàn guitar.", category: "objects" },
+  { id: 74, word: "radio", pronunciation: "/ˈreɪdiəʊ/", meaning: "đài phát thanh", example: "I listen to the radio.", exampleMeaning: "Tôi nghe đài.", category: "objects" },
+  { id: 75, word: "carpet", pronunciation: "/ˈkɑːrpɪt/", meaning: "thảm trải sàn", example: "Vacuum the carpet.", exampleMeaning: "Hút bụi tấm thảm.", category: "objects" },
+  { id: 76, word: "letter", pronunciation: "/ˈletər/", meaning: "lá thư", example: "I write a letter.", exampleMeaning: "Tôi viết một lá thư.", category: "objects" },
+  { id: 77, word: "picture", pronunciation: "/ˈpɪktʃər/", meaning: "bức tranh", example: "This is a beautiful picture.", exampleMeaning: "Đây là một bức tranh đẹp.", category: "objects" },
+  { id: 78, word: "bike", pronunciation: "/baɪk/", meaning: "xe đạp", example: "I ride my bike.", exampleMeaning: "Tôi đi xe đạp.", category: "objects" },
+  { id: 79, word: "bus", pronunciation: "/bʌs/", meaning: "xe buýt", example: "I take the bus.", exampleMeaning: "Tôi đi xe buýt.", category: "objects" },
+  { id: 80, word: "luggage", pronunciation: "/ˈlʌɡɪdʒ/", meaning: "hành lý", example: "Where is my luggage?", exampleMeaning: "Hành lý của tôi đâu?", category: "objects" },
+  { id: 81, word: "machine", pronunciation: "/məˈʃiːn/", meaning: "máy móc", example: "The machine is broken.", exampleMeaning: "Máy móc bị hỏng.", category: "objects" },
+  { id: 82, word: "phone", pronunciation: "/fəʊn/", meaning: "điện thoại", example: "Answer the phone.", exampleMeaning: "Nghe điện thoại đi.", category: "objects" },
+  { id: 83, word: "watch", pronunciation: "/wɒtʃ/", meaning: "đồng hồ đeo tay", example: "Look at your watch.", exampleMeaning: "Hãy nhìn đồng hồ của bạn.", category: "objects" },
+  { id: 84, word: "orange", pronunciation: "/ˈɒrɪndʒ/", meaning: "quả cam", example: "I eat an orange.", exampleMeaning: "Tôi ăn một quả cam.", category: "food_drinks" },
+  { id: 85, word: "apple", pronunciation: "/ˈæpl/", meaning: "quả táo", example: "This is an apple.", exampleMeaning: "Đây là một quả táo.", category: "food_drinks" },
+  { id: 86, word: "banana", pronunciation: "/bəˈnɑːnə/", meaning: "quả chuối", example: "I like bananas.", exampleMeaning: "Tôi thích chuối.", category: "food_drinks" },
+  { id: 87, word: "cake", pronunciation: "/keɪk/", meaning: "bánh ngọt", example: "The cake is sweet.", exampleMeaning: "Bánh ngọt rất ngon.", category: "food_drinks" },
+  { id: 88, word: "coffee", pronunciation: "/ˈkɒfi/", meaning: "cà phê", example: "I drink coffee.", exampleMeaning: "Tôi uống cà phê.", category: "food_drinks" },
+  { id: 89, word: "tea", pronunciation: "/tiː/", meaning: "trà", example: "I drink tea.", exampleMeaning: "Tôi uống trà.", category: "food_drinks" },
+  { id: 90, word: "water", pronunciation: "/ˈwɔːtər/", meaning: "nước", example: "Drink more water.", exampleMeaning: "Hãy uống thêm nước.", category: "food_drinks" },
+  { id: 91, word: "meat", pronunciation: "/miːt/", meaning: "thịt", example: "I eat meat.", exampleMeaning: "Tôi ăn thịt.", category: "food_drinks" },
+  { id: 92, word: "fruit", pronunciation: "/fruːt/", meaning: "trái cây", example: "I eat fruit.", exampleMeaning: "Tôi ăn trái cây.", category: "food_drinks" },
+  { id: 93, word: "vegetable", pronunciation: "/ˈvedʒtəbl/", meaning: "rau củ", example: "I like vegetables.", exampleMeaning: "Tôi thích rau củ.", category: "food_drinks" },
+  { id: 94, word: "ice cream", pronunciation: "/ˈaɪs kriːm/", meaning: "kem", example: "I like ice cream.", exampleMeaning: "Tôi thích kem.", category: "food_drinks" },
+  { id: 95, word: "pie", pronunciation: "/paɪ/", meaning: "bánh pie", example: "I eat an apple pie.", exampleMeaning: "Tôi ăn bánh pie táo.", category: "food_drinks" },
+  { id: 96, word: "food", pronunciation: "/fuːd/", meaning: "đồ ăn", example: "The food is good.", exampleMeaning: "Đồ ăn ngon.", category: "food_drinks" },
+  { id: 97, word: "breakfast", pronunciation: "/ˈbrekfəst/", meaning: "bữa sáng", example: "I eat breakfast.", exampleMeaning: "Tôi ăn sáng.", category: "food_drinks" },
+  { id: 98, word: "dinner", pronunciation: "/ˈdɪnər/", meaning: "bữa tối", example: "We have dinner together.", exampleMeaning: "Chúng tôi ăn tối cùng nhau.", category: "food_drinks" },
+  { id: 99, word: "shirt", pronunciation: "/ʃɜːt/", meaning: "áo sơ mi", example: "I wear a shirt.", exampleMeaning: "Tôi mặc áo sơ mi.", category: "clothing" },
+  { id: 100, word: "hat", pronunciation: "/hæt/", meaning: "cái mũ", example: "I have a hat.", exampleMeaning: "Tôi có một cái mũ.", category: "clothing" },
+  { id: 101, word: "jeans", pronunciation: "/dʒiːnz/", meaning: "quần jeans", example: "I wear jeans.", exampleMeaning: "Tôi mặc quần jeans.", category: "clothing" },
+  { id: 102, word: "sock", pronunciation: "/sɒk/", meaning: "chiếc tất", example: "I need a sock.", exampleMeaning: "Tôi cần một chiếc tất.", category: "clothing" },
+  { id: 103, word: "skirt", pronunciation: "/skɜːt/", meaning: "chân váy", example: "She wears a skirt.", exampleMeaning: "Cô ấy mặc chân váy.", category: "clothing" },
+  { id: 104, word: "room", pronunciation: "/ruːm/", meaning: "phòng", example: "My room is clean.", exampleMeaning: "Phòng của tôi sạch sẽ.", category: "home" },
+  { id: 105, word: "kitchen", pronunciation: "/ˈkɪtʃɪn/", meaning: "bếp", example: "She is in the kitchen.", exampleMeaning: "Cô ấy đang ở trong bếp.", category: "home" },
+  { id: 106, word: "table", pronunciation: "/ˈteɪbl/", meaning: "cái bàn", example: "The book is on the table.", exampleMeaning: "Sách ở trên bàn.", category: "home" },
+  { id: 107, word: "wall", pronunciation: "/wɔːl/", meaning: "tường", example: "The wall is white.", exampleMeaning: "Bức tường màu trắng.", category: "home" },
+  { id: 108, word: "floor", pronunciation: "/flɔːr/", meaning: "sàn nhà", example: "The floor is clean.", exampleMeaning: "Sàn nhà sạch sẽ.", category: "home" },
+  { id: 109, word: "sofa", pronunciation: "/ˈsəʊfə/", meaning: "ghế sô pha", example: "I sit on the sofa.", exampleMeaning: "Tôi ngồi trên sô pha.", category: "home" },
+  { id: 110, word: "wardrobe", pronunciation: "/ˈwɔːdrəʊb/", meaning: "tủ quần áo", example: "The wardrobe is big.", exampleMeaning: "Tủ quần áo rất to.", category: "home" },
+  { id: 111, word: "window", pronunciation: "/ˈwɪndəʊ/", meaning: "cửa sổ", example: "Open the window.", exampleMeaning: "Hãy mở cửa sổ.", category: "home" },
+  { id: 112, word: "bedroom", pronunciation: "/ˈbedruːm/", meaning: "phòng ngủ", example: "This is my bedroom.", exampleMeaning: "Đây là phòng ngủ của tôi.", category: "home" },
+  { id: 113, word: "living room", pronunciation: "/ˈlɪvɪŋ ruːm/", meaning: "phòng khách", example: "We are in the living room.", exampleMeaning: "Chúng tôi đang ở phòng khách.", category: "home" },
+  { id: 114, word: "yard", pronunciation: "/jɑːrd/", meaning: "sân", example: "The dog is in the yard.", exampleMeaning: "Con chó ở ngoài sân.", category: "home" },
+  { id: 115, word: "gate", pronunciation: "/ɡeɪt/", meaning: "cổng", example: "Open the gate.", exampleMeaning: "Hãy mở cổng.", category: "home" },
+  { id: 116, word: "roof", pronunciation: "/ruːf/", meaning: "mái nhà", example: "The roof is red.", exampleMeaning: "Mái nhà màu đỏ.", category: "home" },
+  { id: 117, word: "garage", pronunciation: "/ɡəˈrɑːʒ/", meaning: "nhà để xe", example: "Park in the garage.", exampleMeaning: "Đỗ xe trong gara.", category: "home" },
+  { id: 118, word: "garden", pronunciation: "/ˈɡɑːdn/", meaning: "vườn", example: "The garden is beautiful.", exampleMeaning: "Khu vườn rất đẹp.", category: "home" },
+  { id: 119, word: "flat", pronunciation: "/flæt/", meaning: "căn hộ", example: "I live in a flat.", exampleMeaning: "Tôi sống trong một căn hộ.", category: "home" },
+  { id: 120, word: "park", pronunciation: "/pɑːk/", meaning: "công viên", example: "We go to the park.", exampleMeaning: "Chúng tôi đi công viên.", category: "places" },
+  { id: 121, word: "school", pronunciation: "/skuːl/", meaning: "trường học", example: "I go to school.", exampleMeaning: "Tôi đi học.", category: "places" },
+  { id: 122, word: "home", pronunciation: "/həʊm/", meaning: "nhà", example: "I go home.", exampleMeaning: "Tôi về nhà.", category: "places" },
+  { id: 123, word: "supermarket", pronunciation: "/ˈsuːpəmɑːkɪt/", meaning: "siêu thị", example: "I go to the supermarket.", exampleMeaning: "Tôi đi siêu thị.", category: "places" },
+  { id: 124, word: "airport", pronunciation: "/ˈeəpɔːt/", meaning: "sân bay", example: "I go to the airport.", exampleMeaning: "Tôi đi đến sân bay.", category: "places" },
+  { id: 125, word: "train station", pronunciation: "/treɪn ˈsteɪʃn/", meaning: "nhà ga tàu", example: "I wait at the train station.", exampleMeaning: "Tôi đợi ở nhà ga.", category: "places" },
+  { id: 126, word: "shopping centre", pronunciation: "/ˈʃɒpɪŋ sentər/", meaning: "trung tâm mua sắm", example: "I go to the shopping centre.", exampleMeaning: "Tôi đi trung tâm mua sắm.", category: "places" },
+  { id: 127, word: "hospital", pronunciation: "/ˈhɒspɪtl/", meaning: "bệnh viện", example: "He is in the hospital.", exampleMeaning: "Anh ấy đang ở bệnh viện.", category: "places" },
+  { id: 128, word: "bank", pronunciation: "/bæŋk/", meaning: "ngân hàng", example: "I go to the bank.", exampleMeaning: "Tôi đi đến ngân hàng.", category: "places" },
+  { id: 129, word: "cinema", pronunciation: "/ˈsɪnəmə/", meaning: "rạp phim", example: "Let's go to the cinema.", exampleMeaning: "Hãy đi rạp chiếu phim.", category: "places" },
+  { id: 130, word: "café", pronunciation: "/ˈkæfeɪ/", meaning: "quán cà phê", example: "We go to a café.", exampleMeaning: "Chúng tôi đi quán cà phê.", category: "places" },
+  { id: 131, word: "gym", pronunciation: "/dʒɪm/", meaning: "phòng tập", example: "I go to the gym.", exampleMeaning: "Tôi đi tập gym.", category: "places" },
+  { id: 132, word: "university", pronunciation: "/ˌjuːnɪˈvɜːsəti/", meaning: "đại học", example: "I go to university.", exampleMeaning: "Tôi học đại học.", category: "places" },
+  { id: 133, word: "office", pronunciation: "/ˈɒfɪs/", meaning: "văn phòng", example: "I am at the office.", exampleMeaning: "Tôi đang ở văn phòng.", category: "places" },
+  { id: 134, word: "city", pronunciation: "/ˈsɪti/", meaning: "thành phố", example: "I live in a big city.", exampleMeaning: "Tôi sống ở một thành phố lớn.", category: "places" },
+  { id: 135, word: "street", pronunciation: "/striːt/", meaning: "đường phố", example: "Cross the street carefully.", exampleMeaning: "Sang đường cẩn thận nhé.", category: "places" },
+  { id: 136, word: "bridge", pronunciation: "/brɪdʒ/", meaning: "cây cầu", example: "Walk over the bridge.", exampleMeaning: "Đi bộ qua cầu.", category: "places" },
+  { id: 137, word: "morning", pronunciation: "/ˈmɔːnɪŋ/", meaning: "buổi sáng", example: "Good morning!", exampleMeaning: "Chào buổi sáng!", category: "time" },
+  { id: 138, word: "afternoon", pronunciation: "/ˌɑːftəˈnuːn/", meaning: "buổi chiều", example: "Good afternoon!", exampleMeaning: "Chào buổi chiều!", category: "time" },
+  { id: 139, word: "evening", pronunciation: "/ˈiːvnɪŋ/", meaning: "buổi tối", example: "Good evening!", exampleMeaning: "Chào buổi tối!", category: "time" },
+  { id: 140, word: "lunchtime", pronunciation: "/ˈlʌntʃtaɪm/", meaning: "giờ ăn trưa", example: "It is lunchtime.", exampleMeaning: "Đến giờ ăn trưa rồi.", category: "time" },
+  { id: 141, word: "noon", pronunciation: "/nuːn/", meaning: "12h trưa", example: "See you at noon.", exampleMeaning: "Gặp bạn lúc 12h trưa.", category: "time" },
+  { id: 142, word: "midday", pronunciation: "/ˌmɪdˈdeɪ/", meaning: "12h trưa", example: "It is midday.", exampleMeaning: "Bây giờ là 12h trưa.", category: "time" },
+  { id: 143, word: "night", pronunciation: "/naɪt/", meaning: "ban đêm", example: "Good night!", exampleMeaning: "Chúc ngủ ngon!", category: "time" },
+  { id: 144, word: "midnight", pronunciation: "/ˈmɪdnaɪt/", meaning: "nửa đêm", example: "It is midnight.", exampleMeaning: "Bây giờ là nửa đêm.", category: "time" },
+  { id: 145, word: "weekend", pronunciation: "/ˌwiːkˈend/", meaning: "cuối tuần", example: "Have a good weekend!", exampleMeaning: "Cuối tuần vui vẻ!", category: "time" },
+  { id: 146, word: "free time", pronunciation: "/friː taɪm/", meaning: "thời gian rảnh", example: "In my free time, I read.", exampleMeaning: "Trong thời gian rảnh, tôi đọc sách.", category: "time" },
+  { id: 147, word: "birthday", pronunciation: "/ˈbɜːθdeɪ/", meaning: "sinh nhật", example: "Happy birthday!", exampleMeaning: "Chúc mừng sinh nhật!", category: "time" },
+  { id: 148, word: "moment", pronunciation: "/ˈməʊmənt/", meaning: "khoảnh khắc", example: "Wait a moment.", exampleMeaning: "Đợi một lát.", category: "time" },
+  { id: 149, word: "minute", pronunciation: "/ˈmɪnɪt/", meaning: "phút", example: "Wait a minute.", exampleMeaning: "Đợi một phút.", category: "time" },
+  { id: 150, word: "time", pronunciation: "/taɪm/", meaning: "thời gian", example: "What time is it?", exampleMeaning: "Bây giờ là mấy giờ?", category: "time" },
+  { id: 151, word: "Monday", pronunciation: "/ˈmʌndeɪ/", meaning: "thứ 2", example: "Today is Monday.", exampleMeaning: "Hôm nay là thứ 2.", category: "time" },
+  { id: 152, word: "Tuesday", pronunciation: "/ˈtjuːzdeɪ/", meaning: "thứ 3", example: "See you on Tuesday.", exampleMeaning: "Gặp bạn vào thứ 3.", category: "time" },
+  { id: 153, word: "Wednesday", pronunciation: "/ˈwenzdeɪ/", meaning: "thứ 4", example: "I work on Wednesday.", exampleMeaning: "Tôi làm việc vào thứ 4.", category: "time" },
+  { id: 154, word: "Thursday", pronunciation: "/ˈθɜːzdeɪ/", meaning: "thứ 5", example: "We meet on Thursday.", exampleMeaning: "Chúng ta gặp nhau vào thứ 5.", category: "time" },
+  { id: 155, word: "Friday", pronunciation: "/ˈfraɪdeɪ/", meaning: "thứ 6", example: "Thank God it's Friday.", exampleMeaning: "Ơn trời hôm nay là thứ 6.", category: "time" },
+  { id: 156, word: "Saturday", pronunciation: "/ˈsætədeɪ/", meaning: "thứ 7", example: "I relax on Saturday.", exampleMeaning: "Tôi nghỉ ngơi vào thứ 7.", category: "time" },
+  { id: 157, word: "Sunday", pronunciation: "/ˈsʌndeɪ/", meaning: "chủ nhật", example: "Sunday is fun.", exampleMeaning: "Chủ nhật rất vui.", category: "time" },
+  { id: 158, word: "summer", pronunciation: "/ˈsʌmər/", meaning: "mùa hè", example: "It is hot in summer.", exampleMeaning: "Mùa hè rất nóng.", category: "nature" },
+  { id: 159, word: "winter", pronunciation: "/ˈwɪntər/", meaning: "mùa đông", example: "It is cold in winter.", exampleMeaning: "Mùa đông rất lạnh.", category: "nature" },
+  { id: 160, word: "spring", pronunciation: "/sprɪŋ/", meaning: "mùa xuân", example: "Flowers bloom in spring.", exampleMeaning: "Hoa nở vào mùa xuân.", category: "nature" },
+  { id: 161, word: "autumn", pronunciation: "/ˈɔːtəm/", meaning: "mùa thu", example: "Leaves fall in autumn.", exampleMeaning: "Lá rụng vào mùa thu.", category: "nature" },
+  { id: 162, word: "rain", pronunciation: "/reɪn/", meaning: "mưa", example: "It will rain today.", exampleMeaning: "Hôm nay trời sẽ mưa.", category: "nature" },
+  { id: 163, word: "snow", pronunciation: "/snəʊ/", meaning: "tuyết", example: "I love snow.", exampleMeaning: "Tôi thích tuyết.", category: "nature" },
+  { id: 164, word: "weather", pronunciation: "/ˈweðər/", meaning: "thời tiết", example: "The weather is nice.", exampleMeaning: "Thời tiết rất đẹp.", category: "nature" },
+  { id: 165, word: "storm", pronunciation: "/stɔːrm/", meaning: "cơn bão", example: "A storm is coming.", exampleMeaning: "Một cơn bão đang đến.", category: "nature" },
+  { id: 166, word: "sun", pronunciation: "/sʌn/", meaning: "mặt trời", example: "The sun is bright.", exampleMeaning: "Mặt trời rất sáng.", category: "nature" },
+  { id: 167, word: "world", pronunciation: "/wɜːld/", meaning: "thế giới", example: "The world is big.", exampleMeaning: "Thế giới rất rộng lớn.", category: "nature" },
+  { id: 168, word: "East", pronunciation: "/iːst/", meaning: "phía Đông", example: "The sun rises in the East.", exampleMeaning: "Mặt trời mọc ở phía Đông.", category: "nature" },
+  { id: 169, word: "West", pronunciation: "/west/", meaning: "phía Tây", example: "The sun sets in the West.", exampleMeaning: "Mặt trời lặn ở phía Tây.", category: "nature" },
+  { id: 170, word: "tree", pronunciation: "/triː/", meaning: "cây cối", example: "The tree is tall.", exampleMeaning: "Cái cây rất cao.", category: "nature" },
+  { id: 171, word: "flower", pronunciation: "/ˈflaʊər/", meaning: "bông hoa", example: "The flower is red.", exampleMeaning: "Bông hoa màu đỏ.", category: "nature" },
+  { id: 172, word: "plant", pronunciation: "/plɑːnt/", meaning: "cây trồng", example: "I plant a tree.", exampleMeaning: "Tôi trồng một cái cây.", category: "nature" },
+  { id: 173, word: "play", pronunciation: "/pleɪ/", meaning: "chơi", example: "I play football.", exampleMeaning: "Tôi chơi bóng đá.", category: "verbs" },
+  { id: 174, word: "read", pronunciation: "/riːd/", meaning: "đọc", example: "I read a book.", exampleMeaning: "Tôi đọc sách.", category: "verbs" },
+  { id: 175, word: "write", pronunciation: "/raɪt/", meaning: "viết", example: "I write a letter.", exampleMeaning: "Tôi viết một bức thư.", category: "verbs" },
+  { id: 176, word: "listen", pronunciation: "/ˈlɪsn/", meaning: "nghe", example: "I listen to music.", exampleMeaning: "Tôi nghe nhạc.", category: "verbs" },
+  { id: 177, word: "speak", pronunciation: "/spiːk/", meaning: "nói", example: "I speak English.", exampleMeaning: "Tôi nói tiếng Anh.", category: "verbs" },
+  { id: 178, word: "ride", pronunciation: "/raɪd/", meaning: "đi xe", example: "I ride a bike.", exampleMeaning: "Tôi đi xe đạp.", category: "verbs" },
+  { id: 179, word: "live", pronunciation: "/lɪv/", meaning: "sống", example: "I live in Hanoi.", exampleMeaning: "Tôi sống ở Hà Nội.", category: "verbs" },
+  { id: 180, word: "like", pronunciation: "/laɪk/", meaning: "thích", example: "I like apples.", exampleMeaning: "Tôi thích táo.", category: "verbs" },
+  { id: 181, word: "enjoy", pronunciation: "/ɪnˈdʒɔɪ/", meaning: "tận hưởng", example: "I enjoy the party.", exampleMeaning: "Tôi tận hưởng bữa tiệc.", category: "verbs" },
+  { id: 182, word: "sing", pronunciation: "/sɪŋ/", meaning: "hát", example: "She can sing.", exampleMeaning: "Cô ấy có thể hát.", category: "verbs" },
+  { id: 183, word: "dance", pronunciation: "/dɑːns/", meaning: "nhảy", example: "They dance well.", exampleMeaning: "Họ nhảy rất đẹp.", category: "verbs" },
+  { id: 184, word: "walk", pronunciation: "/wɔːk/", meaning: "đi bộ", example: "I walk to school.", exampleMeaning: "Tôi đi bộ đến trường.", category: "verbs" },
+  { id: 185, word: "learn", pronunciation: "/lɜːn/", meaning: "học", example: "I learn English.", exampleMeaning: "Tôi học tiếng Anh.", category: "verbs" },
+  { id: 186, word: "visit", pronunciation: "/ˈvɪzɪt/", meaning: "thăm", example: "I visit my friend.", exampleMeaning: "Tôi thăm bạn tôi.", category: "verbs" },
+  { id: 187, word: "wash", pronunciation: "/wɒʃ/", meaning: "rửa, giặt", example: "I wash my hands.", exampleMeaning: "Tôi rửa tay.", category: "verbs" },
+  { id: 188, word: "study", pronunciation: "/ˈstʌdi/", meaning: "học tập", example: "I study hard.", exampleMeaning: "Tôi học chăm chỉ.", category: "verbs" },
+  { id: 189, word: "have", pronunciation: "/hæv/", meaning: "có", example: "I have a car.", exampleMeaning: "Tôi có một chiếc ô tô.", category: "verbs" },
+  { id: 190, word: "do", pronunciation: "/duː/", meaning: "làm", example: "I do my homework.", exampleMeaning: "Tôi làm bài tập.", category: "verbs" },
+  { id: 191, word: "eat", pronunciation: "/iːt/", meaning: "ăn", example: "I eat breakfast.", exampleMeaning: "Tôi ăn sáng.", category: "verbs" },
+  { id: 192, word: "go", pronunciation: "/ɡəʊ/", meaning: "đi", example: "I go to work.", exampleMeaning: "Tôi đi làm.", category: "verbs" },
+  { id: 193, word: "travel", pronunciation: "/ˈtrævl/", meaning: "du lịch", example: "I love to travel.", exampleMeaning: "Tôi thích đi du lịch.", category: "verbs" },
+  { id: 194, word: "help", pronunciation: "/help/", meaning: "giúp", example: "Can you help me?", exampleMeaning: "Bạn có thể giúp tôi không?", category: "verbs" },
+  { id: 195, word: "drink", pronunciation: "/drɪŋk/", meaning: "uống", example: "I drink water.", exampleMeaning: "Tôi uống nước.", category: "verbs" },
+  { id: 196, word: "work", pronunciation: "/wɜːk/", meaning: "làm việc", example: "I work hard.", exampleMeaning: "Tôi làm việc chăm chỉ.", category: "verbs" },
+  { id: 197, word: "swim", pronunciation: "/swɪm/", meaning: "bơi", example: "I can swim.", exampleMeaning: "Tôi có thể bơi.", category: "verbs" },
+  { id: 198, word: "drive", pronunciation: "/draɪv/", meaning: "lái xe", example: "I drive a car.", exampleMeaning: "Tôi lái xe.", category: "verbs" },
+  { id: 199, word: "share", pronunciation: "/ʃeər/", meaning: "chia sẻ", example: "I share my food.", exampleMeaning: "Tôi chia sẻ đồ ăn.", category: "verbs" },
+  { id: 200, word: "get up", pronunciation: "/ɡet ʌp/", meaning: "thức dậy", example: "I get up early.", exampleMeaning: "Tôi thức dậy sớm.", category: "verbs" },
+  { id: 201, word: "teach", pronunciation: "/tiːtʃ/", meaning: "dạy học", example: "She teaches English.", exampleMeaning: "Cô ấy dạy tiếng Anh.", category: "verbs" },
+  { id: 202, word: "jog", pronunciation: "/dʒɒɡ/", meaning: "chạy bộ", example: "I jog every morning.", exampleMeaning: "Tôi chạy bộ mỗi sáng.", category: "verbs" },
+  { id: 203, word: "buy", pronunciation: "/baɪ/", meaning: "mua", example: "I buy a book.", exampleMeaning: "Tôi mua một cuốn sách.", category: "verbs" },
+  { id: 204, word: "sleep", pronunciation: "/sliːp/", meaning: "ngủ", example: "I sleep early.", exampleMeaning: "Tôi ngủ sớm.", category: "verbs" },
+  { id: 205, word: "understand", pronunciation: "/ˌʌndəˈstænd/", meaning: "hiểu", example: "I understand you.", exampleMeaning: "Tôi hiểu bạn.", category: "verbs" },
+  { id: 206, word: "rent", pronunciation: "/rent/", meaning: "thuê", example: "I rent a car.", exampleMeaning: "Tôi thuê một chiếc xe.", category: "verbs" },
+  { id: 207, word: "clean", pronunciation: "/kliːn/", meaning: "lau dọn", example: "I clean my room.", exampleMeaning: "Tôi lau dọn phòng.", category: "verbs" },
+  { id: 208, word: "feed", pronunciation: "/fiːd/", meaning: "cho ăn", example: "I feed my dog.", exampleMeaning: "Tôi cho chó ăn.", category: "verbs" },
+  { id: 209, word: "want", pronunciation: "/wɒnt/", meaning: "muốn", example: "I want a coffee.", exampleMeaning: "Tôi muốn một ly cà phê.", category: "verbs" },
+  { id: 210, word: "meet", pronunciation: "/miːt/", meaning: "gặp gỡ", example: "Nice to meet you.", exampleMeaning: "Rất vui được gặp bạn.", category: "verbs" },
+  { id: 211, word: "cycle", pronunciation: "/ˈsaɪkl/", meaning: "đạp xe", example: "I cycle to work.", exampleMeaning: "Tôi đạp xe đi làm.", category: "verbs" },
+  { id: 212, word: "run", pronunciation: "/rʌn/", meaning: "chạy", example: "I run fast.", exampleMeaning: "Tôi chạy nhanh.", category: "verbs" },
+  { id: 213, word: "turn", pronunciation: "/tɜːn/", meaning: "rẽ, quay", example: "Turn left.", exampleMeaning: "Rẽ trái.", category: "verbs" },
+  { id: 214, word: "cry", pronunciation: "/kraɪ/", meaning: "khóc", example: "Don't cry.", exampleMeaning: "Đừng khóc.", category: "verbs" },
+  { id: 215, word: "wear", pronunciation: "/weər/", meaning: "mặc, đội", example: "I wear a hat.", exampleMeaning: "Tôi đội một chiếc mũ.", category: "verbs" },
+  { id: 216, word: "finish", pronunciation: "/ˈfɪnɪʃ/", meaning: "hoàn thành", example: "I finish my work.", exampleMeaning: "Tôi hoàn thành công việc.", category: "verbs" },
+  { id: 217, word: "tidy", pronunciation: "/ˈtaɪdi/", meaning: "dọn dẹp", example: "I tidy my room.", exampleMeaning: "Tôi dọn dẹp phòng.", category: "verbs" },
+  { id: 218, word: "rise", pronunciation: "/raɪz/", meaning: "mọc", example: "The sun rises.", exampleMeaning: "Mặt trời mọc.", category: "verbs" },
+  { id: 219, word: "set", pronunciation: "/set/", meaning: "lặn", example: "The sun sets.", exampleMeaning: "Mặt trời lặn.", category: "verbs" },
+  { id: 220, word: "leave", pronunciation: "/liːv/", meaning: "rời đi", example: "I leave home at 7.", exampleMeaning: "Tôi rời nhà lúc 7 giờ.", category: "verbs" },
+  { id: 221, word: "start", pronunciation: "/stɑːt/", meaning: "bắt đầu", example: "The class starts now.", exampleMeaning: "Lớp học bắt đầu bây giờ.", category: "verbs" },
+  { id: 222, word: "boil", pronunciation: "/bɔɪl/", meaning: "sôi", example: "Boil the water.", exampleMeaning: "Hãy đun sôi nước.", category: "verbs" },
+  { id: 223, word: "see", pronunciation: "/siː/", meaning: "nhìn thấy", example: "I see a bird.", exampleMeaning: "Tôi nhìn thấy một con chim.", category: "verbs" },
+  { id: 224, word: "hate", pronunciation: "/heɪt/", meaning: "ghét", example: "I hate rain.", exampleMeaning: "Tôi ghét mưa.", category: "verbs" },
+  { id: 225, word: "love", pronunciation: "/lʌv/", meaning: "yêu", example: "I love you.", exampleMeaning: "Tôi yêu bạn.", category: "verbs" },
+  { id: 226, word: "know", pronunciation: "/nəʊ/", meaning: "biết", example: "I know him.", exampleMeaning: "Tôi biết anh ấy.", category: "verbs" },
+  { id: 227, word: "think", pronunciation: "/θɪŋk/", meaning: "nghĩ", example: "I think so.", exampleMeaning: "Tôi nghĩ vậy.", category: "verbs" },
+  { id: 228, word: "believe", pronunciation: "/bɪˈliːv/", meaning: "tin", example: "I believe you.", exampleMeaning: "Tôi tin bạn.", category: "verbs" },
+  { id: 229, word: "sit", pronunciation: "/sɪt/", meaning: "ngồi", example: "Please sit down.", exampleMeaning: "Xin hãy ngồi xuống.", category: "verbs" },
+  { id: 230, word: "stand", pronunciation: "/stænd/", meaning: "đứng", example: "Stand up, please.", exampleMeaning: "Xin mời đứng dậy.", category: "verbs" },
+  { id: 231, word: "fly", pronunciation: "/flaɪ/", meaning: "bay", example: "Birds can fly.", exampleMeaning: "Chim có thể bay.", category: "verbs" },
+  { id: 232, word: "wait", pronunciation: "/weɪt/", meaning: "đợi", example: "Wait for me!", exampleMeaning: "Đợi tôi với!", category: "verbs" },
+  { id: 233, word: "talk", pronunciation: "/tɔːk/", meaning: "nói chuyện", example: "We talk a lot.", exampleMeaning: "Chúng tôi nói chuyện rất nhiều.", category: "verbs" },
+  { id: 234, word: "give", pronunciation: "/ɡɪv/", meaning: "đưa cho", example: "Give me the book.", exampleMeaning: "Đưa cho tôi cuốn sách.", category: "verbs" },
+  { id: 235, word: "close", pronunciation: "/kləʊz/", meaning: "đóng lại", example: "Close the door.", exampleMeaning: "Hãy đóng cửa lại.", category: "verbs" },
+  { id: 236, word: "type", pronunciation: "/taɪp/", meaning: "gõ máy tính", example: "I type fast.", exampleMeaning: "Tôi gõ máy tính nhanh.", category: "verbs" },
+  { id: 237, word: "make", pronunciation: "/meɪk/", meaning: "làm, chế tạo", example: "I make a cake.", exampleMeaning: "Tôi làm một cái bánh.", category: "verbs" },
+  { id: 238, word: "mop", pronunciation: "/mɒp/", meaning: "lau chùi", example: "I mop the floor.", exampleMeaning: "Tôi lau sàn nhà.", category: "verbs" },
+  { id: 239, word: "shop", pronunciation: "/ʃɒp/", meaning: "mua sắm", example: "I shop for food.", exampleMeaning: "Tôi mua sắm đồ ăn.", category: "verbs" },
+  { id: 240, word: "build", pronunciation: "/bɪld/", meaning: "xây dựng", example: "They build a house.", exampleMeaning: "Họ xây một ngôi nhà.", category: "verbs" },
+  { id: 241, word: "attend", pronunciation: "/əˈtend/", meaning: "tham dự", example: "I attend the meeting.", exampleMeaning: "Tôi tham dự cuộc họp.", category: "verbs" },
+  { id: 242, word: "cook", pronunciation: "/kʊk/", meaning: "nấu ăn", example: "I cook dinner.", exampleMeaning: "Tôi nấu bữa tối.", category: "verbs" },
+  { id: 243, word: "be", pronunciation: "/biː/", meaning: "là, thì", example: "Don't be sad.", exampleMeaning: "Đừng buồn.", category: "verbs" },
+  { id: 244, word: "begin", pronunciation: "/bɪˈɡɪn/", meaning: "bắt đầu", example: "Let's begin the class.", exampleMeaning: "Hãy bắt đầu lớp học.", category: "verbs" },
+  { id: 245, word: "break", pronunciation: "/breɪk/", meaning: "làm vỡ", example: "Don't break the cup.", exampleMeaning: "Đừng làm vỡ cốc.", category: "verbs" },
+  { id: 246, word: "bring", pronunciation: "/brɪŋ/", meaning: "mang đem", example: "Bring me some water.", exampleMeaning: "Mang cho tôi chút nước.", category: "verbs" },
+  { id: 247, word: "choose", pronunciation: "/tʃuːz/", meaning: "chọn", example: "Choose one card.", exampleMeaning: "Hãy chọn một lá bài.", category: "verbs" },
+  { id: 248, word: "come", pronunciation: "/kʌm/", meaning: "đến", example: "Come here!", exampleMeaning: "Đến đây!", category: "verbs" },
+  { id: 249, word: "cost", pronunciation: "/kɔːst/", meaning: "có giá", example: "How much does it cost?", exampleMeaning: "Cái này giá bao nhiêu?", category: "verbs" },
+  { id: 250, word: "cut", pronunciation: "/kʌt/", meaning: "cắt", example: "Cut the paper.", exampleMeaning: "Cắt tờ giấy đi.", category: "verbs" },
+  { id: 251, word: "draw", pronunciation: "/drɔː/", meaning: "vẽ", example: "I draw a picture.", exampleMeaning: "Tôi vẽ một bức tranh.", category: "verbs" },
+  { id: 252, word: "feel", pronunciation: "/fiːl/", meaning: "cảm thấy", example: "I feel good.", exampleMeaning: "Tôi cảm thấy tốt.", category: "verbs" },
+  { id: 253, word: "find", pronunciation: "/faɪnd/", meaning: "tìm thấy", example: "I can't find my keys.", exampleMeaning: "Tôi không tìm thấy chìa khóa.", category: "verbs" },
+  { id: 254, word: "get", pronunciation: "/ɡet/", meaning: "nhận, lấy", example: "Get out!", exampleMeaning: "Ra ngoài!", category: "verbs" },
+  { id: 255, word: "hold", pronunciation: "/hoʊld/", meaning: "cầm, giữ", example: "Hold my hand.", exampleMeaning: "Nắm lấy tay tôi.", category: "verbs" },
+  { id: 256, word: "keep", pronunciation: "/kiːp/", meaning: "giữ", example: "Keep it a secret.", exampleMeaning: "Hãy giữ bí mật nhé.", category: "verbs" },
+  { id: 257, word: "hear", pronunciation: "/hɪər/", meaning: "nghe thấy", example: "Can you hear me?", exampleMeaning: "Bạn có nghe thấy tôi không?", category: "verbs" },
+  { id: 258, word: "say", pronunciation: "/seɪ/", meaning: "nói", example: "What did you say?", exampleMeaning: "Bạn đã nói gì?", category: "verbs" },
+  { id: 259, word: "sell", pronunciation: "/sel/", meaning: "bán", example: "I sell apples.", exampleMeaning: "Tôi bán táo.", category: "verbs" },
+  { id: 260, word: "pay", pronunciation: "/peɪ/", meaning: "trả tiền", example: "I will pay for this.", exampleMeaning: "Tôi sẽ trả tiền cho cái này.", category: "verbs" },
+  { id: 261, word: "complete", pronunciation: "/kəmˈpliːt/", meaning: "hoàn thành", example: "Complete the task.", exampleMeaning: "Hoàn thành nhiệm vụ đi.", category: "verbs" },
+  { id: 262, word: "graduate", pronunciation: "/ˈɡrædʒueɪt/", meaning: "tốt nghiệp", example: "I will graduate next year.", exampleMeaning: "Tôi sẽ tốt nghiệp vào năm sau.", category: "verbs" },
+  { id: 263, word: "arrive", pronunciation: "/əˈraɪv/", meaning: "đến nơi", example: "We arrive at the station.", exampleMeaning: "Chúng tôi đến ga.", category: "verbs" },
+  { id: 264, word: "prepare", pronunciation: "/prɪˈper/", meaning: "chuẩn bị", example: "Prepare for the worst.", exampleMeaning: "Hãy chuẩn bị cho điều tồi tệ nhất.", category: "verbs" },
+  { id: 265, word: "repair", pronunciation: "/rɪˈper/", meaning: "sửa chữa", example: "Repair the roof.", exampleMeaning: "Sửa chữa mái nhà.", category: "verbs" },
+  { id: 266, word: "deliver", pronunciation: "/dɪˈlɪvər/", meaning: "giao hàng", example: "Deliver the package.", exampleMeaning: "Giao gói hàng đi.", category: "verbs" },
+  { id: 267, word: "collect", pronunciation: "/kəˈlekt/", meaning: "thu thập", example: "Collect the tickets.", exampleMeaning: "Thu thập vé.", category: "verbs" },
+  { id: 268, word: "return", pronunciation: "/rɪˈtɜːrn/", meaning: "trở về, trả lại", example: "Return the book.", exampleMeaning: "Trả lại cuốn sách.", category: "verbs" },
+  { id: 269, word: "send", pronunciation: "/send/", meaning: "gửi", example: "Send me a text.", exampleMeaning: "Gửi tin nhắn cho tôi.", category: "verbs" },
+  { id: 270, word: "receive", pronunciation: "/rɪˈsiːv/", meaning: "nhận được", example: "I receive an email.", exampleMeaning: "Tôi nhận được một email.", category: "verbs" },
+  { id: 271, word: "save", pronunciation: "/seɪv/", meaning: "tiết kiệm, lưu", example: "Save your money.", exampleMeaning: "Hãy tiết kiệm tiền.", category: "verbs" },
+  { id: 272, word: "discuss", pronunciation: "/dɪˈskʌs/", meaning: "thảo luận", example: "Let's discuss this.", exampleMeaning: "Hãy thảo luận về điều này.", category: "verbs" },
+  { id: 273, word: "present", pronunciation: "/prɪˈzent/", meaning: "trình bày", example: "Present your idea.", exampleMeaning: "Hãy trình bày ý tưởng của bạn.", category: "verbs" },
+  { id: 274, word: "practice", pronunciation: "/ˈpræktɪs/", meaning: "luyện tập", example: "Practice makes perfect.", exampleMeaning: "Luyện tập tạo nên sự hoàn hảo.", category: "verbs" },
+  { id: 275, word: "organize", pronunciation: "/ˈɔːrɡənaɪz/", meaning: "tổ chức", example: "Organize a party.", exampleMeaning: "Tổ chức một bữa tiệc.", category: "verbs" },
+  { id: 276, word: "decorate", pronunciation: "/ˈdekəreɪt/", meaning: "trang trí", example: "Decorate the house.", exampleMeaning: "Trang trí ngôi nhà.", category: "verbs" },
+  { id: 277, word: "celebrate", pronunciation: "/ˈseləbreɪt/", meaning: "ăn mừng", example: "Let's celebrate!", exampleMeaning: "Hãy cùng ăn mừng!", category: "verbs" },
+  { id: 278, word: "invite", pronunciation: "/ɪnˈvaɪt/", meaning: "mời", example: "Invite him to the party.", exampleMeaning: "Hãy mời anh ấy đến bữa tiệc.", category: "verbs" },
+  { id: 279, word: "damage", pronunciation: "/ˈdæmɪdʒ/", meaning: "làm hỏng", example: "Don't damage the book.", exampleMeaning: "Đừng làm hỏng cuốn sách.", category: "verbs" },
+  { id: 280, word: "knock down", pronunciation: "/nɑːk daʊn/", meaning: "đập bỏ", example: "Knock down the wall.", exampleMeaning: "Đập bỏ bức tường.", category: "verbs" },
+  { id: 281, word: "cut down", pronunciation: "/kʌt daʊn/", meaning: "chặt hạ", example: "Cut down the tree.", exampleMeaning: "Đốn cái cây đi.", category: "verbs" },
+  { id: 282, word: "iron", pronunciation: "/ˈaɪərn/", meaning: "ủi quần áo", example: "Iron the shirt.", exampleMeaning: "Hãy ủi áo sơ mi.", category: "verbs" },
+  { id: 283, word: "paint", pronunciation: "/peɪnt/", meaning: "sơn", example: "I paint the wall.", exampleMeaning: "Tôi sơn bức tường.", category: "verbs" },
+  { id: 284, word: "smoke", pronunciation: "/sməʊk/", meaning: "hút thuốc", example: "Don't smoke here.", exampleMeaning: "Đừng hút thuốc ở đây.", category: "verbs" },
+  { id: 285, word: "steal", pronunciation: "/stiːl/", meaning: "ăn trộm", example: "Someone stole my bag.", exampleMeaning: "Ai đó đã ăn trộm túi của tôi.", category: "verbs" },
+  { id: 286, word: "search", pronunciation: "/sɜːtʃ/", meaning: "tìm kiếm", example: "Search the web.", exampleMeaning: "Tìm kiếm trên mạng.", category: "verbs" },
+  { id: 287, word: "marry", pronunciation: "/ˈmæri/", meaning: "kết hôn", example: "Will you marry me?", exampleMeaning: "Bạn sẽ kết hôn với tôi chứ?", category: "verbs" },
+  { id: 288, word: "lose", pronunciation: "/luːz/", meaning: "mất", example: "Don't lose it.", exampleMeaning: "Đừng làm mất nó.", category: "verbs" },
+  { id: 289, word: "drop", pronunciation: "/drɒp/", meaning: "làm rơi", example: "Don't drop the glass.", exampleMeaning: "Đừng làm rơi cái ly.", category: "verbs" },
+  { id: 290, word: "clap", pronunciation: "/klæp/", meaning: "vỗ tay", example: "Clap your hands.", exampleMeaning: "Hãy vỗ tay.", category: "verbs" },
+  { id: 291, word: "rob", pronunciation: "/rɒb/", meaning: "cướp", example: "They rob the bank.", exampleMeaning: "Họ cướp ngân hàng.", category: "verbs" },
+  { id: 292, word: "beg", pronunciation: "/beɡ/", meaning: "cầu xin", example: "I beg you.", exampleMeaning: "Tôi cầu xin bạn.", category: "verbs" },
+  { id: 293, word: "hug", pronunciation: "/hʌɡ/", meaning: "ôm", example: "Give me a hug.", exampleMeaning: "Cho tôi một cái ôm.", category: "verbs" },
+  { id: 294, word: "carry", pronunciation: "/ˈkæri/", meaning: "mang vác", example: "Can you carry this?", exampleMeaning: "Bạn mang cái này được không?", category: "verbs" },
+  { id: 295, word: "try", pronunciation: "/traɪ/", meaning: "cố gắng", example: "I will try my best.", exampleMeaning: "Tôi sẽ cố gắng hết sức.", category: "verbs" },
+  { id: 296, word: "worry", pronunciation: "/ˈwʌri/", meaning: "lo lắng", example: "Don't worry.", exampleMeaning: "Đừng lo lắng.", category: "verbs" },
+  { id: 297, word: "explain", pronunciation: "/ɪkˈspleɪn/", meaning: "giải thích", example: "Can you explain this?", exampleMeaning: "Bạn có thể giải thích điều này không?", category: "verbs" },
+  { id: 298, word: "go off", pronunciation: "/ɡəʊ ɒf/", meaning: "reo vang", example: "The alarm goes off.", exampleMeaning: "Chuông báo thức reo lên.", category: "verbs" },
+  { id: 299, word: "lie", pronunciation: "/laɪ/", meaning: "nằm", example: "Lie down on the bed.", exampleMeaning: "Hãy nằm xuống giường.", category: "verbs" },
+  { id: 300, word: "elect", pronunciation: "/ɪˈlekt/", meaning: "bầu chọn", example: "We elect a new leader.", exampleMeaning: "Chúng tôi bầu chọn một nhà lãnh đạo mới.", category: "verbs" },
+  { id: 301, word: "enter", pronunciation: "/ˈentər/", meaning: "bước vào", example: "Enter the room.", exampleMeaning: "Hãy bước vào phòng.", category: "verbs" },
+  { id: 302, word: "realize", pronunciation: "/ˈriːəlaɪz/", meaning: "nhận ra", example: "I realize my mistake.", exampleMeaning: "Tôi nhận ra lỗi của mình.", category: "verbs" },
+  { id: 303, word: "take off", pronunciation: "/teɪk ɒf/", meaning: "cởi ra", example: "Take off your shoes.", exampleMeaning: "Hãy cởi giày ra.", category: "verbs" },
+  { id: 304, word: "turn off", pronunciation: "/tɜːn ɒf/", meaning: "tắt", example: "Turn off the light.", exampleMeaning: "Tắt đèn đi.", category: "verbs" },
+  { id: 305, word: "notice", pronunciation: "/ˈnəʊtɪs/", meaning: "nhận thấy", example: "Did you notice that?", exampleMeaning: "Bạn có để ý điều đó không?", category: "verbs" },
+  { id: 306, word: "decide", pronunciation: "/dɪˈsaɪd/", meaning: "quyết định", example: "I decide to go.", exampleMeaning: "Tôi quyết định đi.", category: "verbs" },
+  { id: 307, word: "promise", pronunciation: "/ˈprɒmɪs/", meaning: "hứa", example: "I promise you.", exampleMeaning: "Tôi hứa với bạn.", category: "verbs" },
+  { id: 308, word: "pack", pronunciation: "/pæk/", meaning: "đóng gói", example: "Pack your bags.", exampleMeaning: "Hãy đóng gói hành lý.", category: "verbs" },
+  { id: 309, word: "argue", pronunciation: "/ˈɑːɡjuː/", meaning: "cãi nhau", example: "Don't argue with me.", exampleMeaning: "Đừng cãi nhau với tôi.", category: "verbs" },
+  { id: 310, word: "chat", pronunciation: "/tʃæt/", meaning: "trò chuyện", example: "We chat online.", exampleMeaning: "Chúng tôi trò chuyện trên mạng.", category: "verbs" },
+  { id: 311, word: "delete", pronunciation: "/dɪˈliːt/", meaning: "xóa", example: "Delete the file.", exampleMeaning: "Xóa tệp đi.", category: "verbs" },
+  { id: 312, word: "check", pronunciation: "/tʃek/", meaning: "kiểm tra", example: "Check your email.", exampleMeaning: "Kiểm tra email của bạn đi.", category: "verbs" },
+  { id: 313, word: "fix", pronunciation: "/fɪks/", meaning: "sửa", example: "Fix the car.", exampleMeaning: "Sửa xe đi.", category: "verbs" },
+  { id: 314, word: "rest", pronunciation: "/rest/", meaning: "nghỉ ngơi", example: "You need to rest.", exampleMeaning: "Bạn cần nghỉ ngơi.", category: "verbs" },
+  { id: 315, word: "watch", pronunciation: "/wɒtʃ/", meaning: "xem", example: "I watch TV.", exampleMeaning: "Tôi xem TV.", category: "verbs" },
+  { id: 316, word: "phone", pronunciation: "/fəʊn/", meaning: "gọi điện", example: "I phone my mom.", exampleMeaning: "Tôi gọi điện cho mẹ.", category: "verbs" },
+  { id: 317, word: "tall", pronunciation: "/tɔːl/", meaning: "cao", example: "He is very tall.", exampleMeaning: "Anh ấy rất cao.", category: "adjectives" },
+  { id: 318, word: "short", pronunciation: "/ʃɔːt/", meaning: "thấp", example: "She is short.", exampleMeaning: "Cô ấy thấp.", category: "adjectives" },
+  { id: 319, word: "big", pronunciation: "/bɪɡ/", meaning: "to", example: "The house is big.", exampleMeaning: "Ngôi nhà to.", category: "adjectives" },
+  { id: 320, word: "small", pronunciation: "/smɔːl/", meaning: "nhỏ", example: "The cat is small.", exampleMeaning: "Con mèo nhỏ.", category: "adjectives" },
+  { id: 321, word: "happy", pronunciation: "/ˈhæpi/", meaning: "vui", example: "I am happy.", exampleMeaning: "Tôi đang vui.", category: "adjectives" },
+  { id: 322, word: "sad", pronunciation: "/sæd/", meaning: "buồn", example: "She is sad.", exampleMeaning: "Cô ấy buồn.", category: "adjectives" },
+  { id: 323, word: "lovely", pronunciation: "/ˈlʌvli/", meaning: "đáng yêu", example: "The dog is lovely.", exampleMeaning: "Con chó rất đáng yêu.", category: "adjectives" },
+  { id: 324, word: "late", pronunciation: "/leɪt/", meaning: "muộn", example: "I am late.", exampleMeaning: "Tôi bị muộn.", category: "adjectives" },
+  { id: 325, word: "busy", pronunciation: "/ˈbɪzi/", meaning: "bận rộn", example: "I am very busy.", exampleMeaning: "Tôi rất bận rộn.", category: "adjectives" },
+  { id: 326, word: "kind", pronunciation: "/kaɪnd/", meaning: "tốt bụng", example: "She is kind.", exampleMeaning: "Cô ấy tốt bụng.", category: "adjectives" },
+  { id: 327, word: "new", pronunciation: "/njuː/", meaning: "mới", example: "I have a new phone.", exampleMeaning: "Tôi có điện thoại mới.", category: "adjectives" },
+  { id: 328, word: "old", pronunciation: "/əʊld/", meaning: "cũ", example: "The house is old.", exampleMeaning: "Ngôi nhà đã cũ.", category: "adjectives" },
+  { id: 329, word: "hot", pronunciation: "/hɒt/", meaning: "nóng", example: "The coffee is hot.", exampleMeaning: "Cà phê rất nóng.", category: "adjectives" },
+  { id: 330, word: "active", pronunciation: "/ˈæktɪv/", meaning: "năng động", example: "He is very active.", exampleMeaning: "Anh ấy rất năng động.", category: "adjectives" },
+  { id: 331, word: "cute", pronunciation: "/kjuːt/", meaning: "đáng yêu", example: "The baby is cute.", exampleMeaning: "Em bé rất đáng yêu.", category: "adjectives" },
+  { id: 332, word: "clean", pronunciation: "/kliːn/", meaning: "sạch sẽ", example: "Keep the room clean.", exampleMeaning: "Hãy giữ phòng sạch sẽ.", category: "adjectives" },
+  { id: 333, word: "tidy", pronunciation: "/ˈtaɪdi/", meaning: "gọn gàng", example: "Her desk is tidy.", exampleMeaning: "Bàn của cô ấy gọn gàng.", category: "adjectives" },
+  { id: 334, word: "neat", pronunciation: "/niːt/", meaning: "chỉn chu", example: "You look neat.", exampleMeaning: "Trông bạn rất chỉn chu.", category: "adjectives" },
+  { id: 335, word: "yellow", pronunciation: "/ˈjeləʊ/", meaning: "vàng", example: "The sun is yellow.", exampleMeaning: "Mặt trời màu vàng.", category: "adjectives" },
+  { id: 336, word: "careful", pronunciation: "/ˈkeəfəl/", meaning: "cẩn thận", example: "Be careful!", exampleMeaning: "Hãy cẩn thận!", category: "adjectives" },
+  { id: 337, word: "nice", pronunciation: "/naɪs/", meaning: "đẹp, tốt", example: "Have a nice day!", exampleMeaning: "Chúc một ngày tốt lành!", category: "adjectives" },
+  { id: 338, word: "good", pronunciation: "/ɡʊd/", meaning: "tốt, hay", example: "That is a good idea.", exampleMeaning: "Đó là một ý tưởng hay.", category: "adjectives" },
+  { id: 339, word: "great", pronunciation: "/ɡreɪt/", meaning: "tuyệt vời", example: "You did a great job.", exampleMeaning: "Bạn làm rất tuyệt.", category: "adjectives" },
+  { id: 340, word: "beautiful", pronunciation: "/ˈbjuːtɪfəl/", meaning: "xinh đẹp", example: "She is beautiful.", exampleMeaning: "Cô ấy rất xinh đẹp.", category: "adjectives" },
+  { id: 341, word: "suitable", pronunciation: "/ˈsuːtəbl/", meaning: "phù hợp", example: "This dress is suitable.", exampleMeaning: "Chiếc váy này rất phù hợp.", category: "adjectives" },
+  { id: 342, word: "careless", pronunciation: "/ˈkeələs/", meaning: "bất cẩn", example: "He is very careless.", exampleMeaning: "Anh ấy rất bất cẩn.", category: "adjectives" },
+  { id: 343, word: "sunny", pronunciation: "/ˈsʌni/", meaning: "có nắng", example: "It is sunny today.", exampleMeaning: "Hôm nay trời nắng.", category: "adjectives" },
+  { id: 344, word: "tired", pronunciation: "/taɪəd/", meaning: "mệt", example: "I am very tired.", exampleMeaning: "Tôi rất mệt.", category: "adjectives" },
+  { id: 345, word: "expensive", pronunciation: "/ɪkˈspensɪv/", meaning: "đắt", example: "This car is expensive.", exampleMeaning: "Chiếc xe này đắt tiền.", category: "adjectives" },
+  { id: 346, word: "ready", pronunciation: "/ˈredi/", meaning: "sẵn sàng", example: "Are you ready?", exampleMeaning: "Bạn đã sẵn sàng chưa?", category: "adjectives" },
+  { id: 347, word: "available", pronunciation: "/əˈveɪləbl/", meaning: "có thời gian", example: "Are you available today?", exampleMeaning: "Hôm nay bạn có rảnh không?", category: "adjectives" },
+  { id: 348, word: "successful", pronunciation: "/səkˈsesfəl/", meaning: "thành công", example: "The party was successful.", exampleMeaning: "Bữa tiệc đã thành công.", category: "adjectives" },
+  { id: 349, word: "convenient", pronunciation: "/kənˈviːniənt/", meaning: "thuận tiện", example: "It is very convenient.", exampleMeaning: "Nó rất thuận tiện.", category: "adjectives" },
+  { id: 350, word: "crowded", pronunciation: "/ˈkraʊdɪd/", meaning: "đông đúc", example: "The street is crowded.", exampleMeaning: "Đường phố rất đông đúc.", category: "adjectives" },
+  { id: 351, word: "comfortable", pronunciation: "/ˈkʌmftərbl/", meaning: "thoải mái", example: "This chair is comfortable.", exampleMeaning: "Chiếc ghế này rất thoải mái.", category: "adjectives" },
+  { id: 352, word: "quickly", pronunciation: "/ˈkwɪkli/", meaning: "một cách nhanh chóng", example: "Come here quickly!", exampleMeaning: "Đến đây nhanh lên!", category: "adverbs" },
+  { id: 353, word: "carefully", pronunciation: "/ˈkeəfəli/", meaning: "một cách cẩn thận", example: "Drive carefully.", exampleMeaning: "Lái xe cẩn thận nhé.", category: "adverbs" },
+  { id: 354, word: "slowly", pronunciation: "/ˈsləʊli/", meaning: "một cách chậm rãi", example: "Speak slowly, please.", exampleMeaning: "Xin hãy nói chậm lại.", category: "adverbs" },
+  { id: 355, word: "fast", pronunciation: "/fɑːst/", meaning: "nhanh", example: "He runs fast.", exampleMeaning: "Anh ấy chạy nhanh.", category: "adverbs" },
+  { id: 356, word: "well", pronunciation: "/wel/", meaning: "tốt, giỏi", example: "I sleep well.", exampleMeaning: "Tôi ngủ ngon.", category: "adverbs" },
+  { id: 357, word: "hard", pronunciation: "/hɑːd/", meaning: "chăm chỉ", example: "I work hard.", exampleMeaning: "Tôi làm việc chăm chỉ.", category: "adverbs" },
+  { id: 358, word: "very", pronunciation: "/ˈveri/", meaning: "rất", example: "Thank you very much.", exampleMeaning: "Cảm ơn rất nhiều.", category: "adverbs" },
+  { id: 359, word: "quite", pronunciation: "/kwaɪt/", meaning: "khá", example: "It is quite cold.", exampleMeaning: "Trời khá lạnh.", category: "adverbs" },
+  { id: 360, word: "always", pronunciation: "/ˈɔːlweɪz/", meaning: "luôn luôn", example: "I always wake up early.", exampleMeaning: "Tôi luôn luôn dậy sớm.", category: "adverbs" },
+  { id: 361, word: "usually", pronunciation: "/ˈjuːʒuəli/", meaning: "thường xuyên", example: "I usually drink tea.", exampleMeaning: "Tôi thường xuyên uống trà.", category: "adverbs" },
+  { id: 362, word: "often", pronunciation: "/ˈɒfən/", meaning: "thường", example: "I often go there.", exampleMeaning: "Tôi thường đến đó.", category: "adverbs" },
+  { id: 363, word: "sometimes", pronunciation: "/ˈsʌmtaɪmz/", meaning: "thỉnh thoảng", example: "Sometimes I read.", exampleMeaning: "Thỉnh thoảng tôi đọc sách.", category: "adverbs" },
+  { id: 364, word: "hardly", pronunciation: "/ˈhɑːdli/", meaning: "hầu như không", example: "I hardly watch TV.", exampleMeaning: "Tôi hầu như không xem TV.", category: "adverbs" },
+  { id: 365, word: "never", pronunciation: "/ˈnevər/", meaning: "không bao giờ", example: "I never give up.", exampleMeaning: "Tôi không bao giờ bỏ cuộc.", category: "adverbs" },
+  { id: 366, word: "suddenly", pronunciation: "/ˈsʌdənli/", meaning: "đột nhiên", example: "Suddenly, it rained.", exampleMeaning: "Đột nhiên, trời đổ mưa.", category: "adverbs" },
+  { id: 367, word: "around", pronunciation: "/əˈraʊnd/", meaning: "xung quanh", example: "Look around you.", exampleMeaning: "Hãy nhìn xung quanh bạn.", category: "adverbs" },
+  { id: 368, word: "heavily", pronunciation: "/ˈhevɪli/", meaning: "dữ dội", example: "It is raining heavily.", exampleMeaning: "Trời đang mưa to.", category: "adverbs" },
+  { id: 369, word: "behind", pronunciation: "/bɪˈhaɪnd/", meaning: "phía sau", example: "Look behind you.", exampleMeaning: "Hãy nhìn ra phía sau bạn.", category: "adverbs" },
+  { id: 370, word: "soon", pronunciation: "/suːn/", meaning: "sớm", example: "See you soon.", exampleMeaning: "Hẹn sớm gặp lại.", category: "adverbs" },
+  { id: 371, word: "later", pronunciation: "/ˈleɪtər/", meaning: "sau đó", example: "See you later.", exampleMeaning: "Gặp lại sau nhé.", category: "adverbs" },
+  { id: 372, word: "on time", pronunciation: "/ɒn taɪm/", meaning: "đúng giờ", example: "Please be on time.", exampleMeaning: "Làm ơn đến đúng giờ.", category: "adverbs" },
+  { id: 373, word: "English", pronunciation: "/ˈɪŋɡlɪʃ/", meaning: "tiếng Anh", example: "I learn English.", exampleMeaning: "Tôi học tiếng Anh.", category: "school_work" },
+  { id: 374, word: "maths", pronunciation: "/mæθs/", meaning: "toán", example: "I study maths.", exampleMeaning: "Tôi học toán.", category: "school_work" },
+  { id: 375, word: "exam", pronunciation: "/ɪɡˈzæm/", meaning: "kỳ thi", example: "I have an exam.", exampleMeaning: "Tôi có một kỳ thi.", category: "school_work" },
+  { id: 376, word: "homework", pronunciation: "/ˈhəʊmwɜːk/", meaning: "bài tập", example: "I do my homework.", exampleMeaning: "Tôi làm bài tập về nhà.", category: "school_work" },
+  { id: 377, word: "class", pronunciation: "/klɑːs/", meaning: "lớp học", example: "I have a class.", exampleMeaning: "Tôi có lớp học.", category: "school_work" },
+  { id: 378, word: "essay", pronunciation: "/ˈeseɪ/", meaning: "bài luận", example: "I write an essay.", exampleMeaning: "Tôi viết một bài luận.", category: "school_work" },
+  { id: 379, word: "assignment", pronunciation: "/əˈsaɪnmənt/", meaning: "bài tập, nhiệm vụ", example: "Finish your assignment.", exampleMeaning: "Hoàn thành bài tập của bạn.", category: "school_work" },
+  { id: 380, word: "course", pronunciation: "/kɔːrs/", meaning: "khóa học", example: "I take an English course.", exampleMeaning: "Tôi tham gia một khóa học tiếng Anh.", category: "school_work" },
+  { id: 381, word: "chapter", pronunciation: "/ˈtʃæptər/", meaning: "chương sách", example: "Read chapter one.", exampleMeaning: "Đọc chương một.", category: "school_work" },
+  { id: 382, word: "meeting", pronunciation: "/ˈmiːtɪŋ/", meaning: "cuộc họp", example: "We have a meeting.", exampleMeaning: "Chúng tôi có một cuộc họp.", category: "school_work" },
+  { id: 383, word: "report", pronunciation: "/rɪˈpɔːrt/", meaning: "bản báo cáo", example: "Write a report.", exampleMeaning: "Viết một bản báo cáo.", category: "school_work" },
+  { id: 384, word: "email", pronunciation: "/ˈiːmeɪl/", meaning: "thư điện tử", example: "Send an email.", exampleMeaning: "Gửi một thư điện tử.", category: "school_work" },
+  { id: 385, word: "presentation", pronunciation: "/ˌpreznˈteɪʃn/", meaning: "bài thuyết trình", example: "I have a presentation.", exampleMeaning: "Tôi có một bài thuyết trình.", category: "school_work" },
+  { id: 386, word: "project", pronunciation: "/ˈprɒdʒekt/", meaning: "dự án", example: "This is a big project.", exampleMeaning: "Đây là một dự án lớn.", category: "school_work" },
+  { id: 387, word: "deadline", pronunciation: "/ˈdedlaɪn/", meaning: "hạn chót", example: "The deadline is tomorrow.", exampleMeaning: "Hạn chót là ngày mai.", category: "school_work" },
+  { id: 388, word: "appointment", pronunciation: "/əˈpɔɪntmənt/", meaning: "cuộc hẹn", example: "I have an appointment.", exampleMeaning: "Tôi có một cuộc hẹn.", category: "school_work" },
+  { id: 389, word: "conference", pronunciation: "/ˈkɒnfərəns/", meaning: "hội nghị", example: "Attend the conference.", exampleMeaning: "Tham dự hội nghị.", category: "school_work" },
+  { id: 390, word: "event", pronunciation: "/ɪˈvent/", meaning: "sự kiện", example: "This is a big event.", exampleMeaning: "Đây là một sự kiện lớn.", category: "school_work" },
+  { id: 391, word: "document", pronunciation: "/ˈdɒkjumənt/", meaning: "tài liệu", example: "Sign the document.", exampleMeaning: "Ký vào tài liệu.", category: "school_work" },
+  { id: 392, word: "password", pronunciation: "/ˈpæswɜːrd/", meaning: "mật khẩu", example: "Enter your password.", exampleMeaning: "Nhập mật khẩu của bạn.", category: "school_work" },
+  { id: 393, word: "question", pronunciation: "/ˈkwestʃən/", meaning: "câu hỏi", example: "I have a question.", exampleMeaning: "Tôi có một câu hỏi.", category: "school_work" },
+  { id: 394, word: "answer", pronunciation: "/ˈɑːnsər/", meaning: "câu trả lời", example: "Answer the question.", exampleMeaning: "Hãy trả lời câu hỏi.", category: "school_work" },
+  { id: 395, word: "party", pronunciation: "/ˈpɑːti/", meaning: "bữa tiệc", example: "We have a party.", exampleMeaning: "Chúng tôi có một bữa tiệc.", category: "school_work" },
+  { id: 396, word: "cartoon", pronunciation: "/kɑːˈtuːn/", meaning: "hoạt hình", example: "Kids love cartoons.", exampleMeaning: "Trẻ em thích hoạt hình.", category: "objects" },
+  { id: 397, word: "novel", pronunciation: "/ˈnɒvl/", meaning: "tiểu thuyết", example: "I read a novel.", exampleMeaning: "Tôi đọc tiểu thuyết.", category: "objects" },
+  { id: 398, word: "happiness", pronunciation: "/ˈhæpɪnəs/", meaning: "niềm hạnh phúc", example: "Money can't buy happiness.", exampleMeaning: "Tiền không mua được hạnh phúc.", category: "adjectives" },
+  { id: 399, word: "plan", pronunciation: "/plæn/", meaning: "kế hoạch", example: "I have a plan.", exampleMeaning: "Tôi có một kế hoạch.", category: "school_work" },
+  { id: 400, word: "decision", pronunciation: "/dɪˈsɪʒn/", meaning: "quyết định", example: "Make a decision.", exampleMeaning: "Hãy đưa ra quyết định.", category: "school_work" },
+  { id: 401, word: "future", pronunciation: "/ˈfjuːtʃər/", meaning: "tương lai", example: "Think about the future.", exampleMeaning: "Hãy nghĩ về tương lai.", category: "time" },
+  { id: 402, word: "vacation", pronunciation: "/veɪˈkeɪʃn/", meaning: "kỳ nghỉ", example: "Enjoy your vacation.", exampleMeaning: "Tận hưởng kỳ nghỉ của bạn nhé.", category: "time" },
+  { id: 403, word: "power", pronunciation: "/ˈpaʊər/", meaning: "điện, năng lượng", example: "Turn off the power.", exampleMeaning: "Tắt điện đi.", category: "objects" },
+  { id: 404, word: "fire alarm", pronunciation: "/ˈfaɪər əlɑːrm/", meaning: "chuông báo cháy", example: "The fire alarm is ringing.", exampleMeaning: "Chuông báo cháy đang reo.", category: "objects" },
+  { id: 405, word: "footstep", pronunciation: "/ˈfʊtstep/", meaning: "bước chân", example: "I hear footsteps.", exampleMeaning: "Tôi nghe thấy tiếng bước chân.", category: "objects" },
+  { id: 406, word: "match", pronunciation: "/mætʃ/", meaning: "trận đấu", example: "Watch the match.", exampleMeaning: "Xem trận đấu.", category: "objects" },
+  { id: 407, word: "song", pronunciation: "/sɒŋ/", meaning: "bài hát", example: "This is a good song.", exampleMeaning: "Đây là một bài hát hay.", category: "objects" },
+  { id: 408, word: "message", pronunciation: "/ˈmesɪdʒ/", meaning: "tin nhắn", example: "Send me a message.", exampleMeaning: "Gửi tin nhắn cho tôi nhé.", category: "objects" },
+  { id: 409, word: "package", pronunciation: "/ˈpækɪdʒ/", meaning: "bưu kiện", example: "Open the package.", exampleMeaning: "Hãy mở bưu kiện ra.", category: "objects" },
+  { id: 410, word: "invitation", pronunciation: "/ˌɪnvɪˈteɪʃn/", meaning: "lời mời", example: "Thank you for the invitation.", exampleMeaning: "Cảm ơn vì lời mời.", category: "objects" },
+  { id: 411, word: "accident", pronunciation: "/ˈæksɪdənt/", meaning: "tai nạn", example: "I saw an accident.", exampleMeaning: "Tôi thấy một vụ tai nạn.", category: "objects" },
+  { id: 412, word: "football", pronunciation: "/ˈfʊtbɔːl/", meaning: "bóng đá", example: "I play football.", exampleMeaning: "Tôi chơi bóng đá.", category: "objects" },
+  { id: 413, word: "dishes", pronunciation: "/ˈdɪʃɪz/", meaning: "bát đĩa", example: "I wash the dishes.", exampleMeaning: "Tôi rửa bát đĩa.", category: "objects" },
+  { id: 414, word: "What + is + this/that?", pronunciation: "", meaning: "Đây/Kia là cái gì?", example: "What is this?", exampleMeaning: "Đây là cái gì?", category: "additional" },
+  { id: 415, word: "What + are + these/those?", pronunciation: "", meaning: "Đây/Kia là những cái gì?", example: "What are these?", exampleMeaning: "Đây là những cái gì?", category: "additional" },
+  { id: 416, word: "work", pronunciation: "/wɜːk/", meaning: "nơi làm việc", example: "I go to work.", exampleMeaning: "Tôi đi làm.", category: "additional" },
+  { id: 417, word: "play", pronunciation: "/pleɪ/", meaning: "(v) chơi", example: "I play football.", exampleMeaning: "Tôi chơi bóng đá.", category: "additional" },
+  { id: 418, word: "watch", pronunciation: "/wɒtʃ/", meaning: "(v) xem", example: "I watch TV.", exampleMeaning: "Tôi xem TV.", category: "additional" },
+  { id: 419, word: "read", pronunciation: "/riːd/", meaning: "(v) đọc", example: "I read a book.", exampleMeaning: "Tôi đọc sách.", category: "additional" },
+  { id: 420, word: "write", pronunciation: "/raɪt/", meaning: "(v) viết", example: "I write a letter.", exampleMeaning: "Tôi viết một bức thư.", category: "additional" },
+  { id: 421, word: "listen", pronunciation: "/ˈlɪsn/", meaning: "(v) nghe", example: "I listen to music.", exampleMeaning: "Tôi nghe nhạc.", category: "additional" },
+  { id: 422, word: "speak", pronunciation: "/spiːk/", meaning: "(v) nói", example: "I speak English.", exampleMeaning: "Tôi nói tiếng Anh.", category: "additional" },
+  { id: 423, word: "ride", pronunciation: "/raɪd/", meaning: "(v) đi (xe)", example: "I ride a bike.", exampleMeaning: "Tôi đi xe đạp.", category: "additional" },
+  { id: 424, word: "live", pronunciation: "/lɪv/", meaning: "(v) sống", example: "I live in Hanoi.", exampleMeaning: "Tôi sống ở Hà Nội.", category: "additional" },
+  { id: 425, word: "like", pronunciation: "/laɪk/", meaning: "(v) thích", example: "I like apples.", exampleMeaning: "Tôi thích táo.", category: "additional" },
+  { id: 426, word: "enjoy", pronunciation: "/ɪnˈdʒɔɪ/", meaning: "(v) thích, tận hưởng", example: "I enjoy the party.", exampleMeaning: "Tôi tận hưởng bữa tiệc.", category: "additional" },
+  { id: 427, word: "sing", pronunciation: "/sɪŋ/", meaning: "(v) hát", example: "She can sing.", exampleMeaning: "Cô ấy có thể hát.", category: "additional" },
+  { id: 428, word: "dance", pronunciation: "/dɑːns/", meaning: "(v) nhảy", example: "They dance well.", exampleMeaning: "Họ nhảy rất đẹp.", category: "additional" },
+  { id: 429, word: "walk", pronunciation: "/wɔːk/", meaning: "(v) đi bộ", example: "I walk to school.", exampleMeaning: "Tôi đi bộ đến trường.", category: "additional" },
+  { id: 430, word: "learn", pronunciation: "/lɜːn/", meaning: "(v) học", example: "I learn English.", exampleMeaning: "Tôi học tiếng Anh.", category: "additional" },
+  { id: 431, word: "visit", pronunciation: "/ˈvɪzɪt/", meaning: "(v) thăm", example: "I visit my friend.", exampleMeaning: "Tôi thăm bạn tôi.", category: "additional" },
+  { id: 432, word: "wash", pronunciation: "/wɒʃ/", meaning: "(v) rửa", example: "I wash my hands.", exampleMeaning: "Tôi rửa tay.", category: "additional" },
+  { id: 433, word: "study", pronunciation: "/ˈstʌdi/", meaning: "(v) học", example: "I study hard.", exampleMeaning: "Tôi học chăm chỉ.", category: "additional" },
+  { id: 434, word: "have", pronunciation: "/hæv/", meaning: "(v) có", example: "I have a car.", exampleMeaning: "Tôi có một chiếc ô tô.", category: "additional" },
+  { id: 435, word: "do", pronunciation: "/duː/", meaning: "(v) làm", example: "I do my homework.", exampleMeaning: "Tôi làm bài tập.", category: "additional" },
+  { id: 436, word: "eat", pronunciation: "/iːt/", meaning: "(v) ăn", example: "I eat breakfast.", exampleMeaning: "Tôi ăn sáng.", category: "additional" },
+  { id: 437, word: "go", pronunciation: "/ɡəʊ/", meaning: "(v) đi", example: "I go to work.", exampleMeaning: "Tôi đi làm.", category: "additional" },
+  { id: 438, word: "travel", pronunciation: "/ˈtrævl/", meaning: "(v) du lịch", example: "I love to travel.", exampleMeaning: "Tôi thích đi du lịch.", category: "additional" },
+  { id: 439, word: "help", pronunciation: "/help/", meaning: "(v) giúp", example: "Can you help me?", exampleMeaning: "Bạn có thể giúp tôi không?", category: "additional" },
+  { id: 440, word: "drink", pronunciation: "/drɪŋk/", meaning: "(v) uống", example: "I drink water.", exampleMeaning: "Tôi uống nước.", category: "additional" },
+  { id: 441, word: "football", pronunciation: "/ˈfʊtbɔːl/", meaning: "(n) bóng đá", example: "I play football.", exampleMeaning: "Tôi chơi bóng đá.", category: "additional" },
+  { id: 442, word: "guitar", pronunciation: "/ɡɪˈtɑː/", meaning: "(n) đàn guitar", example: "I play the guitar.", exampleMeaning: "Tôi chơi đàn guitar.", category: "additional" },
+  { id: 443, word: "dishes", pronunciation: "/ˈdɪʃɪz/", meaning: "(n) bát đĩa", example: "I wash the dishes.", exampleMeaning: "Tôi rửa bát đĩa.", category: "additional" },
+  { id: 444, word: "homework", pronunciation: "/ˈhəʊmwɜːk/", meaning: "(n) bài tập", example: "I do my homework.", exampleMeaning: "Tôi làm bài tập về nhà.", category: "additional" },
+  { id: 445, word: "bike", pronunciation: "/baɪk/", meaning: "(n) xe đạp", example: "I ride my bike.", exampleMeaning: "Tôi đi xe đạp.", category: "additional" },
+  { id: 446, word: "bus", pronunciation: "/bʌs/", meaning: "(n) xe buýt", example: "I take the bus.", exampleMeaning: "Tôi đi xe buýt.", category: "additional" },
+  { id: 447, word: "coffee", pronunciation: "/ˈkɒfi/", meaning: "(n) cà phê", example: "I drink coffee.", exampleMeaning: "Tôi uống cà phê.", category: "additional" },
+  { id: 448, word: "university", pronunciation: "/ˌjuːnɪˈvɜːsəti/", meaning: "(n) đại học", example: "I go to university.", exampleMeaning: "Tôi học đại học.", category: "additional" },
+  { id: 449, word: "swim", pronunciation: "/swɪm/", meaning: "bơi lội", example: "I can swim.", exampleMeaning: "Tôi có thể bơi.", category: "additional" },
+  { id: 450, word: "share", pronunciation: "/ʃeə(r)/", meaning: "dùng chung", example: "I share my food.", exampleMeaning: "Tôi chia sẻ đồ ăn.", category: "additional" },
+  { id: 451, word: "water", pronunciation: "/ˈwɔːtə(r)/", meaning: "tưới nước", example: "I drink water.", exampleMeaning: "Tôi uống nước.", category: "additional" },
+  { id: 452, word: "snow", pronunciation: "/snəʊ/", meaning: "rơi tuyết", example: "I love snow.", exampleMeaning: "Tôi thích tuyết.", category: "additional" },
+  { id: 453, word: "finish", pronunciation: "/ˈfɪnɪʃ/", meaning: "hoàn thành, kết thúc", example: "I finish my work.", exampleMeaning: "Tôi hoàn thành công việc.", category: "additional" },
+  { id: 454, word: "see", pronunciation: "/siː/", meaning: "ghé thăm/gặp", example: "I see a bird.", exampleMeaning: "Tôi nhìn thấy một con chim.", category: "additional" },
+  { id: 455, word: "have", pronunciation: "/hæv/", meaning: "ăn", example: "I have lunch.", exampleMeaning: "Tôi ăn trưa.", category: "additional" },
+  { id: 456, word: "turn", pronunciation: "/tɜːn/", meaning: "chuyển màu / biến thành", example: "Turn left.", exampleMeaning: "Rẽ trái.", category: "additional" },
+  { id: 457, word: "autumn (fall)", pronunciation: "/ˈɔːtəm/", meaning: "mùa thu", example: "Leaves fall in autumn.", exampleMeaning: "Lá rụng vào mùa thu.", category: "additional" },
+  { id: 458, word: "sometimes", pronunciation: "/ˈsʌmtaɪmz/", meaning: "thỉnh khoảng", example: "Sometimes I read.", exampleMeaning: "Thỉnh thoảng tôi đọc sách.", category: "additional" },
+  { id: 459, word: "mop", pronunciation: "/mɒp/", meaning: "lau, chùi", example: "I mop the floor.", exampleMeaning: "Tôi lau sàn nhà.", category: "additional" },
+  { id: 460, word: "love", pronunciation: "/lʌv/", meaning: "yêu, thích", example: "I love you.", exampleMeaning: "Tôi yêu bạn.", category: "additional" },
+  { id: 461, word: "think", pronunciation: "/θɪŋk/", meaning: "nghĩ rằng", example: "I think so.", exampleMeaning: "Tôi nghĩ vậy.", category: "additional" },
+  { id: 462, word: "believe", pronunciation: "/bɪˈliːv/", meaning: "tin rằng", example: "I believe you.", exampleMeaning: "Tôi tin bạn.", category: "additional" },
+  { id: 463, word: "type", pronunciation: "/taɪp/", meaning: "gõ (máy tính)", example: "I type fast.", exampleMeaning: "Tôi gõ máy tính nhanh.", category: "additional" },
+  { id: 464, word: "moment", pronunciation: "/ˈməʊ.mənt/", meaning: "khoảnh khắc, lát", example: "Wait a moment.", exampleMeaning: "Đợi một lát.", category: "additional" },
+  { id: 465, word: "nice", pronunciation: "/naɪs/", meaning: "đẹp, tốt, tử tế", example: "Have a nice day!", exampleMeaning: "Chúc một ngày tốt lành!", category: "additional" },
+  { id: 466, word: "happy", pronunciation: "/ˈhæp.i/", meaning: "vui vẻ, hạnh phúc", example: "I feel happy.", exampleMeaning: "Tôi cảm thấy hạnh phúc.", category: "additional" },
+  { id: 467, word: "small", pronunciation: "/smɔːl/", meaning: "nhỏ, bé", example: "My house is small.", exampleMeaning: "Nhà tôi nhỏ.", category: "additional" },
+  { id: 468, word: "hard", pronunciation: "/hɑːd/", meaning: "chăm chỉ, vất vả", example: "I work hard.", exampleMeaning: "Tôi làm việc chăm chỉ.", category: "additional" },
+  { id: 469, word: "carry", pronunciation: "/'kæri/", meaning: "mang, vác", example: "Can you carry this?", exampleMeaning: "Bạn mang cái này được không?", category: "additional" },
+  { id: 470, word: "be", pronunciation: "/biː/", meaning: "là, thì, ở", example: "Don't be sad.", exampleMeaning: "Đừng buồn.", category: "additional" },
+  { id: 471, word: "bring", pronunciation: "/brɪŋ/", meaning: "mang, đem", example: "Bring me some water.", exampleMeaning: "Mang cho tôi chút nước.", category: "additional" },
+  { id: 472, word: "give", pronunciation: "/ɡɪv/", meaning: "đưa, cho", example: "Give it to me.", exampleMeaning: "Đưa nó cho tôi.", category: "additional" },
+  { id: 473, word: "hear", pronunciation: "/hɪr/", meaning: "nghe", example: "Can you hear me?", exampleMeaning: "Bạn có nghe thấy tôi không?", category: "additional" },
+  { id: 474, word: "meet", pronunciation: "/miːt/", meaning: "gặp", example: "Let's meet tomorrow.", exampleMeaning: "Ngày mai gặp nhé.", category: "additional" },
+  { id: 475, word: "rise", pronunciation: "/raɪz/", meaning: "mọc, tăng, đứng dậy", example: "Please rise.", exampleMeaning: "Xin mời đứng dậy.", category: "additional" },
+  { id: 476, word: "set", pronunciation: "/set/", meaning: "đặt, thiết lập", example: "Set the alarm.", exampleMeaning: "Hãy đặt báo thức.", category: "additional" },
+  { id: 477, word: "teach", pronunciation: "/tiːtʃ/", meaning: "dạy", example: "Teach me how to do it.", exampleMeaning: "Dạy tôi cách làm với.", category: "additional" },
+  { id: 478, word: "wear", pronunciation: "/wer/", meaning: "mặc", example: "What should I wear?", exampleMeaning: "Tôi nên mặc gì?", category: "additional" },
+  { id: 479, word: "lose", pronunciation: "/lu:z/", meaning: "mất, đánh mất", example: "Don't lose it.", exampleMeaning: "Đừng làm mất nó.", category: "additional" },
+  { id: 480, word: "time", pronunciation: "/taim/", meaning: "lần, thời gian", example: "What time is it?", exampleMeaning: "Bây giờ là mấy giờ?", category: "additional" },
+  { id: 481, word: "watch", pronunciation: "/wpts/", meaning: "đồng hồ", example: "Look at your watch.", exampleMeaning: "Hãy nhìn đồng hồ của bạn.", category: "additional" },
+  { id: 482, word: "plant", pronunciation: "/pla:nt/", meaning: "trồng (cây)", example: "Plant a tree.", exampleMeaning: "Hãy trồng một cái cây.", category: "additional" },
+  { id: 483, word: "wait for", pronunciation: "/wert fo:r/", meaning: "chờ đợi", example: "I wait for you.", exampleMeaning: "Tôi chờ bạn.", category: "additional" },
+  { id: 484, word: "clean", pronunciation: "/kli:n/", meaning: "dọn dẹp", example: "Clean your desk.", exampleMeaning: "Hãy dọn dẹp bàn của bạn.", category: "additional" },
+  { id: 485, word: "watch TV", pronunciation: "/wpts,ti:'vi:/", meaning: "xem TV", example: "I watch TV at night.", exampleMeaning: "Tôi xem TV vào ban đêm.", category: "additional" },
+  { id: 486, word: "read", pronunciation: "/ri:d/", meaning: "đọc sách", example: "I read the news.", exampleMeaning: "Tôi đọc tin tức.", category: "additional" },
+  { id: 487, word: "garden", pronunciation: "/'ga:dn/", meaning: "khu vực (vườn)", example: "Water the garden.", exampleMeaning: "Hãy tưới nước cho vườn.", category: "additional" },
+  { id: 488, word: "kitchen", pronunciation: "/'kıtsın/", meaning: "nhà bếp", example: "Cook in the kitchen.", exampleMeaning: "Nấu ăn trong bếp.", category: "additional" },
+  { id: 489, word: "save", pronunciation: "", meaning: "lưu", example: "Save your money.", exampleMeaning: "Hãy tiết kiệm tiền.", category: "additional" },
+  { id: 490, word: "break", pronunciation: "", meaning: "làm hỏng", example: "Don't break it.", exampleMeaning: "Đừng làm hỏng nó.", category: "additional" },
+  { id: 491, word: "steal", pronunciation: "", meaning: "lấy trộm", example: "Don't steal.", exampleMeaning: "Đừng ăn trộm.", category: "additional" },
+  { id: 492, word: "power", pronunciation: "/'paʊə(r)/", meaning: "điện; năng lượng", example: "Turn off the power.", exampleMeaning: "Tắt điện đi.", category: "additional" },
+  { id: 493, word: "committee", pronunciation: "/kə'miti/", meaning: "ủy ban; ban tổ chức", example: "The committee will decide.", exampleMeaning: "Ủy ban sẽ quyết định.", category: "additional" },
+  { id: 494, word: "cinema", pronunciation: "/'sınəmə/", meaning: "rạp chiếu phim", example: "Let's go to the cinema.", exampleMeaning: "Hãy đi rạp chiếu phim.", category: "additional" },
+  { id: 495, word: "chapter", pronunciation: "/'tſæptər/", meaning: "chương (sách)", example: "Read chapter one.", exampleMeaning: "Đọc chương một.", category: "additional" },
+  { id: 496, word: "go off", pronunciation: "/gau pf/", meaning: "reo; vang lên", example: "The alarm goes off.", exampleMeaning: "Chuông báo thức reo lên.", category: "additional" },
+  { id: 497, word: "elect", pronunciation: "/1'lekt/", meaning: "bầu; bỏ phiếu chọn", example: "We elect a new leader.", exampleMeaning: "Chúng tôi bầu chọn một nhà lãnh đạo mới.", category: "additional" },
+  { id: 498, word: "enter", pronunciation: "/'entər/", meaning: "bước vào; đi vào", example: "Enter the room.", exampleMeaning: "Hãy bước vào phòng.", category: "additional" },
+  { id: 499, word: "take off", pronunciation: "/terk of/", meaning: "cởi", example: "Take off your shoes.", exampleMeaning: "Hãy cởi giày ra.", category: "additional" },
+  { id: 500, word: "notice", pronunciation: "/'nəutis/", meaning: "nhận thấy; để ý", example: "Did you notice that?", exampleMeaning: "Bạn có để ý điều đó không?", category: "additional" },
+  { id: 501, word: "lose", pronunciation: "/lu:z/", meaning: "làm mất; mất", example: "Don't lose hope.", exampleMeaning: "Đừng mất hy vọng.", category: "additional" },
+  { id: 502, word: "heavily", pronunciation: "/'hevıli/", meaning: "nặng; dữ dội", example: "It is raining heavily.", exampleMeaning: "Trời đang mưa to.", category: "additional" },
+  { id: 503, word: "vacation / holiday / trip", pronunciation: "Danh từ", meaning: "kỳ nghỉ / chuyến đi", example: "Enjoy your vacation.", exampleMeaning: "Tận hưởng kỳ nghỉ của bạn nhé.", category: "additional" },
+  { id: 504, word: "believe / think / guess / suppose", pronunciation: "Động từ", meaning: "tin / nghĩ / đoán / cho rằng", example: "I think it is good.", exampleMeaning: "Tôi nghĩ nó tốt.", category: "additional" },
+  { id: 505, word: "in the future", pronunciation: "Thời gian", meaning: "trong tương lai", example: "In the future, I will be rich.", exampleMeaning: "Trong tương lai, tôi sẽ giàu có.", category: "additional" },
+  { id: 506, word: "later", pronunciation: "Thời gian", meaning: "muộn hơn / sau đó", example: "See you later.", exampleMeaning: "Gặp lại sau nhé.", category: "additional" },
+  { id: 507, word: "in a minute / hour", pronunciation: "Thời gian", meaning: "trong một phút / một giờ", example: "I will be there in a minute.", exampleMeaning: "Tôi sẽ đến đó trong một phút nữa.", category: "additional" },
+  { id: 508, word: "leave", pronunciation: "/liːv/", meaning: "rời đi, để lại", example: "Leave it here.", exampleMeaning: "Để nó ở đây.", category: "additional" },
+  { id: 509, word: "collect", pronunciation: "/kəˈlekt/", meaning: "thu thập, nhận, lấy", example: "Collect the tickets.", exampleMeaning: "Thu thập vé.", category: "additional" },
+  { id: 510, word: "send", pronunciation: "/send/", meaning: "gửi đi", example: "Send me a text.", exampleMeaning: "Gửi tin nhắn cho tôi.", category: "additional" },
+  { id: 511, word: "receive", pronunciation: "/rɪˈsiːv/", meaning: "nhận", example: "Did you receive my gift?", exampleMeaning: "Bạn đã nhận được quà của tôi chưa?", category: "additional" },
+  { id: 512, word: "save", pronunciation: "/seɪv/", meaning: "tiết kiệm, lưu trữ", example: "Save the document.", exampleMeaning: "Lưu tài liệu lại.", category: "additional" },
+  { id: 513, word: "package", pronunciation: "/ˈpækɪdʒ/", meaning: "bưu kiện, gói đồ", example: "Open the package.", exampleMeaning: "Hãy mở bưu kiện ra.", category: "additional" },
+  { id: 514, word: "attend", pronunciation: "/əˈtend/", meaning: "tham dự, tham gia", example: "Attend the class.", exampleMeaning: "Tham gia lớp học.", category: "additional" },
+  { id: 515, word: "present", pronunciation: "/prɪˈzent/", meaning: "trình bày, thuyết trình", example: "Present your idea.", exampleMeaning: "Hãy trình bày ý tưởng của bạn.", category: "additional" },
+  { id: 516, word: "organize", pronunciation: "/ˈɔːrɡənaɪz/", meaning: "tổ chức, sắp xếp", example: "Organize a party.", exampleMeaning: "Tổ chức một bữa tiệc.", category: "additional" },
+  { id: 517, word: "deliver", pronunciation: "/dɪˈlɪvər/", meaning: "giao hàng, chuyển hàng", example: "Deliver the food.", exampleMeaning: "Giao đồ ăn.", category: "additional" },
+  { id: 518, word: "celebrate", pronunciation: "/ˈseləbreɪt/", meaning: "ăn mừng, tổ chức kỷ niệm", example: "Let's celebrate!", exampleMeaning: "Hãy cùng ăn mừng!", category: "additional" },
+  { id: 519, word: "assignment", pronunciation: "/əˈsaɪnmənt/", meaning: "bài tập, nhiệm vụ được giao", example: "Finish your assignment.", exampleMeaning: "Hoàn thành bài tập của bạn.", category: "additional" },
+  { id: 520, word: "available", pronunciation: "/əˈveɪləbl/", meaning: "có thời gian, sẵn sàng", example: "Are you available today?", exampleMeaning: "Hôm nay bạn có rảnh không?", category: "additional" },
+  { id: 521, word: "comfortable", pronunciation: "/ˈkʌmftərbl/", meaning: "thoải mái, tiện nghi", example: "This chair is comfortable.", exampleMeaning: "Chiếc ghế này rất thoải mái.", category: "additional" },
+  { id: 522, word: "clean", pronunciation: "/kliːn/", meaning: "dọn dẹp, lau chùi", example: "Clean the floor.", exampleMeaning: "Lau sàn nhà.", category: "additional" },
+  { id: 523, word: "steal", pronunciation: "/stiːl/", meaning: "ăn trộm, lấy cắp", example: "Someone stole my bag.", exampleMeaning: "Ai đó đã ăn trộm túi của tôi.", category: "additional" },
+  { id: 524, word: "wash", pronunciation: "/wɑːʃ/", meaning: "giặt, rửa", example: "Wash the car.", exampleMeaning: "Rửa xe đi.", category: "additional" },
+  { id: 525, word: "damage", pronunciation: "/ˈdæmɪdʒ/", meaning: "làm hỏng, gây hại", example: "Don't damage the book.", exampleMeaning: "Đừng làm hỏng cuốn sách.", category: "additional" },
+  { id: 526, word: "knock down", pronunciation: "/nɑːk daʊn/", meaning: "đập bỏ, phá dỡ", example: "Knock down the wall.", exampleMeaning: "Đập bỏ bức tường.", category: "additional" },
+  { id: 527, word: "cut down", pronunciation: "/kʌt daʊn/", meaning: "chặt hạ, đốn cây", example: "Cut down the tree.", exampleMeaning: "Đốn cái cây đi.", category: "additional" },
+  { id: 528, word: "iron", pronunciation: "/ˈaɪərn/", meaning: "là, ủi (quần áo)", example: "Iron the shirt.", exampleMeaning: "Hãy ủi áo sơ mi.", category: "additional" },
+  { id: 529, word: "garage", pronunciation: "/ɡəˈrɑːʒ/", meaning: "nhà để xe, xưởng sửa xe", example: "Park in the garage.", exampleMeaning: "Đỗ xe trong gara.", category: "additional" },
+  { id: 530, word: "gate", pronunciation: "/ɡeɪt/", meaning: "cổng, cửa cổng", example: "Lock the gate.", exampleMeaning: "Khóa cổng lại.", category: "additional" },
+  { id: 531, word: "invitation", pronunciation: "/ˌɪnvɪˈteɪʃn/", meaning: "lời mời, thiệp mời", example: "Thank you for the invitation.", exampleMeaning: "Cảm ơn vì lời mời.", category: "additional" },
+  { id: 532, word: "document", pronunciation: "/ˈdɑːkjumənt/", meaning: "tài liệu, hồ sơ", example: "Sign the document.", exampleMeaning: "Ký vào tài liệu.", category: "additional" }
+];
+
+// Total vocabulary count: 532
+
+</script>
+    <script>
+// app.js - Main Game Logic
+
+// Global State
+let state = {
+    progress: { learned: [], stats: { correct: 0, total: 0 } },
+    selectedCategories: ['all'], // 'all' or array of category IDs
+    currentMode: null,
+    currentWords: [],
+    currentIndex: 0,
+    score: 0,
+    streak: 0,
+    timer: 0,
+    timerInterval: null,
+    wrongAnswers: [],
+    speechSupported: ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window),
+    synthSupported: ('speechSynthesis' in window)
+};
+
+// Initialize
+function init() {
+    loadProgress();
+    renderCategories();
+    updateDashboardStats();
+    attachGlobalListeners();
+}
+
+// Data & Progress Management
+function loadProgress() {
+    const saved = localStorage.getItem('vocabmaster_progress');
+    if (saved) {
+        try {
+            state.progress = JSON.parse(saved);
+            if(!state.progress.learned) state.progress.learned = [];
+            if(!state.progress.stats) state.progress.stats = { correct: 0, total: 0 };
+        } catch (e) {
+            console.error("Error loading progress", e);
+        }
+    }
+}
+
+function saveProgress() {
+    localStorage.setItem('vocabmaster_progress', JSON.stringify(state.progress));
+    updateDashboardStats();
+}
+
+function markLearned(wordId) {
+    if (!state.progress.learned.includes(wordId)) {
+        state.progress.learned.push(wordId);
+        saveProgress();
+    }
+}
+
+function recordAnswer(isCorrect) {
+    state.progress.stats.total++;
+    if (isCorrect) state.progress.stats.correct++;
+    saveProgress();
+}
+
+// UI Updaters
+function updateDashboardStats() {
+    const total = window.VOCAB_DATA.length;
+    const learned = state.progress.learned.length;
+    const accuracy = state.progress.stats.total > 0 
+        ? Math.round((state.progress.stats.correct / state.progress.stats.total) * 100) 
+        : 0;
+    const percent = total > 0 ? Math.round((learned / total) * 100) : 0;
+
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-learned').textContent = learned;
+    document.getElementById('stat-accuracy').textContent = accuracy + '%';
+    document.getElementById('overall-percent').textContent = percent + '%';
+
+    const circle = document.querySelector('.progress-ring__circle');
+    const radius = circle.r.baseVal.value;
+    const circumference = radius * 2 * Math.PI;
+    const offset = circumference - (percent / 100) * circumference;
+    circle.style.strokeDashoffset = offset;
+}
+
+function renderCategories() {
+    const container = document.getElementById('category-container');
+    container.innerHTML = '';
+    
+    // All chip
+    const allChip = document.createElement('div');
+    allChip.className = 'category-chip' + (state.selectedCategories.includes('all') ? ' selected' : '');
+    allChip.innerHTML = `<span>🌟 Tất cả</span> <span class="chip-count">${window.VOCAB_DATA.length}</span>`;
+    allChip.onclick = () => toggleCategory('all');
+    container.appendChild(allChip);
+
+    // Specific categories
+    window.CATEGORIES.forEach(cat => {
+        const catWords = window.VOCAB_DATA.filter(w => w.category === cat.id);
+        const learnedInCat = catWords.filter(w => state.progress.learned.includes(w.id)).length;
+        const chip = document.createElement('div');
+        chip.className = 'category-chip' + (state.selectedCategories.includes(cat.id) ? ' selected' : '');
+        if(state.selectedCategories.includes(cat.id)) {
+            chip.style.backgroundColor = cat.color;
+            chip.style.borderColor = cat.color;
+        }
+        chip.innerHTML = `<span>${cat.icon} ${cat.name}</span> <span class="chip-count">${learnedInCat}/${catWords.length}</span>`;
+        chip.onclick = () => toggleCategory(cat.id);
+        container.appendChild(chip);
+    });
+}
+
+function toggleCategory(id) {
+    if (id === 'all') {
+        state.selectedCategories = ['all'];
+    } else {
+        if (state.selectedCategories.includes('all')) {
+            state.selectedCategories = [id];
+        } else if (state.selectedCategories.includes(id)) {
+            state.selectedCategories = state.selectedCategories.filter(c => c !== id);
+            if (state.selectedCategories.length === 0) state.selectedCategories = ['all'];
+        } else {
+            state.selectedCategories.push(id);
+        }
+    }
+    renderCategories();
+}
+
+function getActiveWords() {
+    if (state.selectedCategories.includes('all')) return [...window.VOCAB_DATA];
+    return window.VOCAB_DATA.filter(w => state.selectedCategories.includes(w.category));
+}
+
+// Navigation & Screens
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+}
+
+function attachGlobalListeners() {
+    // Mode cards
+    document.querySelectorAll('.mode-card').forEach(card => {
+        card.onclick = () => startGameMode(card.dataset.mode);
+    });
+    // Home buttons
+    document.querySelectorAll('.btn-home, .btn-home-large').forEach(btn => {
+        btn.onclick = () => {
+            clearInterval(state.timerInterval);
+            updateDashboardStats();
+            renderCategories();
+            showScreen('home-screen');
+        };
+    });
+    // Replay button
+    document.querySelector('.btn-replay').onclick = () => startGameMode(state.currentMode);
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelector('.btn-home').click();
+        }
+    });
+}
+
+// Utilities
+function shuffleArray(array) {
+    let curId = array.length;
+    while (0 !== curId) {
+        let randId = Math.floor(Math.random() * curId);
+        curId -= 1;
+        let tmp = array[curId];
+        array[curId] = array[randId];
+        array[randId] = tmp;
+    }
+    return array;
+}
+
+function updateProgressBar(screenId, current, total) {
+    const screen = document.getElementById(screenId);
+    if(!screen) return;
+    const fill = screen.querySelector('.progress-bar-fill');
+    const curSpan = screen.querySelector('.current-q');
+    const totSpan = screen.querySelector('.total-q');
+    
+    if (fill) fill.style.width = `${(current / total) * 100}%`;
+    if (curSpan) curSpan.textContent = current;
+    if (totSpan) totSpan.textContent = total;
+}
+
+function speakWord(text, rate = 1.0) {
+    if (!state.synthSupported || !text) return;
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'en-US';
+    msg.rate = rate;
+    // try to get US voice
+    const voices = window.speechSynthesis.getVoices();
+    const usVoice = voices.find(v => v.lang === 'en-US');
+    if (usVoice) msg.voice = usVoice;
+    window.speechSynthesis.speak(msg);
+}
+
+function createConfetti() {
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+    }
+}
+
+// Game Mode Initialization
+function startGameMode(mode) {
+    state.currentMode = mode;
+    state.currentWords = shuffleArray(getActiveWords());
+    state.currentIndex = 0;
+    state.score = 0;
+    state.streak = 0;
+    state.wrongAnswers = [];
+    clearInterval(state.timerInterval);
+    
+    if (state.currentWords.length === 0) {
+        alert("Không có từ vựng nào trong chủ đề đã chọn.");
+        return;
+    }
+
+    if (mode === 'flashcard') initFlashcards();
+    else if (mode === 'quiz') initQuiz();
+    else if (mode === 'typing') initTyping();
+    else if (mode === 'match') initMatch();
+    else if (mode === 'fill') initFill();
+    else if (mode === 'summary') initSummary();
+}
+
+function showResults() {
+    const total = state.currentWords.length;
+    const percent = Math.round((state.score / total) * 100);
+    
+    document.querySelector('.score-final').textContent = state.score;
+    document.querySelector('.total-final').textContent = total;
+    document.querySelector('.score-percent').textContent = percent + '%';
+    
+    const msgEl = document.querySelector('.result-msg');
+    if (percent >= 90) { msgEl.textContent = '🏆 Xuất sắc!'; msgEl.style.color = '#a855f7'; createConfetti(); }
+    else if (percent >= 70) { msgEl.textContent = '⭐ Tốt lắm!'; msgEl.style.color = 'var(--success)'; }
+    else if (percent >= 50) { msgEl.textContent = '💪 Khá tốt!'; msgEl.style.color = 'var(--warning)'; }
+    else { msgEl.textContent = '📖 Cần ôn thêm!'; msgEl.style.color = 'var(--error)'; }
+    
+    const listEl = document.querySelector('.wrong-answers-list');
+    listEl.innerHTML = '';
+    state.wrongAnswers.forEach(w => {
+        const li = document.createElement('li');
+        li.textContent = `${w.word} ➔ ${w.meaning}`;
+        listEl.appendChild(li);
+    });
+    
+    showScreen('result-screen');
+}
+
+// ==========================================
+// MODE 1: FLASHCARDS
+// ==========================================
+function initFlashcards() {
+    showScreen('flashcard-screen');
+    const screen = document.getElementById('flashcard-screen');
+    const card = screen.querySelector('.card');
+    
+    // Remove old listeners to prevent duplicates
+    const newCard = card.cloneNode(true);
+    card.parentNode.replaceChild(newCard, card);
+    
+    // Keydown for flashcards
+    const fcKeyHandler = (e) => {
+        if (!document.getElementById('flashcard-screen').classList.contains('active')) return;
+        if (e.code === 'Space') { e.preventDefault(); newCard.classList.toggle('is-flipped'); }
+        if (e.code === 'ArrowRight') { e.preventDefault(); screen.querySelector('.btn-srs-easy').click(); }
+        if (e.code === 'ArrowLeft') { e.preventDefault(); screen.querySelector('.btn-srs-wrong').click(); }
+        if (e.code === 'ArrowDown') { e.preventDefault(); screen.querySelector('.btn-srs-hard').click(); }
+    };
+    document.removeEventListener('keydown', window.fcKeyHandlerRef);
+    window.fcKeyHandlerRef = fcKeyHandler;
+    document.addEventListener('keydown', fcKeyHandler);
+
+    newCard.addEventListener('click', (e) => {
+        // Prevent flip if clicking buttons
+        if (e.target.closest('button')) return;
+        newCard.classList.toggle('is-flipped');
+    });
+
+    // Removed prev/next button listeners since we use SRS buttons
+
+
+    renderFlashcard();
+}
+
+function renderFlashcard() {
+    const word = state.currentWords[state.currentIndex];
+    const screen = document.getElementById('flashcard-screen');
+    
+    updateProgressBar('flashcard-screen', state.currentIndex + 1, state.currentWords.length);
+    
+    screen.querySelector('.fc-word').textContent = word.word;
+    screen.querySelector('.fc-pronunciation').textContent = word.pronunciation;
+    screen.querySelector('.fc-word-back').textContent = word.word;
+    screen.querySelector('.fc-pronunciation-back').textContent = word.pronunciation;
+    screen.querySelector('.fc-meaning').textContent = word.meaning;
+    screen.querySelector('.fc-example').textContent = word.example;
+    screen.querySelector('.fc-example-meaning').textContent = word.exampleMeaning;
+    
+    const btnSpeak = screen.querySelector('.btn-speak');
+    btnSpeak.onclick = (e) => { e.stopPropagation(); speakWord(word.word); };
+
+    const btnSpeakEx = screen.querySelector('.btn-speak-example');
+    btnSpeakEx.onclick = (e) => { e.stopPropagation(); speakWord(word.example, 0.7); };
+
+    // Setup SRS buttons
+    const handleSrs = (quality) => {
+        if (quality === 'wrong' || quality === 'hard') {
+            // Push to end of array to review again
+            state.currentWords.push(word);
+            if(!state.wrongAnswers.find(w => w.id === word.id)) state.wrongAnswers.push(word);
+        } else if (quality === 'easy') {
+            markLearned(word.id);
+            state.score++; // Count as correct for overall evaluation
+        }
+        
+        if (state.currentIndex < state.currentWords.length - 1) {
+            state.currentIndex++;
+            document.querySelector('.card').classList.remove('is-flipped');
+            setTimeout(renderFlashcard, 150);
+        } else {
+            showResults();
+        }
+    };
+
+    screen.querySelector('.btn-srs-wrong').onclick = (e) => { e.stopPropagation(); handleSrs('wrong'); };
+    screen.querySelector('.btn-srs-hard').onclick = (e) => { e.stopPropagation(); handleSrs('hard'); };
+    screen.querySelector('.btn-srs-easy').onclick = (e) => { e.stopPropagation(); handleSrs('easy'); };
+}
+
+function startSpeechRecognition(targetWord, resultElement, onSuccess, onNotAllowed) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    resultElement.textContent = 'Đang nghe... (🔴)';
+    resultElement.style.color = 'var(--warning)';
+
+    recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.trim().toLowerCase();
+        // Remove punctuation for comparison
+        const cleanTranscript = transcript.replace(/[.,!?]/g, '');
+        const cleanTarget = targetWord.toLowerCase().replace(/[.,!?]/g, '');
+        
+        if (cleanTranscript === cleanTarget) {
+            resultElement.textContent = `Đọc đúng: "${transcript}"`;
+            resultElement.style.color = 'var(--success)';
+            onSuccess();
+        } else {
+            resultElement.textContent = `Bạn đọc: "${transcript}". Thử lại nhé!`;
+            resultElement.style.color = 'var(--error)';
+        }
+    };
+
+    recognition.onerror = (event) => {
+        resultElement.textContent = 'Lỗi nhận dạng: ' + event.error;
+        resultElement.style.color = 'var(--error)';
+        if (event.error === 'not-allowed' && onNotAllowed) {
+            onNotAllowed();
+        }
+    };
+
+    recognition.start();
+}
+
+// ==========================================
+// MODE 2: QUIZ
+// ==========================================
+function initQuiz() {
+    showScreen('quiz-screen');
+    renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+    if (state.currentIndex >= state.currentWords.length) {
+        return showResults();
+    }
+    const screen = document.getElementById('quiz-screen');
+    const word = state.currentWords[state.currentIndex];
+    updateProgressBar('quiz-screen', state.currentIndex + 1, state.currentWords.length);
+    
+    screen.querySelector('.score-count').textContent = state.score;
+    screen.querySelector('.streak-count').textContent = state.streak;
+
+    const isEngToVi = false; // Forced: Vietnamese to English only
+    const qEl = screen.querySelector('.quiz-question');
+    const btnSpeak = screen.querySelector('.btn-speak');
+    
+    qEl.textContent = word.meaning;
+    btnSpeak.style.display = 'none';
+
+    // Generate options
+    let options = [word];
+    let pool = state.currentWords.filter(w => w.id !== word.id);
+    pool = shuffleArray(pool);
+    for (let i = 0; i < 3 && i < pool.length; i++) {
+        options.push(pool[i]);
+    }
+    options = shuffleArray(options);
+
+    const grid = screen.querySelector('.options-grid');
+    grid.innerHTML = '';
+    
+    let answered = false;
+
+    options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-option';
+        btn.textContent = isEngToVi ? opt.meaning : opt.word;
+        
+        btn.onclick = () => {
+            if (answered) return;
+            answered = true;
+            const isCorrect = (opt.id === word.id);
+            recordAnswer(isCorrect);
+            
+            if (isCorrect) {
+                btn.classList.add('correct');
+                state.score++;
+                state.streak++;
+                markLearned(word.id);
+                setTimeout(() => {
+                    state.currentIndex++;
+                    renderQuizQuestion();
+                }, 1000);
+            } else {
+                btn.classList.add('wrong');
+                state.streak = 0;
+                if (!state.wrongAnswers.find(w => w.id === word.id)) state.wrongAnswers.push(word);
+                // Highlight correct
+                Array.from(grid.children).forEach(b => {
+                    if ((isEngToVi && b.textContent === word.meaning) || (!isEngToVi && b.textContent === word.word)) {
+                        b.style.borderColor = 'var(--success)';
+                        b.style.color = 'var(--success)';
+                    }
+                });
+                setTimeout(() => {
+                    state.currentIndex++;
+                    renderQuizQuestion();
+                }, 2000);
+            }
+        };
+        grid.appendChild(btn);
+    });
+}
+
+// ==========================================
+// MODE 3: TYPING
+// ==========================================
+function initTyping() {
+    showScreen('typing-screen');
+    renderTypingQuestion();
+}
+
+function renderTypingQuestion() {
+    if (state.currentIndex >= state.currentWords.length) {
+        return showResults();
+    }
+    const screen = document.getElementById('typing-screen');
+    const word = state.currentWords[state.currentIndex];
+    updateProgressBar('typing-screen', state.currentIndex + 1, state.currentWords.length);
+    screen.querySelector('.score-count').textContent = state.score;
+
+    screen.querySelector('.typing-meaning').textContent = '';
+    // screen.querySelector('.typing-pronunciation').textContent = '';
+    
+    // Auto-play audio when card loads
+    setTimeout(() => speakWord(word.word), 300);
+    
+    // Hide word in example
+    let ex = word.example;
+    let hiddenEx = ex;
+    if (ex) {
+        const regex = new RegExp(word.word, 'gi');
+        hiddenEx = ex.replace(regex, '______');
+    }
+    // screen.querySelector('.typing-example').textContent = hiddenEx || '';
+    
+    screen.querySelector('.btn-speak-dictation').onclick = () => speakWord(word.word);
+    
+    const input = screen.querySelector('.typing-input');
+    input.value = '';
+    input.disabled = false;
+    input.focus();
+    
+    const msg = screen.querySelector('.feedback-msg');
+    msg.textContent = '';
+    
+    let hintCount = 0;
+    const btnHint = screen.querySelector('.btn-hint');
+    btnHint.onclick = () => {
+        hintCount++;
+        screen.querySelector('.typing-meaning').textContent = word.meaning;
+        if (hintCount > 1) {
+            input.value = word.word.substring(0, hintCount - 1);
+        }
+    };
+
+    const submitBtn = screen.querySelector('.btn-submit-typing');
+    
+    // Clean old listeners
+    const newSubmitBtn = submitBtn.cloneNode(true);
+    submitBtn.parentNode.replaceChild(newSubmitBtn, submitBtn);
+    const newInput = input.cloneNode(true);
+    input.parentNode.replaceChild(newInput, input);
+
+    const checkAnswer = () => {
+        const val = newInput.value.trim().toLowerCase();
+        if(!val) return;
+        const isCorrect = val === word.word.toLowerCase();
+        recordAnswer(isCorrect);
+        
+        newInput.disabled = true;
+        
+        if (isCorrect) {
+            msg.textContent = 'Chính xác! 🎉';
+            msg.style.color = 'var(--success)';
+            state.score++;
+            markLearned(word.id);
+            screen.querySelector('.typing-example').textContent = ex; // reveal full
+            setTimeout(() => {
+                state.currentIndex++;
+                renderTypingQuestion();
+            }, 1500);
+        } else {
+            msg.textContent = `Sai rồi. Đáp án: ${word.word}`;
+            msg.style.color = 'var(--error)';
+            if (!state.wrongAnswers.find(w => w.id === word.id)) state.wrongAnswers.push(word);
+            setTimeout(() => {
+                state.currentIndex++;
+                renderTypingQuestion();
+            }, 2500);
+        }
+    };
+
+    newSubmitBtn.onclick = checkAnswer;
+    newInput.onkeypress = (e) => { if (e.key === 'Enter') checkAnswer(); };
+}
+
+// ==========================================
+// MODE 4: MATCHING
+// ==========================================
+let matchState = {
+    group: [],
+    selectedEn: null,
+    selectedVi: null,
+    matchedCount: 0
+};
+
+function initMatch() {
+    showScreen('match-screen');
+    state.timer = 0;
+    document.querySelector('.timer-count').textContent = '0:00';
+    state.timerInterval = setInterval(() => {
+        state.timer++;
+        const m = Math.floor(state.timer / 60);
+        const s = state.timer % 60;
+        document.querySelector('.timer-count').textContent = `${m}:${s < 10 ? '0'+s : s}`;
+    }, 1000);
+    renderMatchGroup();
+}
+
+function renderMatchGroup() {
+    if (state.currentIndex >= state.currentWords.length) {
+        clearInterval(state.timerInterval);
+        state.score = state.currentWords.length; // Max score for finishing
+        return showResults();
+    }
+
+    const screen = document.getElementById('match-screen');
+    const totalGroups = Math.ceil(state.currentWords.length / 6);
+    const currentGroupIdx = Math.floor(state.currentIndex / 6) + 1;
+    updateProgressBar('match-screen', currentGroupIdx, totalGroups);
+
+    // Get up to 6 words
+    matchState.group = state.currentWords.slice(state.currentIndex, state.currentIndex + 6);
+    matchState.matchedCount = 0;
+    matchState.selectedEn = null;
+    matchState.selectedVi = null;
+
+    let enWords = shuffleArray([...matchState.group]);
+    let viWords = shuffleArray([...matchState.group]);
+
+    const colEn = screen.querySelector('.match-col-en');
+    const colVi = screen.querySelector('.match-col-vi');
+    colEn.innerHTML = '';
+    colVi.innerHTML = '';
+
+    enWords.forEach(w => {
+        const div = document.createElement('div');
+        div.className = 'match-item en-item';
+        div.textContent = w.word;
+        div.dataset.id = w.id;
+        div.onclick = () => selectMatch('en', div, w.id);
+        colEn.appendChild(div);
+    });
+
+    viWords.forEach(w => {
+        const div = document.createElement('div');
+        div.className = 'match-item vi-item';
+        div.textContent = w.meaning;
+        div.dataset.id = w.id;
+        div.onclick = () => selectMatch('vi', div, w.id);
+        colVi.appendChild(div);
+    });
+}
+
+function selectMatch(type, el, id) {
+    if (el.classList.contains('correct')) return;
+
+    if (type === 'en') {
+        document.querySelectorAll('.en-item').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected');
+        matchState.selectedEn = { el, id };
+        speakWord(el.textContent);
+    } else {
+        document.querySelectorAll('.vi-item').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected');
+        matchState.selectedVi = { el, id };
+    }
+
+    if (matchState.selectedEn && matchState.selectedVi) {
+        checkMatch();
+    }
+}
+
+function checkMatch() {
+    const isCorrect = matchState.selectedEn.id === matchState.selectedVi.id;
+    const enEl = matchState.selectedEn.el;
+    const viEl = matchState.selectedVi.el;
+
+    if (isCorrect) {
+        enEl.classList.remove('selected');
+        viEl.classList.remove('selected');
+        enEl.classList.add('correct');
+        viEl.classList.add('correct');
+        markLearned(matchState.selectedEn.id);
+        matchState.matchedCount++;
+        
+        setTimeout(() => {
+            enEl.style.visibility = 'hidden';
+            viEl.style.visibility = 'hidden';
+            if (matchState.matchedCount === matchState.group.length) {
+                state.currentIndex += matchState.group.length;
+                renderMatchGroup();
+            }
+        }, 500);
+    } else {
+        enEl.classList.add('wrong');
+        viEl.classList.add('wrong');
+        const wordObj = matchState.group.find(w => w.id === matchState.selectedEn.id);
+        if (wordObj && !state.wrongAnswers.find(w => w.id === wordObj.id)) {
+            state.wrongAnswers.push(wordObj);
+        }
+        setTimeout(() => {
+            enEl.classList.remove('wrong', 'selected');
+            viEl.classList.remove('wrong', 'selected');
+        }, 500);
+    }
+    matchState.selectedEn = null;
+    matchState.selectedVi = null;
+}
+
+// ==========================================
+// MODE 5: FILL BLANK
+// ==========================================
+function initFill() {
+    // Filter words that actually have examples
+    state.currentWords = state.currentWords.filter(w => w.example && w.example.trim() !== '');
+    if (state.currentWords.length === 0) {
+        alert("Không có câu ví dụ nào cho chủ đề này!");
+        showScreen('home-screen');
+        return;
+    }
+    showScreen('fill-screen');
+    renderFillQuestion();
+}
+
+function renderFillQuestion() {
+    if (state.currentIndex >= state.currentWords.length) {
+        return showResults();
+    }
+    const screen = document.getElementById('fill-screen');
+    const word = state.currentWords[state.currentIndex];
+    updateProgressBar('fill-screen', state.currentIndex + 1, state.currentWords.length);
+    screen.querySelector('.score-count').textContent = state.score;
+
+    const regex = new RegExp(word.word, 'gi');
+    const hiddenEx = word.example.replace(regex, '______');
+    
+    screen.querySelector('.fill-sentence').textContent = hiddenEx;
+    screen.querySelector('.fill-meaning').textContent = word.meaning + (word.exampleMeaning ? ` (${word.exampleMeaning})` : '');
+    screen.querySelector('.fill-pronunciation').textContent = word.pronunciation;
+    
+    screen.querySelector('.btn-speak').onclick = () => speakWord(word.word);
+    
+    const input = screen.querySelector('.fill-input');
+    input.value = '';
+    input.disabled = false;
+    input.focus();
+    
+    const msg = screen.querySelector('.feedback-msg');
+    msg.textContent = '';
+    
+    const submitBtn = screen.querySelector('.btn-submit-fill');
+    
+    // Clean old listeners
+    const newSubmitBtn = submitBtn.cloneNode(true);
+    submitBtn.parentNode.replaceChild(newSubmitBtn, submitBtn);
+    const newInput = input.cloneNode(true);
+    input.parentNode.replaceChild(newInput, input);
+
+    const checkAnswer = () => {
+        const val = newInput.value.trim().toLowerCase();
+        if(!val) return;
+        const isCorrect = val === word.word.toLowerCase();
+        recordAnswer(isCorrect);
+        
+        newInput.disabled = true;
+        
+        if (isCorrect) {
+            msg.textContent = 'Tuyệt vời! 🎉';
+            msg.style.color = 'var(--success)';
+            state.score++;
+            markLearned(word.id);
+            screen.querySelector('.fill-sentence').innerHTML = word.example.replace(regex, `<span style="color:var(--success)">${word.word}</span>`);
+            setTimeout(() => {
+                state.currentIndex++;
+                renderFillQuestion();
+            }, 1500);
+        } else {
+            msg.textContent = `Sai rồi. Từ cần điền là: ${word.word}`;
+            msg.style.color = 'var(--error)';
+            if (!state.wrongAnswers.find(w => w.id === word.id)) state.wrongAnswers.push(word);
+            setTimeout(() => {
+                state.currentIndex++;
+                renderFillQuestion();
+            }, 2500);
+        }
+    };
+
+    newSubmitBtn.onclick = checkAnswer;
+    newInput.onkeypress = (e) => { if (e.key === 'Enter') checkAnswer(); };
+}
+
+// Start App
+document.addEventListener('DOMContentLoaded', init);
+
+// ==========================================
+// ==========================================
+// SUMMARY TABLE (BẢNG TỔNG HỢP)
+// ==========================================
+function initSummary() {
+    showScreen('summary-screen');
+    const words = getActiveWords();
+    document.querySelector('.summary-total').textContent = words.length;
+    
+    const tbody = document.getElementById('summary-tbody');
+    tbody.innerHTML = '';
+    
+    words.forEach(word => {
+        const tr = document.createElement('tr');
+        
+        tr.innerHTML = `
+            <td>
+                <div class="st-word">${word.word}</div>
+                <div class="st-pronunciation">${word.pronunciation}</div>
+            </td>
+            <td>
+                <div class="st-meaning">${word.meaning}</div>
+            </td>
+            <td>
+                <div class="st-example">${word.example}</div>
+                <div class="st-example-meaning">${word.exampleMeaning}</div>
+            </td>
+            <td>
+                <div class="st-actions">
+                    <button class="st-btn-speak btn-speak-word" title="Nghe từ vựng">🔊</button>
+                    <button class="st-btn-speak btn-speak-ex" title="Nghe câu ví dụ">🐌</button>
+                </div>
+            </td>
+        `;
+        
+        tr.querySelector('.btn-speak-word').onclick = () => speakWord(word.word);
+        tr.querySelector('.btn-speak-ex').onclick = () => speakWord(word.example, 0.7);
+        
+        tbody.appendChild(tr);
+    });
+}
+</script>
+</body>
+</html>

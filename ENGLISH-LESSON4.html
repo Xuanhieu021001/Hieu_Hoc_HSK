@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 4 – Unit 4: WHERE & WHEN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g: #9dc183;
+      --dg: #4f7942;
+      --sky: #d0f0f7;
+      --pk: #ffb7c5;
+      --wd: #8b5a2b;
+      --cr: rgba(255,255,255,.95);
+      --sh: rgba(79,121,66,.12);
+      --card-radius: 22px;
+      --ok: #2ecc71;
+      --err: #e74c3c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      padding: 14px 10px 50px;
+      background: var(--sky);
+      background-image: linear-gradient(to bottom, rgba(255,255,255,.3), rgba(208,240,247,.5)),
+        url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: var(--cr); border-radius: var(--card-radius);
+      box-shadow: 0 10px 40px var(--sh); border: 2.5px solid var(--g);
+      backdrop-filter: blur(12px); width: 100%; max-width: 680px;
+      overflow: hidden; margin-top: 8px;
+    }
+    .hdr { background: linear-gradient(135deg, var(--dg), #6aaa55); color: #fff; padding: 15px 20px 11px; text-align: center; }
+    .hdr h1 { font-size: 1.25rem; font-weight: 700; margin-bottom: 3px; letter-spacing: .3px; }
+    .hdr .sub { font-size: .75rem; opacity: .9; font-weight: 500; }
+    
+    .g-stats { display: flex; justify-content: center; gap: 15px; padding: 8px; background: rgba(255,255,255,.9); border-bottom: 1px solid #eee; font-size: .8rem; font-weight: 700; color: #555; }
+    .g-stats span { color: var(--dg); font-size: .9rem; }
+    .g-stats .r { color: var(--ok); }
+    .g-stats .w { color: var(--err); }
+
+    .stepper { display: flex; padding: 10px 6px 8px; background: rgba(255,255,255,.8); border-bottom: 2px solid rgba(157,193,131,.2); overflow-x: auto; scrollbar-width: none; }
+    .stepper::-webkit-scrollbar { display: none; }
+    .stp { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; transition: .2s; position: relative; min-width: 65px; }
+    .stp::after { content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px; background: #e8e8e8; z-index: 0; }
+    .stp:last-child::after { display: none; }
+    .stp-ic { width: 30px; height: 30px; border-radius: 50%; background: #e8e8e8; display: flex; align-items: center; justify-content: center; font-size: .85rem; transition: .2s; z-index: 1; position: relative; }
+    .stp-lb { font-size: .62rem; font-weight: 700; color: #bbb; text-align: center; line-height: 1.2; }
+    .stp.done .stp-ic { background: var(--g); }
+    .stp.done::after { background: var(--g); }
+    .stp.active .stp-ic { background: var(--dg); box-shadow: 0 0 0 4px rgba(79,121,66,.2); }
+    .stp.done .stp-lb, .stp.active .stp-lb { color: var(--dg); }
+    
+    .pnl { display: none; padding: 16px 18px; animation: fadeIn .3s ease; }
+    .pnl.active { display: block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
+
+    /* Phase 1: Vocab */
+    .cat-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 15px; }
+    .cat-btn { border: 1.5px solid var(--g); background: #fff; color: var(--dg); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: .75rem; font-weight: 700; transition: .2s; font-family: inherit; }
+    .cat-btn.on, .cat-btn:hover { background: var(--g); color: #fff; }
+    
+    .flip-wrap { perspective: 1000px; height: 230px; margin-bottom: 12px; cursor: pointer; max-width: 320px; margin: 0 auto 15px; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s ease; }
+    .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+    .fc-face { position: absolute; width: 100%; height: 100%; border-radius: 18px; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+    .fc-front { background: linear-gradient(145deg,#fff,rgba(157,193,131,.1)); border: 2px solid rgba(157,193,131,.4); }
+    .fc-back { background: linear-gradient(145deg,rgba(255,183,197,.15),rgba(157,193,131,.08)); border: 2px solid rgba(255,183,197,.5); transform: rotateY(180deg); }
+    .fc-ic { font-size: 2.8rem; margin-bottom: 5px; }
+    .fc-word { font-size: 2.2rem; font-weight: 800; color: var(--dg); margin-bottom: 2px; }
+    .fc-ipa { font-size: .9rem; font-style: italic; color: var(--wd); margin-bottom: 8px; font-weight: 600; }
+    .fc-tap { font-size: .68rem; color: #aaa; margin-top: 5px; font-weight: 600; }
+    .fc-meaning { font-size: 1.4rem; font-weight: 800; color: var(--dg); margin-bottom: 8px; text-align: center; }
+    .fc-prep { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: .85rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .bg-in { background: #3498db; } .bg-on { background: #e67e22; } .bg-at { background: #9b59b6; } .bg-dy { background: var(--dg); }
+    .fc-ex { font-size: 1rem; font-weight: 700; color: #444; }
+    
+    .p1-aud { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
+    .sml-btn { border: 1.5px solid var(--g); background: #fff; color: var(--dg); padding: 6px 14px; border-radius: 99px; cursor: pointer; font-size: .75rem; font-weight: 700; transition: .2s; font-family: inherit; }
+    .sml-btn:hover { background: var(--g); color: #fff; }
+    .sml-btn.pk { border-color: var(--pk); color: #c0607a; }
+    .sml-btn.pk:hover { background: var(--pk); color: #fff; }
+    
+    .p1-nav { display: flex; justify-content: center; align-items: center; gap: 15px; }
+    .nav-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--g); background: #fff; color: var(--dg); font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .2s; }
+    .nav-btn:hover { background: var(--g); color: #fff; }
+    .p1-ctr { font-size: .85rem; font-weight: 700; color: #777; min-width: 60px; text-align: center; }
+
+    /* Phase 2: Prep Game */
+    .prog-wrap { margin-bottom: 15px; }
+    .prog-lbl { display: flex; justify-content: space-between; font-size: .75rem; font-weight: 700; color: #888; margin-bottom: 5px; }
+    .prog-bar { height: 8px; background: #eee; border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg,var(--g),var(--dg)); border-radius: 99px; transition: width .4s; }
+    
+    .lgnd { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 15px; }
+    .lg-p { padding: 4px 10px; border-radius: 12px; font-size: .7rem; font-weight: 700; border: 1.5px solid; }
+    .lg-in { color: #2980b9; border-color: #3498db; background: #ebf5fb; }
+    .lg-on { color: #d35400; border-color: #e67e22; background: #fdf2e9; }
+    .lg-at { color: #8e44ad; border-color: #9b59b6; background: #f4ecf8; }
+    
+    .p-disp { background: #fff; border-radius: 18px; padding: 25px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,.05); border: 2px solid rgba(157,193,131,.3); margin-bottom: 15px; }
+    .p-typ { font-size: .7rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #999; margin-bottom: 5px; }
+    .p-phr { font-size: 1.8rem; font-weight: 800; color: var(--dg); margin-bottom: 5px; }
+    .p-exp { font-size: .85rem; color: #555; display: none; margin-top: 15px; padding: 10px; background: rgba(157,193,131,.1); border-radius: 10px; font-weight: 600; border-left: 4px solid var(--dg); text-align: left; }
+    
+    .p-chs { display: flex; gap: 10px; justify-content: center; margin-bottom: 15px; }
+    .pb { flex: 1; max-width: 100px; padding: 12px 0; border-radius: 14px; border: 2.5px solid transparent; font-family: inherit; font-size: 1.2rem; font-weight: 800; cursor: pointer; transition: .2s; }
+    .pb.in { background: #ebf5fb; border-color: #3498db; color: #2980b9; }
+    .pb.on { background: #fdf2e9; border-color: #e67e22; color: #d35400; }
+    .pb.at { background: #f4ecf8; border-color: #9b59b6; color: #8e44ad; }
+    .pb:hover:not(:disabled) { filter: brightness(.95); transform: translateY(-2px); }
+    .pb.ok { background: var(--ok); border-color: var(--ok); color: #fff; transform: scale(1.05); }
+    .pb.err { background: var(--err); border-color: var(--err); color: #fff; }
+    .pb:disabled { cursor: default; }
+
+    .btn-nxt { display: none; width: 100%; padding: 12px; background: linear-gradient(135deg,var(--dg),#6aaa55); color: #fff; border: none; border-radius: 14px; font-size: .95rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: .2s; }
+    .btn-nxt.show { display: block; animation: fadeIn .3s ease; }
+    .btn-nxt:hover { transform: translateY(-2px); box-shadow: 0 4px 12px var(--sh); }
+
+    /* Phase 3: Dictation (Nghe Chép) */
+    .spd-row { display: flex; justify-content: center; gap: 7px; margin-bottom: 10px; }
+    .aud-row { display: flex; justify-content: center; margin-bottom: 8px; }
+    .big-aud { width: 65px; height: 65px; border-radius: 50%; border: none; background: linear-gradient(135deg,var(--g),var(--dg)); color: #fff; font-size: 26px; cursor: pointer; transition: .25s; box-shadow: 0 6px 16px rgba(157,193,131,.4); }
+    .big-aud:hover { transform: scale(1.08); }
+    .big-aud.pl { animation: aPulse .7s ease infinite alternate; }
+    @keyframes aPulse { from{box-shadow:0 6px 16px rgba(157,193,131,.3)} to{box-shadow:0 6px 28px rgba(79,121,66,.6)} }
+    
+    .inp-wrap { position: relative; margin-bottom: 10px; }
+    .d-inp { width: 100%; padding: 14px 46px 14px 16px; border: 2.5px solid #ddd; border-radius: 14px; font-size: 1rem; font-weight: 600; font-family: inherit; outline: none; transition: .25s; text-align: center; }
+    .d-inp:focus { border-color: var(--g); }
+    .d-inp.dok { border-color: var(--ok); background: rgba(46,204,113,.05); }
+    .d-inp.derr { border-color: var(--err); background: rgba(231,76,60,.05); }
+    .enter-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background: var(--g); border: none; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; transition: .2s; }
+    .enter-btn:hover { background: var(--dg); }
+    
+    .diff-zone { font-size: 1rem; font-weight: 700; text-align: center; min-height: 28px; padding: 3px; }
+    .txt-ok { color: var(--ok); }
+    .txt-err { color: var(--err); text-decoration: underline wavy var(--err); }
+    .txt-miss { color: var(--err); background: rgba(231,76,60,.1); border-radius: 4px; padding: 0 3px; }
+    
+    .fb-msg { font-size: .9rem; font-weight: 700; text-align: center; min-height: 20px; margin: 5px 0 10px; }
+    .fb-msg.ok { color: var(--ok); }
+    .fb-msg.err { color: var(--err); }
+    
+    .det-box { background: rgba(157,193,131,.1); border: 1.5px solid rgba(157,193,131,.28); border-radius: 12px; padding: 12px; margin-bottom: 12px; display: none; text-align: center; }
+    .det-box.show { display: block; animation: fadeIn .3s ease; }
+    .det-en { font-weight: 800; color: var(--dg); font-size: 1.05rem; margin-bottom: 4px; }
+    .det-vi { color: #555; font-size: .85rem; font-weight: 600; font-style: italic; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+    .action-btn { border: 2px solid var(--g); background: #fff; color: var(--dg); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: .85rem; font-family: inherit; transition: .2s; }
+    .action-btn:hover { background: var(--g); color: #fff; }
+    .action-btn.sk { border-color: #ddd; color: #aaa; }
+    .action-btn.sk:hover { border-color: #bbb; color: #888; background: #f8f8f8; }
+
+    /* Phase 4: Practice */
+    .q-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .qc { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,.04); border: 2px solid rgba(157,193,131,.2); }
+    .qc-n { font-size: .7rem; font-weight: 800; color: #aaa; text-transform: uppercase; margin-bottom: 6px; }
+    .qc-t { font-size: 1rem; font-weight: 700; color: #333; margin-bottom: 12px; line-height: 1.5; }
+    .qc-blk { display: inline-block; width: 60px; border-bottom: 3px solid #ccc; text-align: center; font-weight: 800; color: transparent; margin: 0 4px; }
+    .qc-blk.filled { color: var(--ok); border-color: var(--ok); }
+    .qc-opts { display: flex; flex-direction: column; gap: 8px; }
+    .qo { padding: 10px 14px; border-radius: 12px; border: 2px solid #eee; background: #fafafa; font-family: inherit; font-size: .9rem; font-weight: 700; color: #444; cursor: pointer; text-align: left; transition: .2s; }
+    .qo:hover:not(:disabled) { border-color: var(--g); background: #fff; transform: translateX(3px); }
+    .qo.ok { background: rgba(46,204,113,.1); border-color: var(--ok); color: var(--ok); }
+    .qo.err { background: rgba(231,76,60,.1); border-color: var(--err); color: var(--err); }
+    .qo:disabled { cursor: default; }
+    .qc-exp { display: none; margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: #fdf2e9; font-size: .8rem; color: #d35400; font-weight: 700; border-left: 3px solid #e67e22; }
+
+    /* Phase 5: Summary */
+    .sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+    .sum-c { background: rgba(157,193,131,.08); border: 2px solid rgba(157,193,131,.3); border-radius: 16px; padding: 16px 10px; text-align: center; }
+    .sc-ic { font-size: 1.8rem; margin-bottom: 5px; }
+    .sc-n { font-size: 1.5rem; font-weight: 800; color: var(--dg); }
+    .sc-l { font-size: .75rem; color: #777; font-weight: 600; margin-top: 2px; }
+    
+    .sum-box { background: linear-gradient(135deg, rgba(255,183,197,.2), rgba(157,193,131,.15)); border: 2px solid var(--pk); border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 15px; }
+    .sb-pts { font-size: 3rem; font-weight: 800; color: #c0607a; line-height: 1; margin-bottom: 5px; }
+    .sb-lbl { font-size: .85rem; font-weight: 700; color: #555; }
+    
+    .restart-btn { width: 100%; padding: 14px; border: 2px solid var(--g); background: #fff; color: var(--dg); border-radius: 16px; font-size: 1rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: .2s; margin-top: 10px; }
+    .restart-btn:hover { background: var(--g); color: #fff; }
+
+    /* Effects */
+    .fbo { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0); font-size: 64px; z-index: 999; pointer-events: none; transition: transform .25s, opacity .25s; opacity: 0; }
+    .fbo.show { transform: translate(-50%,-50%) scale(1.1); opacity: 1; }
+    .fbo.out { transform: translate(-50%,-50%) scale(1.8); opacity: 0; }
+    @keyframes cf { 0%{transform:translateY(-20px) rotate(0);opacity:1;} 100%{transform:translateY(105vh) rotate(720deg);opacity:0;} }
+    .cpc { position: fixed; pointer-events: none; border-radius: 50%; animation: cf linear forwards; z-index: 998; }
+
+    @media(max-width:480px){ .card{border-radius:16px;} .hdr h1{font-size:1.1rem;} .pnl{padding:14px;} .cat-btn{padding:5px 10px;font-size:.7rem;} .fc-word{font-size:1.8rem;} .fc-meaning{font-size:1.2rem;} .p-phr{font-size:1.5rem;} .big-aud{width:55px;height:55px;font-size:22px;} .d-inp{font-size:.9rem;} .qo{font-size:.85rem;} .sb-pts{font-size:2.5rem;} }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="hdr">
+    <h1>🌿 Khu Vườn Của Hiếu</h1>
+    <div class="sub">Unit 4: Câu Hỏi WHERE & WHEN · IN / ON / AT</div>
+  </div>
+
+  <div class="g-stats">
+    <div>⭐ <span id="gs-s">0</span></div>
+    <div>✅ <span id="gs-r" class="r">0</span></div>
+    <div>❌ <span id="gs-w" class="w">0</span></div>
+  </div>
+
+  <div class="stepper">
+    <div class="stp active" id="stp1" onclick="goPhase(1)"><div class="stp-ic">📚</div><div class="stp-lb">Từ Vựng</div></div>
+    <div class="stp" id="stp2" onclick="goPhase(2)"><div class="stp-ic">🎯</div><div class="stp-lb">Giới Từ</div></div>
+    <div class="stp" id="stp3" onclick="goPhase(3)"><div class="stp-ic">🎧</div><div class="stp-lb">Nghe Chép</div></div>
+    <div class="stp" id="stp4" onclick="goPhase(4)"><div class="stp-ic">✏️</div><div class="stp-lb">Luyện Tập</div></div>
+    <div class="stp" id="stp5" onclick="goPhase(5)"><div class="stp-ic">📊</div><div class="stp-lb">Tổng Kết</div></div>
+  </div>
+
+  <!-- Phase 1: Vocab -->
+  <div class="pnl active" id="pnl1">
+    <div class="cat-row">
+      <button class="cat-btn on" onclick="loadCat('p1',this)">🏡 Địa điểm 1</button>
+      <button class="cat-btn" onclick="loadCat('p2',this)">🏫 Địa điểm 2</button>
+      <button class="cat-btn" onclick="loadCat('ti',this)">⏰ Thời gian</button>
+      <button class="cat-btn" onclick="loadCat('dy',this)">📅 Các thứ</button>
+    </div>
+    
+    <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" id="v-prog" style="width:0%"></div></div></div>
+    
+    <div class="flip-wrap" id="v-flip" onclick="flipCard()">
+      <div class="flip-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-ic" id="v-ic">🌳</div>
+          <div class="fc-word" id="v-w">park</div>
+          <div class="fc-ipa" id="v-ip">/paːk/</div>
+          <div class="fc-tap">👆 Nhấn để lật · Nghe bên dưới</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-meaning" id="v-vi">công viên</div>
+          <div class="fc-prep" id="v-pr">IN</div>
+          <div class="fc-ex" id="v-ex">in the park</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="p1-aud">
+      <button class="sml-btn" onclick="playW()">🔊 Nghe từ</button>
+      <button class="sml-btn pk" onclick="playE()">🔊 Nghe cụm</button>
+    </div>
+    
+    <div class="p1-nav">
+      <button class="nav-btn" onclick="prevV()">◀</button>
+      <div class="p1-ctr" id="v-ctr">1 / 8</div>
+      <button class="nav-btn" onclick="nextV()">▶</button>
+    </div>
+  </div>
+
+  <!-- Phase 2: Prep Game -->
+  <div class="pnl" id="pnl2">
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span id="p-ctr">Câu 0 / 0</span><span id="p-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="p-prog" style="width:0%"></div></div>
+    </div>
+    
+    <div class="lgnd">
+      <span class="lg-p lg-in">IN: bên trong/buổi</span>
+      <span class="lg-p lg-on">ON: bề mặt/thứ</span>
+      <span class="lg-p lg-at">AT: điểm/giờ</span>
+    </div>
+    
+    <div class="p-disp">
+      <div class="p-typ" id="p-typ">📍 Địa điểm</div>
+      <div class="p-phr" id="p-phr">the park</div>
+      <div class="p-exp" id="p-exp">Giải thích</div>
+    </div>
+    
+    <div class="p-chs">
+      <button class="pb in" id="pb-in" onclick="chkP('in')">IN</button>
+      <button class="pb on" id="pb-on" onclick="chkP('on')">ON</button>
+      <button class="pb at" id="pb-at" onclick="chkP('at')">AT</button>
+    </div>
+    
+    <button class="btn-nxt" id="p-nxt" onclick="nxtP()">Tiếp tục ➔</button>
+  </div>
+
+  <!-- Phase 3: Nghe Chép (Dictation) -->
+  <div class="pnl" id="pnl3">
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span id="d-ctr">Câu 0 / 0</span><span id="d-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="d-prog" style="width:0%"></div></div>
+    </div>
+
+    <div class="spd-row">
+      <button class="cat-btn" onclick="setSpd('slow',this)">🐢 Chậm</button>
+      <button class="cat-btn on" onclick="setSpd('normal',this)">▶️ Thường</button>
+      <button class="cat-btn" onclick="setSpd('fast',this)">🚀 Nhanh</button>
+    </div>
+    
+    <div class="aud-row"><button class="big-aud" id="d-aud" onclick="playD()">🔊</button></div>
+    <div style="text-align:center;font-size:.65rem;color:#ccc;margin-bottom:10px;" id="vcNote">Đang tải giọng đọc chuẩn Anh-Mỹ...</div>
+
+    <div class="inp-wrap">
+      <input type="text" class="d-inp" id="d-inp" placeholder="Nghe và gõ lại câu..." autocomplete="off" spellcheck="false">
+      <button class="enter-btn" id="d-ent" onclick="chkD()">↵</button>
+    </div>
+    
+    <div class="diff-zone" id="d-diff"></div>
+    <div class="fb-msg" id="d-fb"></div>
+    
+    <div class="det-box" id="d-det">
+      <div class="det-en" id="d-en"></div>
+      <div class="det-vi" id="d-vi"></div>
+    </div>
+    
+    <div class="btn-row">
+      <button class="action-btn" onclick="chkD()">Kiểm tra</button>
+      <button class="action-btn sk" onclick="skipD()">⏭ Bỏ qua</button>
+    </div>
+    <button class="btn-nxt" id="d-nxt" onclick="nxtD()">Tiếp tục ➔</button>
+  </div>
+
+  <!-- Phase 4: Practice -->
+  <div class="pnl" id="pnl4">
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span id="q-ctr">Tiến độ</span><span id="q-pct">0 / 19</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="q-prog" style="width:0%"></div></div>
+    </div>
+    <div class="q-wrap" id="q-wrap"></div>
+    <button class="btn-nxt" id="q-nxt" style="margin-top:15px;" onclick="goPhase(5)">Xem Tổng Kết ➔</button>
+  </div>
+
+  <!-- Phase 5: Summary -->
+  <div class="pnl" id="pnl5">
+    <div class="sum-box">
+      <div class="sb-pts" id="su-pts">0</div>
+      <div class="sb-lbl">Tổng điểm Tích lũy</div>
+    </div>
+    
+    <div class="sum-grid">
+      <div class="sum-c"><div class="sc-ic">🎯</div><div class="sc-n" id="su-p">0/25</div><div class="sc-l">Giới Từ</div></div>
+      <div class="sum-c"><div class="sc-ic">🎧</div><div class="sc-n" id="su-d">0/36</div><div class="sc-l">Nghe Chép</div></div>
+      <div class="sum-c"><div class="sc-ic">✏️</div><div class="sc-n" id="su-q">0/19</div><div class="sc-l">Luyện Tập</div></div>
+      <div class="sum-c"><div class="sc-ic">🌟</div><div class="sc-n" id="su-a">0%</div><div class="sc-l">Độ chính xác</div></div>
+    </div>
+    
+    <button class="restart-btn" onclick="resetAll()">🔄 Học lại từ đầu</button>
+  </div>
+
+</div>
+<div class="fbo" id="fbo"></div>
+
+<script>
+// --- DATA ---
+const VD={
+  p1:[
+    {w:'park',ph:'/paːk/',vi:'công viên',pr:'in',ex:'in the park',ic:'🌳'},
+    {w:'garden',ph:'/ˈɡaːdn/',vi:'vườn',pr:'in',ex:'in the garden',ic:'🌷'},
+    {w:'wardrobe',ph:'/ˈwɔːdrəʊb/',vi:'tủ quần áo',pr:'in',ex:'in the wardrobe',ic:'👗'},
+    {w:'shopping centre',ph:'/ˈʃɒpɪŋ sentə(r)/',vi:'trung tâm mua sắm',pr:'in',ex:'in the shopping centre',ic:'🛍️'},
+    {w:'table',ph:'/ˈteɪbl/',vi:'bàn',pr:'on',ex:'on the table',ic:'🪑'},
+    {w:'wall',ph:'/wɔːl/',vi:'tường',pr:'on',ex:'on the wall',ic:'🧱'},
+    {w:'floor',ph:'/flɔː(r)/',vi:'sàn nhà',pr:'on',ex:'on the floor',ic:'🏠'},
+    {w:'sofa',ph:'/ˈsəʊfə/',vi:'ghế sô-pha',pr:'on',ex:'on the sofa',ic:'🛋️'},
+  ],
+  p2:[
+    {w:'school',ph:'/skuːl/',vi:'trường học',pr:'at',ex:'at school',ic:'🏫'},
+    {w:'work',ph:'/wɜːk/',vi:'nơi làm việc',pr:'at',ex:'at work',ic:'💼'},
+    {w:'home',ph:'/həʊm/',vi:'nhà',pr:'at',ex:'at home',ic:'🏡'},
+    {w:'supermarket',ph:'/ˈsuːpəmaːkɪt/',vi:'siêu thị',pr:'at',ex:'at the supermarket',ic:'🛒'},
+    {w:'party',ph:'/ˈpaːti/',vi:'bữa tiệc',pr:'at',ex:'at a party',ic:'🎉'},
+    {w:'airport',ph:'/ˈeəpɔːt/',vi:'sân bay',pr:'at',ex:'at the airport',ic:'✈️'},
+    {w:'train station',ph:'/treɪn ˈsteɪʃn/',vi:'nhà ga tàu',pr:'at',ex:'at the train station',ic:'🚉'},
+    {w:'clock',ph:'/klɒk/',vi:'đồng hồ',pr:'on',ex:'on the clock',ic:'🕐'},
+    {w:'class',ph:'/klaːs/',vi:'lớp học',pr:'at',ex:'at class',ic:'📚'},
+    {w:'exam',ph:'/ɪɡˈzæm/',vi:'kỳ thi',pr:'on',ex:'on the exam day',ic:'📝'},
+    {w:'birthday',ph:'/ˈbɜːθdeɪ/',vi:'sinh nhật',pr:'on',ex:'on your birthday',ic:'🎂'},
+  ],
+  ti:[
+    {w:'morning',ph:'/ˈmɔːnɪŋ/',vi:'buổi sáng',pr:'in',ex:'in the morning',ic:'🌅'},
+    {w:'afternoon',ph:'/ˌaːftəˈnuːn/',vi:'buổi chiều',pr:'in',ex:'in the afternoon',ic:'☀️'},
+    {w:'evening',ph:'/ˈiːvnɪŋ/',vi:'buổi tối',pr:'in',ex:'in the evening',ic:'🌆'},
+    {w:'lunchtime',ph:'/ˈlʌntʃtaɪm/',vi:'giờ ăn trưa',pr:'at',ex:'at lunchtime',ic:'🍱'},
+    {w:'noon',ph:'/nuːn/',vi:'12 giờ trưa',pr:'at',ex:'at noon',ic:'🌞'},
+    {w:'midday',ph:'/ˌmɪdˈdeɪ/',vi:'12 giờ trưa',pr:'at',ex:'at midday',ic:'🌞'},
+    {w:'night',ph:'/naɪt/',vi:'ban đêm',pr:'at',ex:'at night',ic:'🌙'},
+    {w:'midnight',ph:'/ˈmɪdnaɪt/',vi:'nửa đêm',pr:'at',ex:'at midnight',ic:'🌑'},
+  ],
+  dy:[
+    {w:'Monday',ph:'/ˈmʌndeɪ/',vi:'Thứ Hai',pr:'on',ex:'on Monday',ic:'📅'},
+    {w:'Tuesday',ph:'/ˈtjuːzdeɪ/',vi:'Thứ Ba',pr:'on',ex:'on Tuesday',ic:'📅'},
+    {w:'Wednesday',ph:'/ˈwenzdeɪ/',vi:'Thứ Tư',pr:'on',ex:'on Wednesday',ic:'📅'},
+    {w:'Thursday',ph:'/ˈθɜːzdeɪ/',vi:'Thứ Năm',pr:'on',ex:'on Thursday',ic:'📅'},
+    {w:'Friday',ph:'/ˈfraɪdeɪ/',vi:'Thứ Sáu',pr:'on',ex:'on Friday',ic:'📅'},
+    {w:'Saturday',ph:'/ˈsætədeɪ/',vi:'Thứ Bảy',pr:'on',ex:'on Saturday',ic:'📅'},
+    {w:'Sunday',ph:'/ˈsʌndeɪ/',vi:'Chủ Nhật',pr:'on',ex:'on Sunday',ic:'📅'},
+  ]
+};
+
+const PREPS=[
+  {p:'the park',a:'in',t:'📍 Địa điểm',e:'IN = bên trong không gian lớn → in the park'},
+  {p:'the kitchen',a:'in',t:'📍 Địa điểm',e:'IN = bên trong → in the kitchen'},
+  {p:'the garden',a:'in',t:'📍 Địa điểm',e:'IN = bên trong → in the garden'},
+  {p:'the wardrobe',a:'in',t:'📍 Địa điểm',e:'IN = bên trong → in the wardrobe'},
+  {p:'the shopping centre',a:'in',t:'📍 Địa điểm',e:'IN = bên trong → in the shopping centre'},
+  {p:'the desk',a:'on',t:'📍 Địa điểm',e:'ON = trên bề mặt → on the desk'},
+  {p:'the table',a:'on',t:'📍 Địa điểm',e:'ON = trên bề mặt → on the table'},
+  {p:'the wall',a:'on',t:'📍 Địa điểm',e:'ON = gắn trên bề mặt → on the wall'},
+  {p:'the floor',a:'on',t:'📍 Địa điểm',e:'ON = trên bề mặt sàn → on the floor'},
+  {p:'the sofa',a:'on',t:'📍 Địa điểm',e:'ON = trên bề mặt ghế → on the sofa'},
+  {p:'school',a:'at',t:'📍 Địa điểm',e:'AT = địa điểm cụ thể → at school'},
+  {p:'work',a:'at',t:'📍 Địa điểm',e:'AT = địa điểm cụ thể → at work'},
+  {p:'home',a:'at',t:'📍 Địa điểm',e:'AT = địa điểm cụ thể → at home'},
+  {p:'the supermarket',a:'at',t:'📍 Địa điểm',e:'AT = địa điểm cụ thể → at the supermarket'},
+  {p:'the airport',a:'at',t:'📍 Địa điểm',e:'AT = địa điểm cụ thể → at the airport'},
+  {p:'the morning',a:'in',t:'⏰ Thời gian',e:'IN + buổi trong ngày → in the morning'},
+  {p:'the afternoon',a:'in',t:'⏰ Thời gian',e:'IN + buổi trong ngày → in the afternoon'},
+  {p:'the evening',a:'in',t:'⏰ Thời gian',e:'IN + buổi trong ngày → in the evening'},
+  {p:'Monday',a:'on',t:'📅 Thứ',e:'ON + thứ trong tuần → on Monday'},
+  {p:'Friday',a:'on',t:'📅 Thứ',e:'ON + thứ trong tuần → on Friday'},
+  {p:'Sunday',a:'on',t:'📅 Thứ',e:'ON + thứ trong tuần → on Sunday'},
+  {p:'lunchtime',a:'at',t:'⏰ Thời gian',e:'AT + thời điểm → at lunchtime'},
+  {p:'noon / midday',a:'at',t:'⏰ Thời gian',e:'AT + thời điểm → at noon / at midday'},
+  {p:'night',a:'at',t:'⏰ Thời gian',e:'AT + thời điểm → at night'},
+  {p:'midnight',a:'at',t:'⏰ Thời gian',e:'AT + thời điểm → at midnight'}
+];
+
+const DICTS=[
+  {en:'I am in the park.', vi:'(/aɪ æm ɪn ðə pɑːk/) - Tôi ở trong công viên'},
+  {en:'The cat is in the garden.', vi:'(/ðə kæt ɪz ɪn ðə ˈɡɑːdn/) - Con mèo ở trong vườn'},
+  {en:'My jeans are in the wardrobe.', vi:'(/maɪ dʒiːnz ɑː ɪn ðə ˈwɔːdrəʊb/) - Quần bò của tôi ở trong tủ'},
+  {en:'She is at the shopping centre.', vi:'(/ʃiː ɪz æt ðə ˈʃɒpɪŋ sentə/) - Cô ấy ở trung tâm mua sắm'},
+  {en:'The book is on the table.', vi:'(/ðə bʊk ɪz ɒn ðə ˈteɪbl/) - Quyển sách ở trên bàn'},
+  {en:'The clock is on the wall.', vi:'(/ðə klɒk ɪz ɒn ðə wɔːl/) - Đồng hồ ở trên tường'},
+  {en:'The socks are on the floor.', vi:'(/ðə sɒks ɑː ɒn ðə flɔː/) - Tất ở trên sàn'},
+  {en:'The cat is on the sofa.', vi:'(/ðə kæt ɪz ɒn ðə ˈsəʊfə/) - Con mèo ở trên ghế sofa'},
+  {en:'I am at school.', vi:'(/aɪ æm æt skuːl/) - Tôi ở trường'},
+  {en:'He is at work.', vi:'(/hiː ɪz æt wɜːk/) - Anh ấy ở chỗ làm'},
+  {en:'They are at home.', vi:'(/ðeɪ ɑː æt həʊm/) - Họ ở nhà'},
+  {en:'She is at the supermarket.', vi:'(/ʃiː ɪz æt ðə ˈsuːpəmɑːkɪt/) - Cô ấy ở siêu thị'},
+  {en:'He is at a party.', vi:'(/hiː ɪz æt ə ˈpɑːti/) - Anh ấy ở bữa tiệc'},
+  {en:'They are at the airport.', vi:'(/ðeɪ ɑː æt ði ˈeəpɔːt/) - Họ ở sân bay'},
+  {en:'We are at the train station.', vi:'(/wiː ɑː æt ðə treɪn ˈsteɪʃn/) - Chúng tôi ở nhà ga'},
+  {en:'The clock is on the wall.', vi:'(/ðə klɒk ɪz ɒn ðə wɔːl/) - Đồng hồ ở trên tường'},
+  {en:'The class is at school.', vi:'(/ðə klɑːs ɪz æt skuːl/) - Lớp học ở trường'},
+  {en:'The English class is at 3.00.', vi:'(/ði ˈɪŋɡlɪʃ klɑːs ɪz æt θriː/) - Lớp tiếng Anh lúc 3 giờ'},
+  {en:'The maths class is in the morning.', vi:'(/ðə mæθs klɑːs ɪz ɪn ðə ˈmɔːnɪŋ/) - Lớp toán buổi sáng'},
+  {en:'The exam is on Monday.', vi:'(/ði ɪɡˈzæm ɪz ɒn ˈmʌndeɪ/) - Kỳ thi vào thứ 2'},
+  {en:'My birthday is on Friday.', vi:'(/maɪ ˈbɜːθdeɪ ɪz ɒn ˈfraɪdeɪ/) - Sinh nhật tôi vào thứ 6'},
+  {en:'I study in the morning.', vi:'(/aɪ ˈstʌdi ɪn ðə ˈmɔːnɪŋ/) - Tôi học vào buổi sáng'},
+  {en:'The class is in the afternoon.', vi:'(/ðə klɑːs ɪz ɪn ði ˌɑːftəˈnuːn/) - Lớp học buổi chiều'},
+  {en:'We have a party in the evening.', vi:'(/wiː hæv ə ˈpɑːti ɪn ði ˈiːvnɪŋ/) - Chúng tôi có tiệc buổi tối'},
+  {en:'I eat at lunchtime.', vi:'(/aɪ iːt æt ˈlʌntʃtaɪm/) - Tôi ăn vào giờ trưa'},
+  {en:'The class is at noon.', vi:'(/ðə klɑːs ɪz æt nuːn/) - Lớp học lúc 12h'},
+  {en:'We meet at midday.', vi:'(/wiː miːt æt ˌmɪdˈdeɪ/) - Chúng tôi gặp lúc trưa'},
+  {en:'I study at night.', vi:'(/aɪ ˈstʌdi æt naɪt/) - Tôi học buổi tối'},
+  {en:'He sleeps at midnight.', vi:'(/hiː sliːps æt ˈmɪdnaɪt/) - Anh ấy ngủ lúc nửa đêm'},
+  {en:'The exam is on Monday.', vi:'(/ði ɪɡˈzæm ɪz ɒn ˈmʌndeɪ/) - Thi vào thứ 2'},
+  {en:'I work on Tuesday.', vi:'(/aɪ wɜːk ɒn ˈtjuːzdeɪ/) - Tôi làm việc thứ 3'},
+  {en:'The class is on Wednesday.', vi:'(/ðə klɑːs ɪz ɒn ˈwenzdeɪ/) - Lớp vào thứ 4'},
+  {en:'The party is on Thursday.', vi:'(/ðə ˈpɑːti ɪz ɒn ˈθɜːzdeɪ/) - Tiệc vào thứ 5'},
+  {en:'My birthday is on Friday.', vi:'(/maɪ ˈbɜːθdeɪ ɪz ɒn ˈfraɪdeɪ/) - Sinh nhật thứ 6'},
+  {en:'We go to the park on Saturday.', vi:'(/wiː ɡəʊ tuː ðə pɑːk ɒn ˈsætədeɪ/) - Đi công viên thứ 7'},
+  {en:'I stay at home on Sunday.', vi:'(/aɪ steɪ æt həʊm ɒn ˈsʌndeɪ/) - Tôi ở nhà chủ nhật'}
+];
+
+const QS=[
+  {q:"Where is his book? – It's ______ the sofa.",opts:["A. in","B. on"],a:1,e:"ON = trên bề mặt → on the sofa"},
+  {q:"When is your birthday? – It's ______ Thursday.",opts:["A. at","B. on"],a:1,e:"ON + thứ trong tuần → on Thursday"},
+  {q:"______ are they? – They are at the airport.",opts:["A. Where","B. When"],a:0,e:"Trả lời địa điểm (airport) → WHERE"},
+  {q:"______ is the party? – It's at 2.00 in the afternoon.",opts:["A. When","B. Where"],a:0,e:"Trả lời thời gian (2.00) → WHEN"},
+  {q:"When is the maths class? – It's at 9.00 ______ the morning.",opts:["A. on","B. in"],a:1,e:"IN + buổi trong ngày → in the morning"},
+  {q:"Where is he? – He's ______ work.",opts:["A. at","B. in"],a:0,e:"AT + địa điểm cụ thể → at work"},
+  {q:"Where are my jeans? – They are ______ the wardrobe.",opts:["A. at","B. in"],a:1,e:"IN = bên trong → in the wardrobe"},
+  {q:"When is your exam? – It's ______ Friday.",opts:["A. on","B. at"],a:0,e:"ON + thứ trong tuần → on Friday"},
+  {q:"When is her birthday? – It's ______ Tuesday.",opts:["A. on","B. at"],a:0,e:"ON + thứ trong tuần → on Tuesday"},
+  {q:"Where is her pillow? – It's ______ the floor.",opts:["A. in","B. on"],a:1,e:"ON = trên bề mặt sàn → on the floor"},
+  {q:"______ is the clock? – It's on the wall.",opts:["A. When","B. Where"],a:1,e:"Trả lời địa điểm (on the wall) → WHERE"},
+  {q:"______ are they? – They are at the supermarket.",opts:["A. Where","B. When"],a:0,e:"Trả lời địa điểm (supermarket) → WHERE"},
+  {q:"______ is the English class? – It's at noon.",opts:["A. When","B. Where"],a:0,e:"Trả lời thời gian (at noon) → WHEN"},
+  {q:"______ is his party? – It's at 8.00 in the evening.",opts:["A. When","B. Where"],a:0,e:"Trả lời thời gian (8.00) → WHEN"},
+  {q:"______ is her exam? – It's at 2.30 in the afternoon.",opts:["A. When","B. Where"],a:0,e:"Trả lời thời gian (2.30) → WHEN"},
+  {q:"______ are your hats? – They are on the table.",opts:["A. When","B. Where"],a:1,e:"Trả lời địa điểm (on the table) → WHERE"},
+  {q:"______ are his socks? – They are on the floor.",opts:["A. Where","B. When"],a:0,e:"Trả lời địa điểm (on the floor) → WHERE"},
+  {q:"Where is your mother? – She's ______ the shopping centre.",opts:["A. on","B. in"],a:1,e:"IN = bên trong không gian → in the shopping centre"},
+  {q:"Where are his cousins? – They are ______ the train station.",opts:["A. on","B. at"],a:1,e:"AT = địa điểm cụ thể → at the train station"}
+];
+
+// --- STATE ---
+let gS=0, gR=0, gW=0, curPh=1;
+let vC='p1', vI=0, vF=false;
+let pL=[], pI=0, pC=0;
+let dL=[], dI=0, dC=0, dAns=false;
+let qA=[], qC=0;
+
+// Tốc độ được điều chỉnh xuống để âm thanh chậm rãi hơn
+const SPD={slow:0.5, normal:0.75, fast:1.0};
+let sMd='normal', bVoice=null;
+
+// --- UTILS ---
+function sh(a){ return a.sort(()=>Math.random()-.5); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function nL(s){ return s.trim().toLowerCase().replace(/[^\w\s']/g,'').replace(/\s+/g,' ').trim(); }
+function norm(s){ return s.trim().toLowerCase().replace(/[.,!?;:]/g,'').replace(/\s+/g,' '); }
+
+function uBar(){
+  document.getElementById('gs-s').textContent=gS;
+  document.getElementById('gs-r').textContent=gR;
+  document.getElementById('gs-w').textContent=gW;
+}
+function sFb(e){
+  const el=document.getElementById('fbo');
+  el.textContent=e; el.classList.remove('out'); el.classList.add('show');
+  setTimeout(()=>{ el.classList.remove('show'); el.classList.add('out'); }, 750);
+  setTimeout(()=>el.classList.remove('out'), 1050);
+}
+function conf(){
+  const cs=['#4f7942','#9dc183','#e8a030','#f7c96a','#2ecc71','#3498db'];
+  for(let i=0;i<12;i++){
+    setTimeout(()=>{
+      const p=document.createElement('div'); p.className='cpc';
+      const sz=6+Math.random()*8;
+      p.style.cssText=`left:${Math.random()*100}vw;top:-20px;width:${sz}px;height:${sz}px;background:${cs[~~(Math.random()*cs.length)]};border-radius:${Math.random()>.5?'50%':'3px'};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.3}s;`;
+      document.body.appendChild(p); setTimeout(()=>p.remove(),4000);
+    },i*40);
+  }
+}
+
+// --- TTS (Chuẩn Mỹ & Tối ưu tốc độ) ---
+function pVoice(){
+  const all=window.speechSynthesis.getVoices(); if(!all.length)return;
+  // Ưu tiên chọn giọng nữ/nam chuẩn Mỹ rõ ràng
+  const pats=[/google us english/i, /microsoft aria/i, /samantha/i, /susan/i, /karen/i];
+  for(const p of pats){
+    const v=all.find(v=>p.test(v.name) && v.lang.startsWith('en'));
+    if(v){ bVoice=v; break; }
+  }
+  // Dự phòng nếu không tìm thấy bộ lọc tên cụ thể
+  if(!bVoice) bVoice=all.find(v=>v.lang==='en-US')||all.find(v=>v.lang.startsWith('en'));
+  document.getElementById('vcNote').textContent = bVoice ? '🎙 '+bVoice.name : '(giọng mặc định)';
+}
+if(window.speechSynthesis.onvoiceschanged!==undefined) window.speechSynthesis.onvoiceschanged=pVoice;
+setTimeout(pVoice, 200);
+
+function spk(txt, isSent, btnId){
+  try{window.speechSynthesis.cancel();}catch(e){}
+  setTimeout(()=>{
+    try{
+      const u=new SpeechSynthesisUtterance(txt);
+      u.lang='en-US'; u.rate=isSent ? SPD[sMd] : Math.max(0.5, SPD[sMd]-0.15);
+      if(bVoice) u.voice=bVoice;
+      if(btnId){ const b=document.getElementById(btnId); if(b){ b.classList.add('pl'); u.onend=u.onerror=()=>b.classList.remove('pl'); } }
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  },120);
+}
+
+// --- NAV ---
+function goPhase(n){
+  curPh=n;
+  document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pnl'+n).classList.add('active');
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById('stp'+i);
+    el.className='stp';
+    if(i<n) el.classList.add('done');
+    if(i===n) el.classList.add('active');
+  }
+  if(n===2 && pI===0) rP();
+  if(n===3 && dI===0) rD();
+  if(n===5) rSum();
+}
+
+// --- P1: VOCAB ---
+function loadCat(c,b){
+  vC=c; vI=0; vF=false;
+  document.querySelectorAll('.cat-btn').forEach(btn=>btn.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('v-flip').classList.remove('flipped');
+  rV();
+}
+function rV(){
+  const a=VD[vC], c=a[vI];
+  document.getElementById('v-ic').textContent=c.ic;
+  document.getElementById('v-w').textContent=c.w;
+  document.getElementById('v-ip').textContent=c.ph;
+  document.getElementById('v-vi').textContent=c.vi;
+  document.getElementById('v-ex').textContent=c.ex;
+  const pEl=document.getElementById('v-pr');
+  pEl.textContent=c.pr.toUpperCase();
+  pEl.className='fc-prep bg-'+(c.pr==='in'?'in':c.pr==='on'?'on':c.pr==='at'?'at':'dy');
+  document.getElementById('v-ctr').textContent=`${vI+1} / ${a.length}`;
+  document.getElementById('v-prog').style.width=((vI+1)/a.length*100)+'%';
+}
+function flipCard(){ vF=!vF; document.getElementById('v-flip').classList.toggle('flipped',vF); }
+function nextV(){ const a=VD[vC]; vI=(vI+1)%a.length; vF=false; document.getElementById('v-flip').classList.remove('flipped'); setTimeout(rV,30); }
+function prevV(){ const a=VD[vC]; vI=(vI-1+a.length)%a.length; vF=false; document.getElementById('v-flip').classList.remove('flipped'); setTimeout(rV,30); }
+function playW(){ spk(VD[vC][vI].w, false); }
+function playE(){ spk(VD[vC][vI].ex, true); }
+
+// --- P2: PREP ---
+function initP(){ pL=sh([...PREPS]); pI=0; pC=0; }
+function rP(){
+  if(pI>=pL.length) return;
+  const q=pL[pI];
+  document.getElementById('p-typ').textContent=q.t;
+  document.getElementById('p-phr').textContent=q.p;
+  document.getElementById('p-exp').style.display='none';
+  ['pb-in','pb-on','pb-at'].forEach(id=>{
+    const b=document.getElementById(id); b.disabled=false; b.className='pb '+id.split('-')[1];
+  });
+  document.getElementById('p-nxt').classList.remove('show');
+  document.getElementById('p-prog').style.width=(pI/pL.length*100)+'%';
+  document.getElementById('p-ctr').textContent=`Câu ${pI+1} / ${pL.length}`;
+  document.getElementById('p-pct').textContent=Math.round(pI/pL.length*100)+'%';
+}
+function chkP(ans){
+  if(document.getElementById('pb-in').disabled) return;
+  ['pb-in','pb-on','pb-at'].forEach(id=>document.getElementById(id).disabled=true);
+  const q=pL[pI], ok=(ans===q.a);
+  if(ok){ pC++; gR++; gS+=4; sFb('🌟'); conf(); } else { gW++; sFb('💪'); }
+  document.getElementById('pb-'+ans).classList.add(ok?'ok':'err');
+  if(!ok) document.getElementById('pb-'+q.a).classList.add('ok');
+  document.getElementById('p-exp').textContent='💡 '+q.e;
+  document.getElementById('p-exp').style.display='block';
+  document.getElementById('p-nxt').classList.add('show');
+  uBar();
+}
+function nxtP(){
+  pI++;
+  if(pI<pL.length) rP();
+  else {
+    document.getElementById('p-prog').style.width='100%';
+    document.getElementById('p-pct').textContent='100%';
+    document.getElementById('p-typ').textContent='🎉 Hoàn thành Giới Từ!';
+    document.getElementById('p-phr').textContent=`Đúng ${pC}/${pL.length}`;
+    document.getElementById('p-nxt').textContent='Sang Nghe Chép ➔';
+    document.getElementById('p-nxt').onclick=()=>goPhase(3);
+    conf();
+  }
+}
+
+// --- P3: DICT (Nghe Chép) ---
+function initD(){ dL=sh([...DICTS]); dI=0; dC=0; }
+function setSpd(m,b){ sMd=m; document.querySelectorAll('.spd-row .cat-btn').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }
+function rD(){
+  if(dI>=dL.length) return;
+  dAns=false;
+  document.getElementById('d-ctr').textContent=`Câu ${dI+1} / ${dL.length}`;
+  document.getElementById('d-pct').textContent=Math.round(dI/dL.length*100)+'%';
+  document.getElementById('d-prog').style.width=(dI/dL.length*100)+'%';
+  
+  document.getElementById('d-inp').value='';
+  document.getElementById('d-inp').className='d-inp';
+  document.getElementById('d-inp').disabled=false;
+  document.getElementById('d-ent').disabled=false;
+  
+  document.getElementById('d-diff').innerHTML='';
+  document.getElementById('d-fb').textContent='';
+  document.getElementById('d-det').classList.remove('show');
+  document.getElementById('d-nxt').classList.remove('show');
+  document.getElementById('d-inp').focus();
+  
+  setTimeout(playD, 400);
+}
+function playD(){ spk(dL[dI].en, true, 'd-aud'); }
+function chkD(){
+  if(dAns){ nxtD(); return; }
+  const raw=document.getElementById('d-inp').value; if(!raw.trim()) return;
+  const q=dL[dI], uN=nL(raw), cN=nL(q.en);
+  
+  if(uN===cN){
+    dAns=true; dC++; gR++; gS+=5;
+    document.getElementById('d-inp').className='d-inp dok';
+    document.getElementById('d-fb').textContent='✨ Chính xác!';
+    document.getElementById('d-fb').className='fb-msg ok';
+    document.getElementById('d-diff').innerHTML=`<span class="txt-ok">${esc(q.en)}</span>`;
+    sFb('🌟'); conf(); showDetD();
+  } else {
+    gW++;
+    document.getElementById('d-inp').classList.add('derr');
+    setTimeout(()=>document.getElementById('d-inp').classList.remove('derr'),400);
+    document.getElementById('d-fb').textContent='Chưa đúng, nghe và sửa lại! 🎧';
+    document.getElementById('d-fb').className='fb-msg err';
+    
+    // Diff
+    const uw=norm(raw).split(' '), cw=norm(q.en).split(' ');
+    let h='';
+    for(let i=0;i<Math.max(uw.length, cw.length);i++){
+      if(!uw[i]) h+=`<span class="txt-miss">[${esc(cw[i]||'')}]</span> `;
+      else if(uw[i]===cw[i]) h+=`<span class="txt-ok">${esc(uw[i])}</span> `;
+      else h+=`<span class="txt-err">${esc(uw[i])}</span> `;
+    }
+    document.getElementById('d-diff').innerHTML=h.trim();
+    setTimeout(playD, 300);
+  }
+  uBar();
+}
+function skipD(){
+  if(dAns) return; dAns=true;
+  document.getElementById('d-inp').className='d-inp';
+  document.getElementById('d-fb').textContent='Đã bỏ qua.';
+  document.getElementById('d-fb').className='fb-msg';
+  document.getElementById('d-diff').innerHTML=`<span class="txt-ok">${esc(dL[dI].en)}</span>`;
+  showDetD();
+}
+function showDetD(){
+  document.getElementById('d-en').textContent=dL[dI].en;
+  document.getElementById('d-vi').textContent='→ '+dL[dI].vi;
+  document.getElementById('d-det').classList.add('show');
+  document.getElementById('d-nxt').classList.add('show');
+  document.getElementById('d-inp').disabled=true;
+  document.getElementById('d-ent').disabled=true;
+}
+function nxtD(){
+  dI++;
+  if(dI<dL.length) rD();
+  else {
+    document.getElementById('d-prog').style.width='100%';
+    document.getElementById('d-pct').textContent='100%';
+    document.getElementById('d-diff').innerHTML='🎉 Hoàn thành Nghe Chép!';
+    document.getElementById('d-fb').textContent=`Đúng ${dC}/${dL.length}`;
+    document.getElementById('d-nxt').textContent='Sang Luyện Tập ➔';
+    document.getElementById('d-nxt').onclick=()=>goPhase(4);
+    conf();
+  }
+}
+
+// --- P4: PRACTICE ---
+function initQ(){ qA=new Array(QS.length).fill(null); qC=0; bQ(); }
+function bQ(){
+  const w=document.getElementById('q-wrap'); w.innerHTML='';
+  QS.forEach((q,i)=>{
+    const c=document.createElement('div'); c.className='qc'; c.id='qc-'+i;
+    const txt=q.q.replace(/_{3,}/, `<span class="qc-blk" id="qb-${i}">______</span>`);
+    c.innerHTML=`
+      <div class="qc-n">Câu ${i+1} / ${QS.length}</div>
+      <div class="qc-t">${txt}</div>
+      <div class="qc-opts">${q.opts.map((o,oi)=>`<button class="qo" id="qo-${i}-${oi}" onclick="chkQ(${i},${oi})">${o}</button>`).join('')}</div>
+      <div class="qc-exp" id="qe-${i}">${q.e}</div>
+    `;
+    w.appendChild(c);
+  });
+  document.getElementById('q-pct').textContent=`0 / ${QS.length}`;
+}
+function chkQ(qi,oi){
+  if(qA[qi]!==null) return;
+  qA[qi]=oi; const q=QS[qi], ok=(oi===q.a);
+  for(let i=0;i<q.opts.length;i++){
+    const b=document.getElementById(`qo-${qi}-${i}`); b.disabled=true;
+    if(i===q.a) b.classList.add('ok'); else if(i===oi&&!ok) b.classList.add('err');
+  }
+  const blk=document.getElementById('qb-'+qi);
+  if(blk){ blk.textContent=q.opts[q.a].replace(/^[A-Z]\.\s*/,''); blk.classList.add('filled'); }
+  document.getElementById('qe-'+qi).style.display='block';
+  
+  if(ok){ qC++; gR++; gS+=5; sFb('🌟'); conf(); } else { gW++; sFb('💪'); }
+  uBar();
+  
+  let doneCount = qA.filter(x=>x!==null).length;
+  document.getElementById('q-pct').textContent=`${doneCount} / ${QS.length}`;
+  document.getElementById('q-prog').style.width=(doneCount/QS.length*100)+'%';
+  
+  if(doneCount===QS.length){
+    document.getElementById('q-nxt').classList.add('show');
+    conf(); conf();
+  }
+}
+
+// --- P5: SUMMARY ---
+function rSum(){
+  document.getElementById('su-pts').textContent=gS;
+  document.getElementById('su-p').textContent=`${pC}/${PREPS.length}`;
+  document.getElementById('su-d').textContent=`${dC}/${DICTS.length}`;
+  document.getElementById('su-q').textContent=`${qC}/${QS.length}`;
+  const t=gR+gW;
+  document.getElementById('su-a').textContent=(t>0?Math.round(gR/t*100):0)+'%';
+  conf(); conf();
+}
+
+function resetAll(){
+  gS=0; gR=0; gW=0; uBar();
+  vC='p1'; vI=0; vF=false;
+  document.querySelectorAll('.cat-btn').forEach((b,i)=>b.classList.toggle('on',i===0));
+  initP(); initD(); initQ();
+  document.getElementById('v-flip').classList.remove('flipped');
+  rV(); rP();
+  goPhase(1);
+}
+
+// Enter key for dictation input
+document.getElementById('d-inp').addEventListener('keydown', e=>{
+  if(e.key==='Enter') chkD();
+});
+
+// Init
+initP(); initD(); initQ(); rV(); rP();
+</script>
+</body>
+</html>
