@@ -956,7 +956,11 @@ function renderQuestion() {
     tilesArea.style.display = 'block';
     typingArea.style.display = 'none';
     const correctTokens = getTargetTokens(q);
-    session.bankTiles = shuffle(correctTokens.map((t, i) => ({ id: i, text: t })));
+    session.bankTiles = shuffle(correctTokens.map((t, i) => ({
+      id: i,
+      text: t,
+      py: (cfg.dir === 'vi2zh' && Array.isArray(q.tokenPy)) ? (q.tokenPy[i] || '') : ''
+    })));
     renderTiles();
   } else {
     tilesArea.style.display = 'none';
@@ -973,19 +977,22 @@ function renderQuestion() {
 function renderTiles() {
   const tray = document.getElementById('answer-tray');
   const bank = document.getElementById('word-bank');
+  const tileContent = (tile) => (cfg.tilePinyin && tile.py)
+    ? `${tile.text}<span class="tile-py">${tile.py}</span>`
+    : tile.text;
 
   if (session.chosenTileIds.length === 0) {
     tray.innerHTML = `<span class="tray-placeholder">Bấm vào các thẻ từ bên dưới để ghép thành câu...</span>`;
   } else {
     tray.innerHTML = session.chosenTileIds.map(id => {
       const tile = session.bankTiles.find(t => t.id === id);
-      return `<button class="tile-btn" onclick="removeTile(${id})">${tile.text}</button>`;
+      return `<button class="tile-btn" onclick="removeTile(${id})">${tileContent(tile)}</button>`;
     }).join('');
   }
 
   bank.innerHTML = session.bankTiles.map(tile => {
     const used = session.chosenTileIds.includes(tile.id);
-    return `<button class="tile-btn ${used ? 'used' : ''}" onclick="pickTile(${tile.id})">${tile.text}</button>`;
+    return `<button class="tile-btn ${used ? 'used' : ''}" onclick="pickTile(${tile.id})">${tileContent(tile)}</button>`;
   }).join('');
 }
 
