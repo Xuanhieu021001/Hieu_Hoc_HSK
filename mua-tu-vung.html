@@ -764,6 +764,21 @@
       </div>
     </div>
 
+    <!-- Missed Word Pause Overlay -->
+    <div class="overlay hidden" id="missed-overlay">
+      <div class="modal-card" style="max-width:460px; border-color:#ef4444;">
+        <div class="modal-title" style="color:#dc2626; font-size:1.45rem;">💔 Từ Vựng Đã Lọt Qua!</div>
+        <div class="modal-sub" style="margin-bottom:12px;">Game đang tạm dừng để bạn ghi nhớ từ này:</div>
+        <div style="background:#fff5f5; border:2px solid #fecaca; border-radius:18px; padding:16px; margin-bottom:14px;">
+          <div id="missed-hz" style="font-family:'Varela Round','PingFang SC',sans-serif; font-size:2.6rem; font-weight:900; color:#d6336c; line-height:1.2;"></div>
+          <div id="missed-py" style="font-size:1.2rem; font-weight:800; color:#8b5a2b; margin-top:4px;"></div>
+          <div id="missed-vi" style="font-size:1.05rem; font-weight:700; color:#374151; margin-top:4px;"></div>
+          <button class="pill-btn" id="missed-speak-btn" style="margin-top:10px;">🔊 Nghe phát âm</button>
+        </div>
+        <button class="start-cta" style="margin-top:0;" onclick="resumeFromMissed()">▶️ Tiếp Tục (Enter / Space)</button>
+      </div>
+    </div>
+
     <!-- Custom Vocab Overlay -->
     <div class="overlay hidden" id="custom-overlay">
       <div class="modal-card">
@@ -1576,8 +1591,10 @@ resizeCanvas();
 function showStartScreen() {
   state.running = false;
   state.paused = false;
+  state.missedPause = false;
   clearArenaWords();
   updateHighScoreDisplay();
+  document.getElementById('missed-overlay').classList.add('hidden');
   gameOverOverlay.classList.add('hidden');
   startOverlay.classList.remove('hidden');
 }
@@ -1597,12 +1614,14 @@ function startGame() {
 
   startOverlay.classList.add('hidden');
   gameOverOverlay.classList.add('hidden');
+  document.getElementById('missed-overlay').classList.add('hidden');
   resizeCanvas();
 
   clearArenaWords();
   state = {
     running: true,
     paused: false,
+    missedPause: false,
     score: 0,
     combo: 0,
     maxCombo: 0,
@@ -1968,6 +1987,13 @@ function manualFire() {
 
 inputEl.addEventListener('input', () => checkShot(false));
 inputEl.addEventListener('keydown', (e) => {
+  if (state.missedPause) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      resumeFromMissed();
+    }
+    return;
+  }
   if (e.key === 'Enter') {
     e.preventDefault();
     checkShot(true);
@@ -1975,6 +2001,37 @@ inputEl.addEventListener('keydown', (e) => {
     togglePause();
   }
 });
+
+document.addEventListener('keydown', (e) => {
+  if (state.missedPause && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
+    e.preventDefault();
+    resumeFromMissed();
+  }
+});
+
+function showMissedPause(word) {
+  state.missedPause = true;
+  state.paused = true;
+  document.getElementById('missed-hz').textContent = word.data.hz;
+  document.getElementById('missed-py').textContent = word.data.py;
+  document.getElementById('missed-vi').textContent = word.data.vi;
+  document.getElementById('missed-speak-btn').onclick = () => speakChinese(word.data.hz);
+  document.getElementById('missed-overlay').classList.remove('hidden');
+  speakChinese(word.data.hz);
+}
+
+function resumeFromMissed() {
+  if (!state.missedPause) return;
+  state.missedPause = false;
+  state.paused = false;
+  document.getElementById('missed-overlay').classList.add('hidden');
+  inputEl.value = '';
+  state.lastTypedLen = 0;
+  updateTargetingHighlights();
+  state.lastFrame = performance.now();
+  inputEl.focus();
+  requestAnimationFrame(loop);
+}
 
 function showMissedToast(word) {
   const toast = document.getElementById('missed-toast');
@@ -2056,13 +2113,15 @@ function loop(now) {
       state.combo = 0;
       state.missedWords.push(w.data);
       playBeep('miss');
-      showMissedToast(w);
       updateHUD();
 
       if (!state.immortal && state.lives <= 0) {
         endGame();
         return;
       }
+
+      showMissedPause(w);
+      return;
     }
   }
 
