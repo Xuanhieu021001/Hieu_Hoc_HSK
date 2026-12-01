@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Hiếu Học HSK – Thử Thách HSK3 Ghibli Style</title>
+  <meta name="description" content="Hệ thống luyện tập HSK3. Giao diện Ghibli thư giãn, nội dung chuyên nghiệp.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4b8b3b; --primary-hover: #3a6b2e;
+      --success: #2e7d32; --success-bg: #e8f5e9; --success-border: #c8e6c9;
+      --danger: #d32f2f; --danger-bg: #ffebee; --danger-border: #ffcdd2;
+      --warning: #f57f17;
+      --surface: #ffffff;
+      --text: #2c3e50; --text-muted: #546e7a;
+      --border: #cfd8dc;
+      --shadow: 0 8px 24px rgba(0,0,0,0.12);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    
+    /* Ghibli Background & Animation */
+    html,body{height:100dvh;overflow:hidden;color:var(--text);font-family:'Inter',sans-serif}
+    body {
+      background: linear-gradient(to bottom, #a1c4fd 0%, #c2e9fb 100%);
+      position: relative;
+    }
+    .leaf {
+      position: absolute; width: 15px; height: 15px;
+      background: #81c784; border-radius: 0 100% 0 100%;
+      opacity: 0.6; pointer-events: none; z-index: 1;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg) translateX(0); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(100vh) rotate(360deg) translateX(50px); opacity: 0; }
+    }
+    .leaf:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+    .leaf:nth-child(2) { left: 30%; animation-duration: 12s; animation-delay: -2s; }
+    .leaf:nth-child(3) { left: 50%; animation-duration: 9s; animation-delay: -4s; }
+    .leaf:nth-child(4) { left: 70%; animation-duration: 15s; animation-delay: -1s; }
+    .leaf:nth-child(5) { left: 90%; animation-duration: 11s; animation-delay: -5s; }
+    
+    /* Navbar */
+    .navbar{position:sticky;top:0;width:100%;z-index:1000;background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,0.05);box-shadow:0 2px 10px rgba(0,0,0,0.05);flex-shrink:0}
+    .nav-container{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .logo{font-size:1.3rem;font-weight:800;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:8px;text-shadow: 1px 1px 0 rgba(255,255,255,0.5)}
+    .mode-tabs{display:flex;gap:4px;background:rgba(0,0,0,0.04);padding:4px;border-radius:24px}
+    .tab-btn{padding:8px 16px;border-radius:20px;border:none;cursor:pointer;font-weight:600;font-size:0.95rem;background:transparent;color:var(--text-muted);transition:0.3s}
+    .tab-btn.active{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(75,139,59,0.3)}
+    
+    .game-wrapper{position:relative;z-index:10;width:100%;max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px;flex:1 1 auto;min-height:0;overflow:hidden;height: calc(100% - 60px);}
+
+    /* Dashboard */
+    .dashboard{background:rgba(255,255,255,0.95);backdrop-filter:blur(4px);border-radius:var(--radius);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0;box-shadow:var(--shadow)}
+    .dash-info{flex:1}
+    .dash-title{font-weight:700;font-size:1.15rem;color:var(--text);margin-bottom:8px;display:flex;justify-content:space-between}
+    .dash-progress{width:100%;height:10px;background:#e0e0e0;border-radius:5px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,0.1)}
+    .dash-fill{height:100%;background:linear-gradient(90deg, #81c784, var(--primary));width:0%;transition:width 0.4s ease}
+    .dash-btns{display:flex;gap:8px}
+    .btn{background:var(--primary);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;transition:0.2s;font-size:0.95rem;box-shadow:0 2px 6px rgba(0,0,0,0.15)}
+    .btn:hover{background:var(--primary-hover);transform:translateY(-1px)}
+    .btn-outline{background:#fff;color:var(--primary);border:2px solid var(--primary);box-shadow:none}
+    .btn-outline:hover{background:#f1f8f1}
+
+    /* Panels */
+    .mode-panel{display:none;flex:1;flex-direction:column;overflow:auto;min-height:0;-webkit-overflow-scrolling:touch}
+    .mode-panel.active{display:flex}
+
+    /* 1. FLASHCARD */
+    .fc-container{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:20px;gap:20px}
+    .fc-tabs{display:flex;gap:8px;margin-bottom:10px}
+    .fc-tab{padding:8px 16px;border:2px solid transparent;border-radius:24px;background:rgba(255,255,255,0.7);cursor:pointer;font-weight:700;color:var(--text-muted);font-size:0.9rem;transition:0.3s}
+    .fc-tab.active{background:var(--surface);color:var(--primary);border-color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+    .fc-card{width:100%;max-width:500px;height:340px;perspective:1000px;cursor:pointer}
+    .fc-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);transform-style:preserve-3d}
+    .fc-card.flipped .fc-inner{transform:rotateY(180deg)}
+    .fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;background:var(--surface);box-shadow:var(--shadow)}
+    .fc-back{transform:rotateY(180deg);background:#fffdf7}
+    .fc-hz{font-size:5rem;font-weight:900;color:var(--text);font-family:'Noto Sans SC',sans-serif;margin-bottom:12px;text-shadow: 2px 2px 0px rgba(0,0,0,0.05)}
+    .fc-py{font-size:1.6rem;color:var(--warning);font-weight:800;margin-bottom:8px}
+    .fc-vi{font-size:1.3rem;color:var(--text);font-weight:700;margin-bottom:16px}
+    .fc-ex{font-size:1rem;color:var(--text-muted);text-align:center;line-height:1.6;background:#f8f9fa;padding:12px 16px;border-radius:12px;width:100%}
+    .fc-hint{font-size:0.9rem;color:#b0bec5;margin-top:auto;font-style:italic}
+    .fc-actions{display:flex;gap:16px;width:100%;max-width:500px}
+    .fc-btn{flex:1;padding:16px;border:none;border-radius:12px;font-weight:800;font-size:1.1rem;cursor:pointer;transition:0.2s;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+    .fc-btn:hover{transform:translateY(-2px)}
+    .fc-btn-no{background:#fff;color:var(--danger);border:2px solid var(--danger)}
+    .fc-btn-no:hover{background:var(--danger-bg)}
+    .fc-btn-yes{background:var(--primary);color:#fff}
+    .fc-btn-yes:hover{background:var(--primary-hover)}
+    .fc-stats{font-weight:700;color:var(--primary);font-size:1rem;background:rgba(255,255,255,0.8);padding:6px 16px;border-radius:20px}
+
+    /* 2. TABLE */
+    .tbl-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .tbl-filter{padding:8px 16px;border-radius:20px;border:none;background:rgba(255,255,255,0.7);cursor:pointer;font-weight:700;font-size:0.9rem;color:var(--text-muted);transition:0.2s}
+    .tbl-filter.active{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+    .table-wrap{background:rgba(255,255,255,0.95);border-radius:var(--radius);box-shadow:var(--shadow);overflow:auto;flex:1}
+    table{width:100%;border-collapse:collapse;min-width:850px}
+    thead{position:sticky;top:0;z-index:20;background:#f1f8f1}
+    th{color:var(--primary);padding:16px;text-align:left;font-weight:800;font-size:0.95rem;text-transform:uppercase;border-bottom:2px solid var(--border)}
+    th:nth-child(1),td:nth-child(1){width:12%} th:nth-child(2),td:nth-child(2){width:12%} th:nth-child(3),td:nth-child(3){width:16%} th:nth-child(4),td:nth-child(4){width:20%} th:nth-child(5),td:nth-child(5){width:40%}
+    td{padding:14px 16px;border-bottom:1px solid #e0e0e0;vertical-align:middle;font-size:1rem}
+    tr:hover{background:#fafafa}
+    .t-hz{font-family:'Noto Sans SC',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text)}
+    .t-py{color:var(--warning);font-weight:700}
+    .t-vi{color:var(--text);font-weight:600}
+    .inp{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:8px;font-size:1rem;outline:none;transition:0.2s;font-family:'Noto Sans SC',sans-serif;background:#fafafa}
+    .inp:focus{border-color:var(--primary);background:#fff}
+    .inp.correct{background:var(--success-bg);border-color:var(--success);color:#1b5e20;font-weight:700}
+    .inp.wrong{background:var(--danger-bg);border-color:var(--danger);color:#b71c1c;font-weight:700}
+    .btn-icon{background:none;border:none;cursor:pointer;font-size:1.2rem;opacity:0.7;transition:0.2s}
+    .btn-icon:hover{opacity:1;transform:scale(1.2)}
+    .flex-row{display:flex;align-items:center;gap:10px}
+    .blur{filter:blur(6px);opacity:0.4;user-select:none;cursor:pointer;transition:0.2s} .blur:hover{filter:blur(0);opacity:1}
+
+    /* 3. QUIZ */
+    .quiz-container{display:flex;flex-direction:column;align-items:center;flex:1;padding:20px;overflow:auto}
+    .q-card{background:rgba(255,255,255,0.98);border-radius:24px;padding:32px;width:100%;max-width:850px;box-shadow:var(--shadow)}
+    .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    .q-meta{font-weight:800;color:var(--text-muted);font-size:1rem;text-transform:uppercase;letter-spacing:1px}
+    .q-score-badge{background:var(--primary);color:#fff;padding:8px 16px;border-radius:20px;font-weight:800;font-size:1.1rem;box-shadow:0 2px 6px rgba(0,0,0,0.15)}
+    .q-score-badge.neg{background:var(--danger)}
+    .q-timer{width:100%;height:10px;background:#e0e0e0;border-radius:5px;margin-bottom:24px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,0.1)}
+    .q-timer-fill{height:100%;background:linear-gradient(90deg, #42a5f5, #1976d2);width:100%;transition:width 0.1s linear, background-color 0.3s}
+    .q-timer-fill.warn{background:linear-gradient(90deg, #ef5350, #c62828)}
+    .q-question{font-size:1.4rem;font-weight:800;color:var(--text);margin-bottom:28px;line-height:1.5}
+    .q-opts{display:grid;grid-template-columns:repeat(2, 1fr);gap:12px}
+    .q-opt{display:flex;align-items:center;padding:12px 16px;background:#fff;border:2px solid #e0e0e0;border-radius:12px;cursor:pointer;transition:0.2s;font-weight:600;font-size:1rem;box-shadow:0 2px 4px rgba(0,0,0,0.02)}
+    .q-opt:hover{border-color:var(--primary);background:#f1f8f1;transform:translateY(-1px)}
+    .q-opt .letter{width:32px;height:32px;border-radius:50%;background:#e0e0e0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.95rem;margin-right:12px;color:var(--text-muted);flex-shrink:0}
+    
+    .q-opt.ok{background:var(--success-bg);border-color:var(--success);color:#1b5e20;font-weight:800}
+    .q-opt.ok .letter{background:var(--success);color:#fff}
+    .q-opt.no{background:var(--danger-bg);border-color:var(--danger);color:#b71c1c;font-weight:800}
+    .q-opt.no .letter{background:var(--danger);color:#fff}
+
+    .q-fb{margin-top:24px;padding:20px;border-radius:12px;display:none;font-size:1.05rem;line-height:1.6;grid-column: span 2}
+    .q-fb.ok{background:var(--success-bg);border:2px solid var(--success-border);color:#1b5e20;display:block}
+    .q-fb.no{background:var(--danger-bg);border:2px solid var(--danger-border);color:#b71c1c;display:block}
+    .q-fb-title{font-weight:800;margin-bottom:10px;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+
+    /* Result View */
+    .res-card{background:rgba(255,255,255,0.98);border-radius:24px;padding:40px;width:100%;max-width:850px;box-shadow:var(--shadow);margin-bottom:20px}
+    .res-header{text-align:center;margin-bottom:32px}
+    .res-score{font-size:6rem;font-weight:900;color:var(--primary);line-height:1;text-shadow:2px 2px 0 rgba(0,0,0,0.05)}
+    .res-score.neg{color:var(--danger)}
+    .res-msg{font-size:1.4rem;font-weight:700;color:var(--text-muted);margin-top:16px}
+    
+    .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-bottom:32px;padding-top:32px;border-top:2px solid var(--border)}
+    .r-cat{background:#fafafa;padding:20px;border-radius:16px;border:1px solid #e0e0e0;box-shadow:0 2px 4px rgba(0,0,0,0.03)}
+    .r-cat-name{font-size:0.95rem;color:var(--text-muted);font-weight:800;text-transform:uppercase;margin-bottom:10px}
+    .r-cat-val{font-size:1.8rem;font-weight:900;color:var(--text)}
+
+    .w-item{background:#fff;border:2px solid var(--danger-border);border-left:6px solid var(--danger);padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+    .w-q{font-weight:800;font-size:1.15rem;margin-bottom:16px;color:var(--text)}
+    .w-ans{font-size:1rem;margin-bottom:8px;display:flex;gap:8px;font-weight:600}
+    .w-ans.wrong{color:var(--danger)} .w-ans.right{color:var(--success)}
+    .w-exp{margin-top:16px;background:#f5f5f5;padding:16px;border-radius:8px;font-size:1rem;color:var(--text-muted);border-left:4px solid var(--warning)}
+
+    @media(max-width:650px){
+      .nav-container{padding:12px}
+      .dashboard{flex-direction:column;align-items:stretch}
+      .dash-btns{justify-content:center}
+      .q-opts { grid-template-columns: 1fr; }
+      .q-fb { grid-column: span 1; }
+    }
+    ::-webkit-scrollbar{width:8px;height:8px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:#b0bec5;border-radius:4px} ::-webkit-scrollbar-thumb:hover{background:#90a4ae}
+  </style>
+</head>
+<body>
+
+<!-- Ghibli animation leaves -->
+<div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Khu Vườn Của Hiếu
+    </a>
+    <div class="mode-tabs">
+      <button class="tab-btn active" onclick="switchMode('flash')">1. Flashcard</button>
+      <button class="tab-btn" onclick="switchMode('table')">2. Bảng Từ</button>
+      <button class="tab-btn" onclick="switchMode('quiz')">3. Kiểm Tra</button>
+    </div>
+  </div>
+</nav>
+
+<div class="game-wrapper">
+  <!-- Dashboard -->
+  <div class="dashboard" id="dash">
+    <div class="dash-info">
+      <div class="dash-title"><span id="dash-title">Flashcard</span><span id="dash-count">0/150</span></div>
+      <div class="dash-progress"><div class="dash-fill" id="dash-fill"></div></div>
+    </div>
+    <div class="dash-btns" id="dash-btns"></div>
+  </div>
+
+  <!-- 1. FLASHCARD -->
+  <div class="mode-panel active" id="panel-flash">
+    <div class="fc-container" id="fc-area"></div>
+  </div>
+
+  <!-- 2. TABLE -->
+  <div class="mode-panel" id="panel-table">
+    <div class="tbl-filters" id="tbl-filters"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hán tự</th><th>Pinyin</th><th>Nghĩa</th><th>Nhập Hán tự</th><th>Viết lại câu</th></tr></thead>
+        <tbody id="tbl-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. QUIZ -->
+  <div class="mode-panel" id="panel-quiz">
+    <div class="quiz-container" id="quiz-area"></div>
+  </div>
+</div>
+
+<script>
+/* ============ DATA (150 từ & 100 câu) ============ */
+const D=[{"hz":"周末","py":"zhōumò","vi":"Cuối tuần","exVi":"Cuối tuần bạn có dự định gì?","exZh":"周末你有什么打算？","exPy":"Zhōumò nǐyǒu shénme dǎsuàn?","hv":"chu mạt"},{"hz":"打算","py":"dǎsuàn","vi":"Kế hoạch; dự định","exVi":"Tôi dự định đi Bắc Kinh.","exZh":"我打算去北京。","exPy":"Wǒ dǎsuàn qù Běijīng.","hv":"đả toán"},{"hz":"啊","py":"a","vi":"Trợ từ","exVi":"Phim hay quá!","exZh":"电影真好看啊！","exPy":"Diànyǐng zhēnhǎo kàn a!","hv":"a"},{"hz":"跟","py":"gēn","vi":"Cùng, với","exVi":"Tôi đi cùng bạn.","exZh":"我跟你一起去。","exPy":"Wǒ gēn nǐ yīqǐqù.","hv":"căn"},{"hz":"一直","py":"yìzhí","vi":"Suốt, liên tục","exVi":"Tôi vẫn luôn đợi bạn.","exZh":"我一直在等你。","exPy":"Wǒ yīzhízài děng nǐ.","hv":"nhất trực"},{"hz":"游戏","py":"yóuxì","vi":"Trò chơi","exVi":"Anh ấy thích chơi trò chơi.","exZh":"他喜欢玩游戏。","exPy":"Tā xǐhuan wán yóuxì.","hv":"du hí"},{"hz":"作业","py":"zuòyè","vi":"Bài tập về nhà","exVi":"Tôi làm xong bài tập rồi.","exZh":"我做完作业了。","exPy":"Wǒ zuòwán zuòyè le.","hv":"tác nghiệp"},{"hz":"着急","py":"zháojí","vi":"Lo lắng","exVi":"Bạn đừng lo lắng.","exZh":"你别着急。","exPy":"Nǐ bié zháojí.","hv":"trước cấp"},{"hz":"复习","py":"fùxí","vi":"Ôn tập","exVi":"Tôi đang ôn tập tiếng Hán.","exZh":"我在复习汉语。","exPy":"Wǒzài fùxí Hànyǔ.","hv":"phục tập"},{"hz":"南方","py":"nánfāng","vi":"Phía nam, miền nam","exVi":"Anh ấy là người miền Nam.","exZh":"他是南方人。","exPy":"Tāshì nánfāng rén.","hv":"nam phương"},{"hz":"北方","py":"běifāng","vi":"Phía bắc, miền bắc","exVi":"Miền Bắc rất lạnh.","exZh":"北方很冷。","exPy":"Běifāng hěn lěng.","hv":"bắc phương"},{"hz":"面包","py":"miànbāo","vi":"Bánh mì","exVi":"Tôi ăn bánh mì.","exZh":"我吃面包。","exPy":"Wǒ chī miànbāo.","hv":"diện bao"},{"hz":"带","py":"dài","vi":"Mang theo","exVi":"Tôi mang theo ô rồi.","exZh":"我带了雨伞。","exPy":"Wǒ dài le yǔsǎn.","hv":"đái"},{"hz":"地图","py":"dìtú","vi":"Bản đồ","exVi":"Tôi có một tấm bản đồ.","exZh":"我有一张地图。","exPy":"Wǒyǒu yīzhāng dìtú.","hv":"địa đồ"},{"hz":"搬","py":"bān","vi":"Dọn, dời","exVi":"Họ đang chuyển nhà.","exZh":"他们在搬家。","exPy":"Tāmen zài bānjiā.","hv":"ban"},{"hz":"腿","py":"tuǐ","vi":"Chân","exVi":"Chân của tôi rất đau.","exZh":"我的腿很疼。","exPy":"Wǒde tuǐ hěn téng.","hv":"thoái"},{"hz":"疼","py":"téng","vi":"Đau, nhức","exVi":"Đầu tôi rất đau.","exZh":"我的头很疼。","exPy":"Wǒde tóu hěn téng.","hv":"đông"},{"hz":"脚","py":"jiǎo","vi":"Bàn chân","exVi":"Chân anh ấy rất to.","exZh":"他的脚很大。","exPy":"Tāde jiǎo hěndà.","hv":"cước"},{"hz":"树","py":"shù","vi":"Cây","exVi":"Đó là một cái cây lớn.","exZh":"那是一棵大树。","exPy":"Nàshì yīkē dà shù.","hv":"thụ"},{"hz":"容易","py":"róngyì","vi":"Dễ, dễ dàng","exVi":"Chữ Hán này rất dễ.","exZh":"这个汉字很容易。","exPy":"Zhègè Hànzì hěn róngyì.","hv":"dung dị"},{"hz":"难","py":"nán","vi":"Khó, khó khăn","exVi":"Tiếng Hán không khó.","exZh":"汉语不难。","exPy":"Hànyǔ bù nán.","hv":"nan"},{"hz":"太太","py":"tàitai","vi":"Bà","exVi":"Bà Vương có nhà không?","exZh":"王太太在吗？","exPy":"Wáng tàitai zài ma?","hv":"thái thái"},{"hz":"秘书","py":"mìshū","vi":"Thư ký","exVi":"Cô ấy là một thư ký tốt.","exZh":"她是个好秘书。","exPy":"Tāshì gè hǎo mìshū.","hv":"bí thư"},{"hz":"经理","py":"jīnglǐ","vi":"Giám đốc","exVi":"Giám đốc của chúng tôi rất bận.","exZh":"我们经理很忙。","exPy":"Wǒmen jīnglǐ hěn máng.","hv":"kinh lý"},{"hz":"办公室","py":"bàngōngshì","vi":"Văn phòng","exVi":"Anh ấy đang ở trong văn phòng.","exZh":"他在办公室里。","exPy":"Tāzài bàngōng shì lǐ.","hv":"biện công thất"},{"hz":"辆","py":"liàng","vi":"Chiếc","exVi":"Chiếc xe này rất đẹp.","exZh":"这辆车很漂亮。","exPy":"Zhè liàng chē hěn piàoliang.","hv":"lượng"},{"hz":"楼","py":"lóu","vi":"Tòa nhà, lầu","exVi":"Tôi đợi bạn ở tầng hai.","exZh":"我在二楼等你。","exPy":"Wǒzài èrlóu děng nǐ.","hv":"lâu"},{"hz":"拿","py":"ná","vi":"Cầm, lấy","exVi":"Xin hãy giúp tôi lấy sách.","exZh":"请帮我拿书。","exPy":"Qǐng bāng wǒ ná shū.","hv":"nã"},{"hz":"把","py":"bǎ","vi":"Lượng từ","exVi":"Chiếc ghế này là của tôi.","exZh":"这把椅子是我的。","exPy":"Zhè bǎ yǐzi shì wǒde.","hv":"bả"},{"hz":"伞","py":"sǎn","vi":"Ô (dù)","exVi":"Bên ngoài trời mưa, mang ô đi nhé.","exZh":"外面下雨，带伞吧。","exPy":"Wàimiàn xià yǔ, dài sǎn ba.","hv":"tán"},{"hz":"胖","py":"pàng","vi":"Béo","exVi":"Con mèo kia rất béo.","exZh":"那只猫很胖。","exPy":"Nàzhǐ māo hěnpàng.","hv":"bàn"},{"hz":"其实","py":"qíshí","vi":"Kỳ thực, thực ra","exVi":"Thực ra tôi không biết bơi.","exZh":"其实我不会游泳。","exPy":"Qíshí wǒbùhuì yóu yǒng.","hv":"kỳ thực"},{"hz":"瘦","py":"shòu","vi":"Gầy, gầy còm","exVi":"Dạo này anh ấy gầy đi rồi.","exZh":"他最近变瘦了。","exPy":"Tā zuìjìn biàn shòule.","hv":"sấu"},{"hz":"还是","py":"háishi","vi":"Hay là","exVi":"Uống trà hay là uống nước?","exZh":"喝茶还是喝水？","exPy":"Hēchá háishi hēshuǐ?","hv":"hoàn thị"},{"hz":"爬山","py":"páshān","vi":"Leo núi","exVi":"Cuối tuần chúng tôi đi leo núi.","exZh":"周末我们去爬山。","exPy":"Zhōumò wǒmen qù páshān.","hv":"ba sơn"},{"hz":"小心","py":"xiǎoxīn","vi":"Cẩn thận","exVi":"Đi đường cẩn thận.","exZh":"路上小心。","exPy":"Lùshang xiǎoxīn.","hv":"tiểu tâm"},{"hz":"条","py":"tiáo","vi":"Lượng từ","exVi":"Chiếc váy này rất đẹp.","exZh":"这条裙子很漂亮。","exPy":"Zhè tiáo qúnzi hěn piàoliang.","hv":"điều"},{"hz":"裤子","py":"kùzi","vi":"Quần","exVi":"Tôi đã mua một chiếc quần.","exZh":"我买了一条裤子。","exPy":"Wǒ mǎi le yītiáo kùzi.","hv":"khố tử"},{"hz":"记得","py":"jìde","vi":"Nhớ","exVi":"Bạn còn nhớ tôi không?","exZh":"你还记得我吗？","exPy":"Nǐ hái jìde wǒma?","hv":"ký đắc"},{"hz":"衬衫","py":"chènshān","vi":"Áo sơ mi","exVi":"Chiếc áo sơ mi này to quá.","exZh":"这件衬衫太大了。","exPy":"Zhè jiàn chènshān tàidà le.","hv":"sấn sam"},{"hz":"元","py":"yuán","vi":"Đồng","exVi":"Cuốn sách này mười đồng.","exZh":"这本书十元。","exPy":"Zhè běn shū shíyuán.","hv":"nguyên"},{"hz":"新鲜","py":"xīnxiān","vi":"Tươi","exVi":"Những trái cây này rất tươi.","exZh":"这些水果很新鲜。","exPy":"Zhèxiē shuǐguǒ hěn xīnxiān.","hv":"tân tiên"},{"hz":"甜","py":"tián","vi":"Ngọt","exVi":"Táo rất ngọt.","exZh":"苹果很甜。","exPy":"Píngguǒ hěntián.","hv":"điềm"},{"hz":"只","py":"zhǐ","vi":"Chỉ","exVi":"Tôi chỉ có một quả táo.","exZh":"我只有一个苹果。","exPy":"Wǒ zhǐyǒu yīgè píngguǒ.","hv":"chỉ"},{"hz":"放","py":"fàng","vi":"Để, đặt","exVi":"Sách đặt trên bàn.","exZh":"书放在桌子上。","exPy":"Shū fàngzài zhuōzi shàng.","hv":"phóng"},{"hz":"饮料","py":"yǐnliào","vi":"Đồ uống","exVi":"Bạn muốn uống đồ uống gì?","exZh":"你想喝什么饮料？","exPy":"Nǐxiǎng hē shénme yǐnliào?","hv":"ẩm liệu"},{"hz":"或者","py":"huòzhě","vi":"Hoặc","exVi":"Đi Bắc Kinh hoặc Thượng Hải.","exZh":"去北京或者上海。","exPy":"Qù Běijīng huòzhě shànghǎi.","hv":"hoặc giả"},{"hz":"舒服","py":"shūfu","vi":"Dễ chịu","exVi":"Ngồi ở đây rất dễ chịu.","exZh":"坐在这里很舒服。","exPy":"Zuòzài zhèlǐ hěn shūfu.","hv":"thư phục"},{"hz":"花","py":"huā","vi":"Hoa","exVi":"Trên bàn có một bông hoa.","exZh":"桌子上有一朵花。","exPy":"Zhuōzi shàngyǒu yīduǒhuā.","hv":"hoa"},{"hz":"绿","py":"lǜ","vi":"Xanh lá cây","exVi":"Lá cây màu xanh lá.","exZh":"树叶是绿色的。","exPy":"Shùyè shì lǜsè de.","hv":"lục"},{"hz":"比赛","py":"bǐsài","vi":"Cuộc thi đấu","exVi":"Hôm nay có trận đấu bóng đá.","exZh":"今天有足球比赛。","exPy":"Jīntiān yǒu zúqiú bǐsài.","hv":"tỷ tái"},{"hz":"照片","py":"zhàopiàn","vi":"Bức ảnh","exVi":"Đây là một bức ảnh cũ.","exZh":"这是一张老照片。","exPy":"Zhè shì yīzhāng lǎo zhàopiàn.","hv":"chiếu phiến"},{"hz":"年级","py":"niánjí","vi":"Lớp","exVi":"Tôi là học sinh lớp ba.","exZh":"我是三年级的学生。","exPy":"Wǒshì sānnián jí de xuésheng.","hv":"niên cấp"},{"hz":"又","py":"yòu","vi":"Vừa... vừa...","exVi":"Quả dưa hấu này vừa to vừa ngọt.","exZh":"这个西瓜又大又甜。","exPy":"Zhègè xīguā yòu dà yòu tián.","hv":"hựu"},{"hz":"聪明","py":"cōngmíng","vi":"Thông minh","exVi":"Anh ấy rất thông minh.","exZh":"他很聪明。","exPy":"Tā hěn cōngmíng.","hv":"thông minh"},{"hz":"热情","py":"rèqíng","vi":"Nhiệt tình","exVi":"Nhân viên phục vụ rất nhiệt tình.","exZh":"服务员很热情。","exPy":"Fúwù yuán hěn rèqíng.","hv":"nhiệt tình"},{"hz":"努力","py":"nǔlì","vi":"Hăng hái, tích cực","exVi":"Anh ấy làm việc rất tích cực.","exZh":"他工作很努力。","exPy":"Tā gōngzuò hěn nǔlì.","hv":"nỗ lực"},{"hz":"总是","py":"zǒngshì","vi":"Luôn luôn","exVi":"Anh ấy luôn luôn đến muộn.","exZh":"他总是迟到。","exPy":"Tā zǒngshì chídào.","hv":"tổng thị"},{"hz":"回答","py":"huídá","vi":"Trả lời","exVi":"Xin hãy trả lời câu hỏi của tôi.","exZh":"请回答我的问题。","exPy":"Qǐng huídá wǒde wèntí.","hv":"hồi đáp"},{"hz":"站","py":"zhàn","vi":"Đứng","exVi":"Xin hãy đứng lên.","exZh":"请站起来。","exPy":"Qǐng zhànqǐlái.","hv":"trạm"},{"hz":"饿","py":"è","vi":"Đói","exVi":"Bụng tôi đói rồi.","exZh":"我肚子饿了。","exPy":"Wǒ dùzi è le.","hv":"ngạ"},{"hz":"超市","py":"chāoshì","vi":"Siêu thị","exVi":"Chúng tôi đi siêu thị mua đồ.","exZh":"我们去超市买东西。","exPy":"Wǒmen qù chāoshì mǎidōngxī.","hv":"siêu thị"},{"hz":"蛋糕","py":"dàngāo","vi":"Bánh kem","exVi":"Đây là bánh kem sinh nhật của bạn.","exZh":"这是你的生日蛋糕。","exPy":"Zhè shì nǐde shēngrìdàngāo.","hv":"đản cao"},{"hz":"发烧","py":"fāshāo","vi":"Sốt","exVi":"Tôi bị cảm sốt rồi.","exZh":"我感冒发烧了。","exPy":"Wǒ gǎnmào fāshāo le.","hv":"phát thiêu"},{"hz":"为","py":"wèi","vi":"Cho","exVi":"Anh ấy mua cho bạn một quyển sách.","exZh":"他为你买了一本书。","exPy":"Tā wèi nǐ mǎi le yīběnshū.","hv":"vị"},{"hz":"照顾","py":"zhàogù","vi":"Chăm sóc","exVi":"Xin hãy chăm sóc tốt bản thân.","exZh":"请照顾好自己。","exPy":"Qǐng zhàogù hǎo zìjǐ.","hv":"chiếu cố"},{"hz":"用","py":"yòng","vi":"Cần, dùng","exVi":"Tôi dùng máy tính làm việc.","exZh":"我用电脑工作。","exPy":"Wǒ yòng diànnǎo gōngzuò.","hv":"dụng"},{"hz":"感冒","py":"gǎnmào","vi":"Bị cảm","exVi":"Hôm qua anh ấy bị cảm rồi.","exZh":"他昨天感冒了。","exPy":"Tā zuótiān gǎnmào le.","hv":"cảm mạo"},{"hz":"季节","py":"jìjié","vi":"Mùa","exVi":"Bạn thích mùa nào?","exZh":"你喜欢什么季节？","exPy":"Nǐ xǐhuan shénme jìjié?","hv":"quý tiết"},{"hz":"当然","py":"dāngrán","vi":"Đương nhiên","exVi":"Đương nhiên là được.","exZh":"当然可以。","exPy":"Dāngrán kěyǐ.","hv":"đương nhiên"},{"hz":"春天","py":"chūntiān","vi":"Mùa xuân","exVi":"Mùa xuân đến rồi.","exZh":"春天来了。","exPy":"Chūntiān lái le.","hv":"xuân thiên"},{"hz":"草","py":"cǎo","vi":"Cỏ","exVi":"Cỏ ở đây rất xanh.","exZh":"这里的草很绿。","exPy":"Zhèlǐ de cǎo hěn lǜ.","hv":"thảo"},{"hz":"夏天","py":"xiàtiān","vi":"Mùa hè","exVi":"Thời tiết mùa hè rất nóng.","exZh":"夏天天气很热。","exPy":"Xiàtiān tiānqì hěn rè.","hv":"hạ thiên"},{"hz":"裙子","py":"qúnzi","vi":"Váy","exVi":"Chiếc váy này màu đỏ.","exZh":"这条裙子是红色的。","exPy":"Zhè tiáo qúnzi shì hóngsè de.","hv":"quần tử"},{"hz":"最近","py":"zuìjìn","vi":"Gần đây","exVi":"Gần đây thời tiết rất đẹp.","exZh":"最近天气很好。","exPy":"Zuìjìn tiānqì hěnhǎo.","hv":"tối cận"},{"hz":"越","py":"yuè","vi":"Càng","exVi":"Anh ấy càng ngày càng cao.","exZh":"他越来越高。","exPy":"Tā yuèláiyuè gāo.","hv":"việt"},{"hz":"眼镜","py":"yǎnjìng","vi":"mắt kính","exVi":"Tôi đã mua một cặp kính mới.","exZh":"我买了一副新眼镜。","exPy":"Wǒ mǎi le yīfù xīn yǎnjìng.","hv":"nhãn kính"},{"hz":"突然","py":"tūrán","vi":"bỗng nhiên, bỗng dưng","exVi":"Thời tiết bỗng nhiên trở lạnh.","exZh":"天气突然变冷了。","exPy":"Tiānqì tūrán biàn lěng le.","hv":"đột nhiên"},{"hz":"离开","py":"líkāi","vi":"rời khỏi, tách khỏi","exVi":"Anh ấy đã rời Bắc Kinh hôm qua.","exZh":"他昨天离开北京了。","exPy":"Tā zuótiān líkāi Běijīng le.","hv":"ly khai"},{"hz":"清楚","py":"qīngchu","vi":"rõ ràng","exVi":"Tôi nhìn rất rõ ràng.","exZh":"我看得很清楚。","exPy":"Wǒkàn dehěn qīngchu.","hv":"thanh sở"},{"hz":"刚才","py":"gāngcái","vi":"lúc nãy","exVi":"Lúc nãy ai gọi điện cho bạn vậy?","exZh":"刚才谁给你打电话？","exPy":"Gāngcái shéi gěi nǐ dǎ diànhuà?","hv":"cương tài"},{"hz":"帮忙","py":"bāng máng","vi":"giúp, giúp đỡ","exVi":"Bạn có thể giúp tôi một việc không?","exZh":"你能帮我一个忙吗？","exPy":"Nǐ néng bāng wǒ yīgè máng ma?","hv":"bang mang"},{"hz":"特别","py":"tèbié","vi":"vô cùng, rất","exVi":"Món này vô cùng ngon.","exZh":"这个菜特别好吃。","exPy":"Zhègè cài tèbié hǎochī.","hv":"đặc biệt"},{"hz":"讲","py":"jiǎng","vi":"giải thích, nói","exVi":"Giáo viên đang kể chuyện.","exZh":"老师在讲故事。","exPy":"Lǎoshī zài jiǎng gùshi.","hv":"giảng"},{"hz":"明白","py":"míngbai","vi":"rõ ràng, dễ hiểu","exVi":"Tôi hiểu ý của bạn rồi.","exZh":"我明白你的意思了。","exPy":"Wǒ míngbai nǐde yìsi le.","hv":"minh bạch"},{"hz":"锻炼","py":"duànliàn","vi":"tập thể dục","exVi":"Anh ấy tập thể dục mỗi sáng.","exZh":"他每天早上都锻炼。","exPy":"Tā měitiān zǎoshang dōu duànliàn.","hv":"đoán luyện"},{"hz":"音乐","py":"yīnyuè","vi":"âm nhạc","exVi":"Tôi thích nghe nhạc.","exZh":"我喜欢听音乐。","exPy":"Wǒ xǐhuan tīng yīnyuè.","hv":"âm nhạc"},{"hz":"公园","py":"gōngyuán","vi":"công viên","exVi":"Chúng ta đi công viên đi dạo đi.","exZh":"我们去公园散步吧。","exPy":"Wǒmen qù gōngyuán sànbù ba.","hv":"công viên"},{"hz":"聊天","py":"liáotiān","vi":"tán gẫu","exVi":"Họ đang uống trà tán gẫu.","exZh":"他们在喝茶聊天。","exPy":"Tāmen zài hēchá liáotiān.","hv":"liêu thiên"},{"hz":"睡着","py":"shuì zháo","vi":"ngủ được","exVi":"Tối qua tôi ngủ thiếp đi rất nhanh.","exZh":"昨晚我很快就睡着了。","exPy":"Zuówǎn wǒ hěnkuài jiù shuìzhele.","hv":"thụy trước"},{"hz":"更","py":"gèng","vi":"càng, hơn nữa","exVi":"Quả táo này càng to hơn.","exZh":"这个苹果更大。","exPy":"Zhègè píngguǒ gèngdà.","hv":"cánh"},{"hz":"同事","py":"tóngshì","vi":"đồng nghiệp","exVi":"Anh ấy là đồng nghiệp mới của tôi.","exZh":"他是我的新同事。","exPy":"Tāshì wǒde xīn tóngshì.","hv":"đồng sự"},{"hz":"以前","py":"yǐqián","vi":"trước đây, trước kia","exVi":"Trước đây tôi chưa từng gặp anh ấy.","exZh":"我以前没见过他。","exPy":"Wǒ yǐqián méi jiànguò tā.","hv":"dĩ tiền"},{"hz":"银行","py":"yínháng","vi":"ngân hàng","exVi":"Ngân hàng ở đâu?","exZh":"银行在哪里？","exPy":"Yínháng zài nǎlǐ?","hv":"ngân hàng"},{"hz":"久","py":"jiǔ","vi":"lâu, lâu dài","exVi":"Lâu rồi không gặp!","exZh":"好久不见！","exPy":"Hǎojiǔ bùjiàn!","hv":"cửu"},{"hz":"感兴趣","py":"gǎn xìngqù","vi":"có hứng thú, thích","exVi":"Tôi rất có hứng thú với lịch sử.","exZh":"我对历史很感兴趣。","exPy":"Wǒ duì lìshǐ hěn gǎn xìngqù.","hv":"cảm hứng thú"},{"hz":"结婚","py":"jié hūn","vi":"kết hôn, cưới","exVi":"Bọn họ sang năm kết hôn.","exZh":"他们明年结婚。","exPy":"Tāmen míngnián jié hūn.","hv":"kết hôn"},{"hz":"欢迎","py":"huānyíng","vi":"hoan nghênh, chào mừng","exVi":"Hoan nghênh các bạn đến nhà tôi.","exZh":"欢迎你们来我家。","exPy":"Huānyíng nǐmen lái wǒjiā.","hv":"hoan nghênh"},{"hz":"迟到","py":"chídào","vi":"đến muộn","exVi":"Xin lỗi, tôi đến muộn rồi.","exZh":"对不起，我迟到了。","exPy":"Duìbuqǐ, wǒ chídào le.","hv":"trì đáo"},{"hz":"半","py":"bàn","vi":"một nửa, rưỡi","exVi":"Bây giờ là tám rưỡi.","exZh":"现在是八点半。","exPy":"Xiànzài shì bā diǎn bàn.","hv":"bán"},{"hz":"接","py":"jiē","vi":"đón","exVi":"Tôi đến sân bay đón bạn.","exZh":"我去机场接朋友。","exPy":"Wǒqù jīchǎng jiē péngyou.","hv":"tiếp"},{"hz":"刻","py":"kè","vi":"mười lăm phút","exVi":"Bây giờ là 10 giờ 15 phút.","exZh":"现在是十点一刻。","exPy":"Xiànzài shì shí diǎn yīkè.","hv":"khắc"},{"hz":"差","py":"chà","vi":"kém, thiếu","exVi":"Bây giờ là 12 giờ kém 5 phút.","exZh":"现在差五分十二点。","exPy":"Xiànzài chà wǔfēn shíèr diǎn.","hv":"sai"},{"hz":"满意","py":"mǎnyì","vi":"hài lòng, vừa ý","exVi":"Giám đốc rất hài lòng với công việc của tôi.","exZh":"经理对我的工作很满意。","exPy":"Jīnglǐ duì wǒde gōngzuò hěn mǎnyì.","hv":"mãn ý"},{"hz":"电梯","py":"diàntī","vi":"thang máy","exVi":"Chúng ta ngồi thang máy lên đi.","exZh":"我们坐电梯上去吧。","exPy":"Wǒmen zuò diàntī shàngqù ba.","hv":"điện thê"},{"hz":"层","py":"céng","vi":"tầng","exVi":"Tôi sống ở tầng 3.","exZh":"我住在第三层。","exPy":"Wǒ zhùzài dìsān céng.","hv":"tầng"},{"hz":"害怕","py":"hàipà","vi":"sợ","exVi":"Đừng sợ, có tôi ở đây.","exZh":"别害怕，有我在。","exPy":"Bié hàipà, yǒu wǒzài.","hv":"hại phạ"},{"hz":"熊猫","py":"xióngmāo","vi":"gấu trúc, panda","exVi":"Gấu trúc vô cùng đáng yêu.","exZh":"熊猫非常可爱。","exPy":"Xióngmāo fēicháng kě'ài.","hv":"hùng miêu"},{"hz":"见面","py":"jiàn miàn","vi":"gặp, gặp nhau","exVi":"Chiều mai chúng ta gặp mặt.","exZh":"我们明天下午见面。","exPy":"Wǒmen míngtiān xiàwǔ jiàn miàn.","hv":"kiến diện"},{"hz":"安静","py":"ānjìng","vi":"yên tĩnh","exVi":"Xin hãy yên tĩnh một chút.","exZh":"请安静一点儿。","exPy":"Qǐng ānjìng yīdiǎn ér.","hv":"an tĩnh"},{"hz":"可乐","py":"kělè","vi":"coca-cola","exVi":"Tôi muốn uống một ly coca-cola.","exZh":"我想喝杯可乐。","exPy":"Wǒxiǎng hēbēi kělè.","hv":"khả nhạc"},{"hz":"一会儿","py":"yíhuìr","vi":"chốc lát, một lát","exVi":"Xin đợi một lát.","exZh":"请等一会儿。","exPy":"Qǐng děng yī huì ér.","hv":"nhất hội nhi"},{"hz":"马上","py":"mǎshàng","vi":"liền, ngay lập tức","exVi":"Tôi đến ngay đây.","exZh":"我马上就来。","exPy":"Wǒ mǎshàng jiù lái.","hv":"mã thượng"},{"hz":"洗手间","py":"xǐshǒujiān","vi":"nhà vệ sinh","exVi":"Nhà vệ sinh ở đâu?","exZh":"洗手间在哪儿？","exPy":"Xǐshǒujiān zài nǎr?","hv":"tẩy thủ gian"},{"hz":"老","py":"lǎo","vi":"già, cũ","exVi":"Ông nội của tôi rất già rồi.","exZh":"我的爷爷很老了。","exPy":"Wǒde yéye hěn lǎole.","hv":"lão"},{"hz":"几乎","py":"jīhū","vi":"hầu như, gần như","exVi":"Tôi hầu như đã quên chuyện này.","exZh":"我几乎忘了这件事。","exPy":"Wǒ jīhū wàngle zhè jiàn shì.","hv":"kỷ hô"},{"hz":"变化","py":"biànhuà","vi":"thay đổi","exVi":"Sự thay đổi ở đây thật sự lớn.","exZh":"这里的变化真大。","exPy":"Zhèlǐ de biànhuà zhēn dà.","hv":"biến hóa"},{"hz":"健康","py":"jiànkāng","vi":"khỏe mạnh","exVi":"Chúc bạn dồi dào sức khỏe.","exZh":"祝你身体健康。","exPy":"Zhùnǐ shēntǐ jiànkāng.","hv":"kiện khang"},{"hz":"重要","py":"zhòngyào","vi":"quan trọng","exVi":"Vấn đề này rất quan trọng.","exZh":"这个问题很重要。","exPy":"Zhègè wèntí hěn zhòngyào.","hv":"trọng yếu"},{"hz":"中文","py":"Zhōngwén","vi":"tiếng Trung Quốc","exVi":"Tiếng Trung của anh ấy rất tốt.","exZh":"他的中文很好。","exPy":"Tāde Zhōngwén hěnhǎo.","hv":"trung văn"},{"hz":"班","py":"bān","vi":"lớp","exVi":"Lớp chúng tôi có 20 học sinh.","exZh":"我们班有二十个学生。","exPy":"Wǒmen bān yǒu èrshí gè xuésheng.","hv":"ban"},{"hz":"一样","py":"yíyàng","vi":"giống nhau, như nhau","exVi":"Hai quyển sách này là giống nhau.","exZh":"这两本书是一样的。","exPy":"Zhè liǎng běn shū shì yíyàng de.","hv":"nhất dạng"},{"hz":"最后","py":"zuìhòu","vi":"(cái) cuối cùng","exVi":"Đây là cơ hội cuối cùng.","exZh":"这是最后一次机会。","exPy":"Zhè shì zuìhòu yīcì jīhuì.","hv":"tối hậu"},{"hz":"放心","py":"fàng xīn","vi":"yên tâm","exVi":"Xin yên tâm, tôi sẽ làm tốt.","exZh":"请放心，我会做好的。","exPy":"Qǐng fàng xīn, wǒ huì zuòhǎo de.","hv":"phóng tâm"},{"hz":"一定","py":"yídìng","vi":"nhất định, chắc chắn","exVi":"Ngày mai tôi nhất định đến.","exZh":"我明天一定来。","exPy":"Wǒ míngtiān yídìng lái.","hv":"nhất định"},{"hz":"担心","py":"dānxīn","vi":"lo lắng","exVi":"Đừng lo lắng cho tôi.","exZh":"别为我担心。","exPy":"Biéwèi wǒ dānxīn.","hv":"đam tâm"},{"hz":"比较","py":"bǐjiào","vi":"tương đối, khá","exVi":"Thời tiết hôm nay khá lạnh.","exZh":"今天天气比较冷。","exPy":"Jīntiān tiānqì bǐjiào lěng.","hv":"tỷ giáo"},{"hz":"了解","py":"liǎojiě","vi":"hiểu rõ","exVi":"Tôi rất hiểu anh ấy.","exZh":"我很了解他。","exPy":"Wǒ hěn liǎojiě tā.","hv":"liễu giải"},{"hz":"先","py":"xiān","vi":"trước, trước hết","exVi":"Bạn ăn trước đi.","exZh":"你先吃吧。","exPy":"Nǐ xiānchī ba.","hv":"tiên"},{"hz":"中间","py":"zhōngjiān","vi":"giữa, chính giữa","exVi":"Anh ấy ngồi ở giữa chúng tôi.","exZh":"他坐在我们中间。","exPy":"Tā zuòzài wǒmen zhōngjiān.","hv":"trung gian"},{"hz":"参加","py":"cānjiā","vi":"tham gia","exVi":"Hoan nghênh tham gia cuộc thi của chúng tôi.","exZh":"欢迎参加我们的比赛。","exPy":"Huānyíng cānjiā wǒmen de bǐsài.","hv":"tham gia"},{"hz":"影响","py":"yǐngxiǎng","vi":"ảnh hưởng","exVi":"Điều này ảnh hưởng rất lớn đến tôi.","exZh":"这对我的影响很大。","exPy":"Zhè duì wǒde yǐngxiǎng hěndà.","hv":"ảnh hưởng"},{"hz":"个子","py":"gèzi","vi":"vóc dáng, thân hình","exVi":"Vóc dáng anh ấy rất cao.","exZh":"他的个子很高。","exPy":"Tāde gèzi hěngāo.","hv":"cá tử"},{"hz":"矮","py":"ǎi","vi":"thấp","exVi":"Người dáng thấp kia là em trai tôi.","exZh":"那个矮个子是我的弟弟。","exPy":"Nàgè ǎi gèzi shì wǒde dìdi.","hv":"ải"},{"hz":"历史","py":"lìshǐ","vi":"môn Lịch Sử","exVi":"Tôi thích đọc sách lịch sử.","exZh":"我喜欢看历史书。","exPy":"Wǒ xǐhuan kàn lìshǐ shū.","hv":"lịch sử"},{"hz":"体育","py":"tǐyù","vi":"môn Thể Dục","exVi":"Hôm qua chúng tôi đã học tiết Thể dục.","exZh":"昨天我们上了体育课。","exPy":"Zuótiān wǒmen shàngle tǐyù kè.","hv":"thể dục"},{"hz":"数学","py":"shùxué","vi":"môn Toán","exVi":"Thành tích môn toán của anh ấy rất tốt.","exZh":"他的数学成绩很好。","exPy":"Tāde shùxué chéngjì hěnhǎo.","hv":"số học"},{"hz":"方便","py":"fāngbiàn","vi":"thuận tiện","exVi":"Ở đây bắt xe rất thuận tiện.","exZh":"这里坐车很方便。","exPy":"Zhèlǐ zuò chē hěn fāngbiàn.","hv":"phương tiện"},{"hz":"自行车","py":"zìxíngchē","vi":"xe đạp","exVi":"Tôi đã mua một chiếc xe đạp mới.","exZh":"我买了一辆新自行车。","exPy":"Wǒ mǎi leyī liàng xīn zìxíng chē.","hv":"tự hàng xa"},{"hz":"骑","py":"qí","vi":"cưỡi, đi","exVi":"Tôi đạp xe đi học.","exZh":"我骑自行车去学校。","exPy":"Wǒ qí zìxíng chē qù xuéxiào.","hv":"kỵ"},{"hz":"旧","py":"jiù","vi":"cũ","exVi":"Bộ quần áo này cũ quá rồi.","exZh":"这件衣服太旧了。","exPy":"Zhè jiàn yīfu tài jiù le.","hv":"cựu"},{"hz":"换","py":"huàn","vi":"đổi, thay thế","exVi":"Tôi muốn đến ngân hàng đổi tiền.","exZh":"我想去银行换钱。","exPy":"Wǒxiǎngqù yínháng huàn qián.","hv":"hoán"},{"hz":"地方","py":"dìfang","vi":"chỗ, nơi","exVi":"Đây là nơi nào vậy?","exZh":"这是什么地方？","exPy":"Zhè shì shénme dìfang?","hv":"địa phương"},{"hz":"中介","py":"zhōngjiè","vi":"môi giới","exVi":"Tôi tìm môi giới mua nhà.","exZh":"我找中介买房子。","exPy":"Wǒ zhǎo zhōngjiè mǎi fángzi.","hv":"trung giới"},{"hz":"主要","py":"zhǔyào","vi":"chủ yếu","exVi":"Vấn đề này chủ yếu là vì...","exZh":"这个问题主要是因为...","exPy":"Zhègè wèntí zhǔyàoshì yīnwèi","hv":"chủ yếu"},{"hz":"环境","py":"huánjìng","vi":"môi trường","exVi":"Môi trường ở đây rất đẹp.","exZh":"这里的环境很美。","exPy":"Zhèlǐ de huánjìng hěnměi.","hv":"hoàn cảnh"},{"hz":"附近","py":"fùjìn","vi":"vùng lân cận","exVi":"Gần nhà tôi có một siêu thị.","exZh":"我家附近有一个超市。","exPy":"Wǒjiā fùjìn yǒu yīgè chāoshì.","hv":"phụ cận"},{"hz":"安排","py":"ānpái","vi":"Sắp xếp","exVi":"Tôi đã sắp xếp xong công việc rồi.","exZh":"我已经安排好工作了。","exPy":"Wǒ yǐjīng ānpái hǎo gōngzuò le.","hv":"an bài"},{"hz":"办法","py":"bànfǎ","vi":"Biện pháp, cách","exVi":"Bạn có cách nào hay không?","exZh":"你有什么好办法吗？","exPy":"Nǐyǒu shénme hǎo bànfǎ ma?","hv":"biện pháp"},{"hz":"包","py":"bāo","vi":"Túi, gói","exVi":"Trong túi của bạn có gì thế?","exZh":"你的包里有什么？","exPy":"Nǐde bāolǐ yǒu shénme?","hv":"bao"},{"hz":"饱","py":"bǎo","vi":"No","exVi":"Tôi ăn no rồi.","exZh":"我吃饱了。","exPy":"Wǒ chī bǎo le.","hv":"bão"},{"hz":"被","py":"bèi","vi":"Bị, được (bị động)","exVi":"Điện thoại của tôi bị em trai làm hỏng rồi.","exZh":"我的手机被弟弟弄坏了。","exPy":"Wǒde shǒujī bèi dìdi nònghuàile.","hv":"bị"},{"hz":"必须","py":"bìxū","vi":"Phải, cần phải","exVi":"Bạn phải hoàn thành bài tập hôm nay.","exZh":"你今天必须完成作业。","exPy":"Nǐ jīntiān bìxū wánchéng zuòyè.","hv":"tất tu"},{"hz":"表示","py":"biǎoshì","vi":"Biểu thị, bày tỏ","exVi":"Tôi xin bày tỏ lòng cảm ơn.","exZh":"我表示感谢。","exPy":"Wǒ biǎoshì gǎnxiè.","hv":"biểu thị"},{"hz":"表演","py":"biǎoyǎn","vi":"Biểu diễn","exVi":"Cô ấy biểu diễn rất tuyệt vời.","exZh":"她表演得真棒。","exPy":"Tā biǎoyǎn de zhēn bàng.","hv":"biểu diễn"},{"hz":"别人","py":"biérén","vi":"Người khác","exVi":"Đừng làm phiền người khác.","exZh":"别打扰别人。","exPy":"Bié dǎrǎo biérén.","hv":"biệt nhân"},{"hz":"宾馆","py":"bīnguǎn","vi":"Khách sạn","exVi":"Khách sạn này rất sạch sẽ.","exZh":"这家宾馆很干净。","exPy":"Zhè jiā bīnguǎn hěn gānjìng.","hv":"tân quán"},{"hz":"冰箱","py":"bīngxiāng","vi":"Tủ lạnh","exVi":"Trong tủ lạnh có hoa quả.","exZh":"冰箱里有水果。","exPy":"Bīngxiāng lǐ yǒu shuǐguǒ.","hv":"băng tương"},{"hz":"才","py":"cái","vi":"Mới (nhấn mạnh muộn)","exVi":"Sao bây giờ bạn mới đến?","exZh":"你怎么现在才来？","exPy":"Nǐ zěnme xiànzài cái lái?","hv":"tài"},{"hz":"菜单","py":"càidān","vi":"Thực đơn","exVi":"Xin cho tôi xem thực đơn.","exZh":"请给我看看菜单。","exPy":"Qǐng gěi wǒ kànkàn càidān.","hv":"thái đơn"},{"hz":"成绩","py":"chéngjì","vi":"Thành tích, điểm số","exVi":"Thành tích thi của anh ấy rất tốt.","exZh":"他的考试成绩很好。","exPy":"Tāde kǎoshì chéngjì hěnhǎo.","hv":"thành tích"},{"hz":"城市","py":"chéngshì","vi":"Thành phố","exVi":"Hà Nội là một thành phố đẹp.","exZh":"河内是一个美丽的城市。","exPy":"Hénèi shì yīgè měilì de chéngshì.","hv":"thành thị"},{"hz":"出现","py":"chūxiàn","vi":"Xuất hiện","exVi":"Trước mắt xuất hiện một con đường.","exZh":"眼前出现了一条路。","exPy":"Yǎnqián chūxiàn le yītiáo lù.","hv":"xuất hiện"},{"hz":"除了","py":"chúle","vi":"Ngoài ra, trừ","exVi":"Ngoài tiếng Hán, tôi còn học tiếng Anh.","exZh":"除了汉语，我还学英语。","exPy":"Chúle Hànyǔ, wǒhái xué yīngyǔ.","hv":"trừ liễu"},{"hz":"船","py":"chuán","vi":"Thuyền, tàu thủy","exVi":"Chúng tôi ngồi thuyền đi du lịch.","exZh":"我们坐船去旅游。","exPy":"Wǒmen zuòchuánqù lǚyóu.","hv":"thuyền"},{"hz":"春","py":"chūn","vi":"Mùa xuân","exVi":"Mùa xuân thời tiết rất ấm áp.","exZh":"春天天气很暖和。","exPy":"Chūntiān tiānqì hěn nuǎnhé.","hv":"xuân"},{"hz":"词典","py":"cídiǎn","vi":"Từ điển","exVi":"Tôi cần mua một quyển từ điển tiếng Hán.","exZh":"我想买一本汉语词典。","exPy":"Wǒxiǎng mǎi yīběn Hànyǔ cídiǎn.","hv":"từ điển"},{"hz":"打扫","py":"dǎsǎo","vi":"Quét dọn","exVi":"Cuối tuần tôi dọn dẹp phòng.","exZh":"周末我打扫房间。","exPy":"Zhōumò wǒ dǎsǎo fángjiān.","hv":"đả tảo"},{"hz":"地","py":"de","vi":"Trợ từ kết cấu (trạng ngữ)","exVi":"Cô ấy vui vẻ cười.","exZh":"她高兴地笑了。","exPy":"Tā gāoxìng de xiàole.","hv":"địa"},{"hz":"灯","py":"dēng","vi":"Đèn","exVi":"Trời tối rồi, bật đèn lên đi.","exZh":"天黑了，开灯吧。","exPy":"Tiānhēi le, kāi dēng ba.","hv":"đăng"},{"hz":"低","py":"dī","vi":"Thấp","exVi":"Hôm nay nhiệt độ rất thấp.","exZh":"今天气温很低。","exPy":"Jīntiān qìwēn hěndī.","hv":"đê"},{"hz":"地铁","py":"dìtiě","vi":"Tàu điện ngầm","exVi":"Tôi đi tàu điện ngầm đến công ty.","exZh":"我坐地铁去公司。","exPy":"Wǒ zuò dìtiě qù gōngsī.","hv":"địa thiết"},{"hz":"电子邮件","py":"diànzǐ yóujiàn","vi":"Email, thư điện tử","exVi":"Tôi đã gửi email cho bạn rồi.","exZh":"我给你发了电子邮件。","exPy":"Wǒ gěi nǐ fā le diànzi yóujiàn.","hv":"điện tử bưu kiện"},{"hz":"东","py":"dōng","vi":"Phía Đông","exVi":"Mặt trời mọc ở phía Đông.","exZh":"太阳从东边升起。","exPy":"Tàiyáng cóng dōngbian shēngqǐ.","hv":"đông"},{"hz":"冬","py":"dōng","vi":"Mùa đông","exVi":"Mùa đông tôi thích uống trà nóng.","exZh":"冬天我喜欢喝热茶。","exPy":"Dōngtiān wǒ xǐhuan hē rè chá.","hv":"đông"},{"hz":"动物","py":"dòngwù","vi":"Động vật","exVi":"Em gái rất thích động vật nhỏ.","exZh":"妹妹很喜欢小动物。","exPy":"Mèimei hěnxǐhuan xiǎo dòngwù.","hv":"động vật"},{"hz":"短","py":"duǎn","vi":"Ngắn","exVi":"Bộ quần áo này hơi ngắn.","exZh":"这件衣服有点儿短。","exPy":"Zhè jiàn yīfu yǒu diǎnér duǎn.","hv":"đoản"},{"hz":"段","py":"duàn","vi":"Đoạn, quãng","exVi":"Đoạn đường này rất dài.","exZh":"这段路很长。","exPy":"Zhè duàn lù hěn cháng.","hv":"đoạn"},{"hz":"多么","py":"duōme","vi":"Biết bao, thật là","exVi":"Bầu trời hôm nay xanh biết bao!","exZh":"今天的天空多么蓝啊！","exPy":"Jīntiān de tiānkōng duōme lán a!","hv":"đa ma"},{"hz":"而且","py":"érqiě","vi":"Hơn nữa, mà còn","exVi":"Món này vừa rẻ vừa ngon.","exZh":"这个菜很便宜，而且很好吃。","exPy":"Zhègè cài hěn piányi, érqiě hěnhǎo chī.","hv":"nhi thả"},{"hz":"耳朵","py":"ěrduo","vi":"Tai","exVi":"Tai của con thỏ rất dài.","exZh":"兔子的耳朵很长。","exPy":"Tùzi de ěrduo hěn cháng.","hv":"nhĩ đóa"},{"hz":"发现","py":"fāxiàn","vi":"Phát hiện","exVi":"Tôi phát hiện một quán ăn rất ngon.","exZh":"我发现了一家很好吃的饭馆。","exPy":"Wǒ fāxiàn le yījiā hěnhǎo chī de fànguǎn.","hv":"phát hiện"},{"hz":"分","py":"fēn","vi":"Phút, điểm, chia","exVi":"Bài kiểm tra này tôi được chín mươi điểm.","exZh":"这次考试我得了九十分。","exPy":"Zhècì kǎoshì wǒ dele jiǔshí fēn.","hv":"phân"},{"hz":"干净","py":"gānjìng","vi":"Sạch sẽ","exVi":"Phòng của cô ấy rất sạch sẽ.","exZh":"她的房间很干净。","exPy":"Tāde fángjiān hěn gānjìng.","hv":"can tịnh"},{"hz":"敢","py":"gǎn","vi":"Dám","exVi":"Bạn có dám nói tiếng Hán không?","exZh":"你敢说汉语吗？","exPy":"Nǐ gǎn shuō Hànyǔ ma?","hv":"cảm"},{"hz":"根据","py":"gēnjù","vi":"Dựa theo, căn cứ vào","exVi":"Dựa theo kế hoạch, ngày mai chúng ta xuất phát.","exZh":"根据计划，我们明天出发。","exPy":"Gēnjù jìhuà, wǒmen míngtiān chūfā.","hv":"căn cứ"},{"hz":"故事","py":"gùshi","vi":"Câu chuyện","exVi":"Câu chuyện này rất hay.","exZh":"这个故事很有意思。","exPy":"Zhègè gùshi hěn yǒuyìsi.","hv":"cố sự"},{"hz":"刮风","py":"guāfēng","vi":"Gió thổi","exVi":"Bên ngoài đang nổi gió lớn.","exZh":"外面刮大风了。","exPy":"Wàimiàn guā dà fēng le.","hv":"quát phong"},{"hz":"关","py":"guān","vi":"Đóng, tắt","exVi":"Ra ngoài nhớ tắt đèn nhé.","exZh":"出去的时候记得关灯。","exPy":"Chūqù de shíhou jìde guāndēng.","hv":"quan"},{"hz":"关系","py":"guānxi","vi":"Quan hệ","exVi":"Quan hệ giữa hai người họ rất tốt.","exZh":"他们俩的关系很好。","exPy":"Tāmen liǎ de guānxi hěnhǎo.","hv":"quan hệ"},{"hz":"关心","py":"guānxīn","vi":"Quan tâm","exVi":"Thầy giáo rất quan tâm đến học sinh.","exZh":"老师很关心学生。","exPy":"Lǎoshī hěn guānxīn xuésheng.","hv":"quan tâm"},{"hz":"关于","py":"guānyú","vi":"Về (vấn đề gì)","exVi":"Tôi muốn tìm hiểu về văn hóa Trung Quốc.","exZh":"我想了解关于中国文化的书。","exPy":"Wǒxiǎng liǎojiě guānyú Zhōngguó wénhuà de shū.","hv":"quan vu"},{"hz":"国家","py":"guójiā","vi":"Đất nước, quốc gia","exVi":"Việt Nam là một đất nước xinh đẹp.","exZh":"越南是一个美丽的国家。","exPy":"Yuènán shì yīgè měilì de guójiā.","hv":"quốc gia"},{"hz":"果汁","py":"guǒzhī","vi":"Nước ép hoa quả","exVi":"Bạn muốn uống cà phê hay nước ép?","exZh":"你想喝咖啡还是果汁？","exPy":"Nǐxiǎng hē kāfēi háishi guǒzhī?","hv":"quả trấp"},{"hz":"过去","py":"guòqù","vi":"Quá khứ, đi qua","exVi":"Chuyện quá khứ hãy cho qua đi.","exZh":"过去的事情就让它过去吧。","exPy":"Guòqù de shìqing jiù ràng tā guòqù ba.","hv":"quá khứ"},{"hz":"黑板","py":"hēibǎn","vi":"Bảng đen","exVi":"Thầy giáo viết chữ Hán lên bảng.","exZh":"老师在黑板上写汉字。","exPy":"Lǎoshī zài hēibǎn shàng xiě Hànzì.","hv":"hắc bản"},{"hz":"后来","py":"hòulái","vi":"Sau này","exVi":"Sau này anh ấy đã trở thành bác sĩ.","exZh":"后来他成了一名医生。","exPy":"Hòulái tā chéngle yīmíng yīshēng.","hv":"hậu lai"},{"hz":"护照","py":"hùzhào","vi":"Hộ chiếu","exVi":"Ra nước ngoài nhất định phải mang hộ chiếu.","exZh":"出国一定要带护照。","exPy":"Chūguó yídìng yàodài hùzhào.","hv":"hộ chiếu"},{"hz":"花园","py":"huāyuán","vi":"Vườn hoa","exVi":"Sau nhà tôi có một vườn hoa nhỏ.","exZh":"我家后面有一个小花园。","exPy":"Wǒjiā hòumiàn yǒu yīgè xiǎo huāyuán.","hv":"hoa viên"},{"hz":"画","py":"huà","vi":"Vẽ, bức tranh","exVi":"Em gái rất thích vẽ tranh.","exZh":"妹妹很喜欢画画儿。","exPy":"Mèimei hěnxǐhuan huà huà ér.","hv":"họa"},{"hz":"坏","py":"huài","vi":"Hỏng, xấu","exVi":"Máy tính của tôi bị hỏng rồi.","exZh":"我的电脑坏了。","exPy":"Wǒde diànnǎo huài le.","hv":"hoại"},{"hz":"还","py":"huán","vi":"Trả lại","exVi":"Ngày mai tôi trả sách cho bạn.","exZh":"明天我把书还给你。","exPy":"Míngtiān wǒbǎ shū háigěi nǐ.","hv":"hoàn"},{"hz":"黄","py":"huáng","vi":"Màu vàng","exVi":"Mùa thu lá cây biến thành màu vàng.","exZh":"秋天树叶变黄了。","exPy":"Qiūtiān shùyè biàn huáng le.","hv":"hoàng"},{"hz":"会议","py":"huìyì","vi":"Cuộc họp, hội nghị","exVi":"Chiều nay tôi có một cuộc họp quan trọng.","exZh":"下午我有一个重要会议。","exPy":"Xiàwǔ wǒyǒu yīgè zhòngyào huìyì.","hv":"hội nghị"},{"hz":"机会","py":"jīhuì","vi":"Cơ hội","exVi":"Đây là một cơ hội rất tốt.","exZh":"这是一个很好的机会。","exPy":"Zhè shì yīgè hěnhǎo de jīhuì.","hv":"cơ hội"},{"hz":"极","py":"jí","vi":"Cực kỳ, vô cùng","exVi":"Hôm nay thời tiết đẹp cực kỳ!","exZh":"今天天气好极了！","exPy":"Jīntiān tiānqì hǎo jíle!","hv":"cực"},{"hz":"检查","py":"jiǎnchá","vi":"Kiểm tra","exVi":"Làm bài xong nhớ kiểm tra lại nhé.","exZh":"做完题记得检查一下。","exPy":"Zuòwán tí jìde jiǎnchá yíxià.","hv":"kiểm tra"},{"hz":"简单","py":"jiǎndān","vi":"Đơn giản","exVi":"Câu hỏi này rất đơn giản.","exZh":"这个问题很简单。","exPy":"Zhègè wèntí hěnjiǎndān.","hv":"giản đơn"},{"hz":"教","py":"jiāo","vi":"Dạy","exVi":"Cô ấy dạy chúng tôi nói tiếng Trung.","exZh":"她教我们说中文。","exPy":"Tā jiāo wǒmen shuō Zhōngwén.","hv":"giáo"},{"hz":"角","py":"jiǎo","vi":"Góc, hào (tiền)","exVi":"Quyển vở này giá năm hào.","exZh":"这个本子五角钱。","exPy":"Zhègè běnzi wǔjiǎoqián.","hv":"giác"},{"hz":"街道","py":"jiēdào","vi":"Đường phố","exVi":"Đường phố buổi tối rất náo nhiệt.","exZh":"晚上的街道很热闹。","exPy":"Wǎnshang de jiēdào hěn rènào.","hv":"nhai đạo"},{"hz":"结束","py":"jiéshù","vi":"Kết thúc","exVi":"Bộ phim vừa mới kết thúc.","exZh":"电影刚刚结束。","exPy":"Diànyǐng gānggāng jiéshù.","hv":"kết thúc"},{"hz":"节目","py":"jiémù","vi":"Tiết mục, chương trình","exVi":"Chương trình tối nay rất hấp dẫn.","exZh":"今晚的节目很精彩。","exPy":"Jīnwǎn de jiémù hěn jīngcǎi.","hv":"tiết mục"},{"hz":"节日","py":"jiérì","vi":"Ngày lễ","exVi":"Tết là ngày lễ quan trọng nhất.","exZh":"春节是最重要的节日。","exPy":"Chūnjié shì zuì zhòngyào de jiérì.","hv":"tiết nhật"},{"hz":"解决","py":"jiějué","vi":"Giải quyết","exVi":"Vấn đề này rất dễ giải quyết.","exZh":"这个问题很容易解决。","exPy":"Zhègè wèntí hěn róngyì jiějué.","hv":"giải quyết"},{"hz":"借","py":"jiè","vi":"Mượn, cho mượn","exVi":"Tôi đến thư viện mượn sách.","exZh":"我去图书馆借书。","exPy":"Wǒqù túshū guǎn jièshū.","hv":"tá"},{"hz":"经常","py":"jīngcháng","vi":"Thường xuyên","exVi":"Tôi thường xuyên nghe nhạc Trung Quốc.","exZh":"我经常听中文歌。","exPy":"Wǒ jīngcháng tīng Zhōngwén gē.","hv":"kinh thường"},{"hz":"经过","py":"jīngguò","vi":"Đi qua, trải qua","exVi":"Đi làm mỗi ngày đều đi qua công viên này.","exZh":"每天上班都经过这个公园。","exPy":"Měitiān shàng bān dōu jīngguò zhègè gōngyuán.","hv":"kinh quá"},{"hz":"句子","py":"jùzi","vi":"Câu","exVi":"Hãy dùng từ mới đặt một câu.","exZh":"请用生词造一个句子。","exPy":"Qǐngyòng shēngcí zào yīgè jùzi.","hv":"cú tử"},{"hz":"决定","py":"juédìng","vi":"Quyết định","exVi":"Tôi quyết định đi Trung Quốc du học.","exZh":"我决定去中国留学。","exPy":"Wǒ juédìng qù Zhōngguó liúxué.","hv":"quyết định"},{"hz":"可爱","py":"kě'ài","vi":"Đáng yêu","exVi":"Chú mèo con này thật đáng yêu.","exZh":"这只小猫真可爱。","exPy":"Zhè zhǐ xiǎomāo zhēn kě'ài.","hv":"khả ái"},{"hz":"渴","py":"kě","vi":"Khát","exVi":"Tôi khát quá, cho tôi cốc nước.","exZh":"我渴了，给我一杯水。","exPy":"Wǒ kěle, gěi wǒ yībēi shuǐ.","hv":"khát"},{"hz":"客人","py":"kèrén","vi":"Khách","exVi":"Hôm nay nhà tôi có khách đến chơi.","exZh":"今天我家有客人来。","exPy":"Jīntiān wǒjiā yǒu kèrén lái.","hv":"khách nhân"},{"hz":"空调","py":"kōngtiáo","vi":"Điều hòa","exVi":"Trời nóng quá, bật điều hòa lên đi.","exZh":"太热了，开空调吧。","exPy":"Tài rè le, kāi kōngtiáo ba.","hv":"không điều"},{"hz":"口","py":"kǒu","vi":"Miệng, lượng từ (người nhà)","exVi":"Nhà bạn có mấy người?","exZh":"你家有几口人？","exPy":"Nǐ jiāyǒu jǐ kǒu rén?","hv":"khẩu"},{"hz":"哭","py":"kū","vi":"Khóc","exVi":"Đứa bé đói bụng nên khóc rồi.","exZh":"宝宝饿了，哭起来了。","exPy":"Bǎobǎo è le, kūqǐlái le.","hv":"khốc"},{"hz":"筷子","py":"kuàizi","vi":"Đũa","exVi":"Bạn biết dùng đũa chưa?","exZh":"你会用筷子了吗？","exPy":"Nǐhuì yòng kuàizi le ma?","hv":"khoái tử"},{"hz":"蓝","py":"lán","vi":"Màu xanh lam","exVi":"Bầu trời hôm nay xanh ngắt.","exZh":"今天的天空很蓝。","exPy":"Jīntiān de tiānkōng hěn lán.","hv":"lam"},{"hz":"礼物","py":"lǐwù","vi":"Quà tặng","exVi":"Đây là quà sinh nhật tôi tặng bạn.","exZh":"这是我送给你的生日礼物。","exPy":"Zhè shì wǒ sònggěi nǐde shēngrì lǐwù.","hv":"lễ vật"},{"hz":"脸","py":"liǎn","vi":"Khuôn mặt","exVi":"Sáng dậy nhớ rửa mặt sạch sẽ.","exZh":"早上起床记得洗脸。","exPy":"Zǎoshang qǐ chuáng jìde xǐ liǎn.","hv":"kiểm"},{"hz":"练习","py":"liànxí","vi":"Luyện tập","exVi":"Học ngoại ngữ cần luyện tập nhiều.","exZh":"学外语需要多练习。","exPy":"Xué wàiyǔ xūyào duō liànxí.","hv":"luyện tập"},{"hz":"邻居","py":"línjū","vi":"Hàng xóm","exVi":"Hàng xóm của chúng tôi rất thân thiện.","exZh":"我们的邻居非常友好。","exPy":"Wǒmen de línjū fēicháng yǒuhǎo.","hv":"lân cư"},{"hz":"留学","py":"liúxué","vi":"Du học","exVi":"Cô ấy dự định sang năm đi du học.","exZh":"她打算明年去留学。","exPy":"Tā dǎsuàn míngnián qù liúxué.","hv":"lưu học"},{"hz":"马","py":"mǎ","vi":"Con ngựa","exVi":"Trên thảo nguyên có rất nhiều ngựa.","exZh":"草原上有很多马。","exPy":"Cǎoyuán shàngyǒu hěnduō mǎ.","hv":"mã"},{"hz":"帽子","py":"màozi","vi":"Cái mũ","exVi":"Chiếc mũ này đội rất vừa.","exZh":"这顶帽子戴着很合适。","exPy":"Zhè dǐng màozi dàizhe hěn héshì.","hv":"mạo tử"},{"hz":"米","py":"mǐ","vi":"Mét / Gạo","exVi":"Anh ấy cao một mét tám.","exZh":"他身高一米八。","exPy":"Tā shēngāo yī mǐ bā.","hv":"mễ"},{"hz":"奶奶","py":"nǎinai","vi":"Bà nội","exVi":"Bà nội năm nay bảy mươi tuổi rồi.","exZh":"奶奶今年七十岁了。","exPy":"Nǎinai jīnnián qīshí suì le.","hv":"nãi nãi"},{"hz":"南","py":"nán","vi":"Phía Nam","exVi":"Miền Nam thời tiết rất ấm áp.","exZh":"南方天气很暖和。","exPy":"Nánfāng tiānqì hěn nuǎnhé.","hv":"nam"},{"hz":"难过","py":"nánguò","vi":"Buồn bã","exVi":"Nghe tin đó tôi rất buồn.","exZh":"听到那个消息我很难过。","exPy":"Tīngdào nàgè xiāoxi wǒ hěn nánguò.","hv":"nan quá"},{"hz":"年轻","py":"niánqīng","vi":"Trẻ trung","exVi":"Cô giáo trông rất trẻ.","exZh":"老师看起来很年轻。","exPy":"Lǎoshī kànqǐlái hěn niánqīng.","hv":"niên khinh"},{"hz":"鸟","py":"niǎo","vi":"Con chim","exVi":"Trên cây có mấy chú chim nhỏ đang hót.","exZh":"树上有几只小鸟在唱歌。","exPy":"Shù shàngyǒu jǐ zhǐ xiǎo niǎo zài chàng gē.","hv":"điểu"},{"hz":"盘子","py":"pánzi","vi":"Cái đĩa","exVi":"Trên đĩa có mấy quả táo.","exZh":"盘子里有几个苹果。","exPy":"Pánzi lǐ yǒu jǐgè píngguǒ.","hv":"bàn tử"},{"hz":"啤酒","py":"píjiǔ","vi":"Bia","exVi":"Bố tôi thỉnh thoảng uống một cốc bia.","exZh":"爸爸偶尔喝一杯啤酒。","exPy":"Bàba ǒuěr hē yībēi píjiǔ.","hv":"ti tửu"},{"hz":"葡萄","py":"pútao","vi":"Quả nho","exVi":"Nho hôm nay ngọt quá.","exZh":"今天的葡萄真甜。","exPy":"Jīntiān de pútao zhēn tián.","hv":"bồ đào"},{"hz":"普通话","py":"pǔtōnghuà","vi":"Tiếng phổ thông","exVi":"Tiếng phổ thông của bạn chuẩn quá!","exZh":"你的普通话说得真标准！","exPy":"Nǐde pǔtōng huàshuō de zhēn biāozhǔn!","hv":"phổ thông thoại"},{"hz":"其他","py":"qítā","vi":"Khác, những cái khác","exVi":"Bạn còn câu hỏi nào khác không?","exZh":"你还有其他问题吗？","exPy":"Nǐ hái yǒu qítā wèntí ma?","hv":"kỳ tha"},{"hz":"奇怪","py":"qíguài","vi":"Kỳ lạ","exVi":"Hôm nay anh ấy sao lại kỳ lạ thế nhỉ?","exZh":"今天他怎么这么奇怪？","exPy":"Jīntiān tā zěnme zhème qíguài?","hv":"kỳ quái"},{"hz":"铅笔","py":"qiānbǐ","vi":"Bút chì","exVi":"Cho tôi mượn cây bút chì nhé.","exZh":"借我用一下铅笔吧。","exPy":"Jiè wǒ yòng yíxià qiānbǐ ba.","hv":"duyên bút"},{"hz":"秋","py":"qiū","vi":"Mùa thu","exVi":"Mùa thu là mùa đẹp nhất trong năm.","exZh":"秋天是一年中最美的季节。","exPy":"Qiūtiān shì yīniánzhōng zuìměi de jìjié.","hv":"thu"},{"hz":"然后","py":"ránhòu","vi":"Sau đó","exVi":"Ăn cơm xong rồi sau đó đi dạo.","exZh":"吃完饭，然后再去散步。","exPy":"Chīwán fàn, ránhòu zàiqù sànbù.","hv":"nhiên hậu"},{"hz":"认为","py":"rènwéi","vi":"Cho rằng","exVi":"Tôi cho rằng ý kiến này rất hay.","exZh":"我认为这个主意很好。","exPy":"Wǒ rènwéi zhègè zhǔyì hěnhǎo.","hv":"nhận vị"},{"hz":"认真","py":"rènzhēn","vi":"Chăm chỉ, nghiêm túc","exVi":"Cô ấy làm việc rất nghiêm túc.","exZh":"她工作非常认真。","exPy":"Tā gōngzuò fēicháng rènzhēn.","hv":"nhận chân"},{"hz":"如果","py":"rúguǒ","vi":"Nếu như","exVi":"Nếu ngày mai trời nắng chúng ta đi chơi.","exZh":"如果明天晴天，我们就去玩。","exPy":"Rúguǒ míngtiān qíngtiān, wǒmen jiùqù wán.","hv":"như quả"},{"hz":"上网","py":"shàngwǎng","vi":"Lên mạng","exVi":"Buổi tối tôi hay lên mạng đọc tin tức.","exZh":"晚上我常上网看新闻。","exPy":"Wǎnshang wǒ cháng shàngwǎng kàn xīnwén.","hv":"thượng võng"},{"hz":"生气","py":"shēngqì","vi":"Tức giận","exVi":"Đừng giận nữa, tôi sai rồi.","exZh":"别生气了，我错了。","exPy":"Bié shēngqì le, wǒ cuò le.","hv":"sinh khí"},{"hz":"声音","py":"shēngyīn","vi":"Âm thanh, giọng nói","exVi":"Giọng hát của cô ấy rất hay.","exZh":"她的声音很好听。","exPy":"Tāde shēngyīn hěnhǎo tīng.","hv":"thanh âm"},{"hz":"试","py":"shì","vi":"Thử","exVi":"Bộ này đẹp đấy, bạn mặc thử xem.","exZh":"这件不错，你试穿一下。","exPy":"Zhè jiàn bùcuò, nǐ shì chuān yíxià.","hv":"thí"},{"hz":"世界","py":"shìjiè","vi":"Thế giới","exVi":"Tôi muốn đi du lịch vòng quanh thế giới.","exZh":"我想去环游世界。","exPy":"Wǒxiǎngqù huányóushìjiè.","hv":"thế giới"},{"hz":"叔叔","py":"shūshu","vi":"Chú","exVi":"Chú ơi, xin hỏi đường đến nhà ga đi thế nào?","exZh":"叔叔，请问去火车站怎么走？","exPy":"Shūshu, qǐngwèn qù huǒchē zhàn zěnme zǒu?","hv":"thúc thúc"},{"hz":"刷牙","py":"shuāyá","vi":"Đánh răng","exVi":"Trước khi đi ngủ nhớ đánh răng.","exZh":"睡觉前记得刷牙。","exPy":"Shuìjiào qián jìde shuāyá.","hv":"xoát nha"},{"hz":"双","py":"shuāng","vi":"Đôi, cặp","exVi":"Đôi giày này rất nhẹ.","exZh":"这双鞋很轻。","exPy":"Zhè shuāng xié hěn qīng.","hv":"song"},{"hz":"水平","py":"shuǐpíng","vi":"Trình độ","exVi":"Trình độ tiếng Hán của bạn tiến bộ nhanh quá!","exZh":"你的汉语水平提高得真快！","exPy":"Nǐde Hànyǔ shuǐpíng tígāo de zhēn kuài!","hv":"thủy bình"},{"hz":"司机","py":"sījī","vi":"Tài xế","exVi":"Bác tài xế lái xe rất an toàn.","exZh":"司机师傅开车很安全。","exPy":"Sījī shīfu kāichē hěn ānquán.","hv":"tư cơ"},{"hz":"太阳","py":"tàiyáng","vi":"Mặt trời","exVi":"Hôm nay nắng ấm đẹp quá.","exZh":"今天太阳真好。","exPy":"Jīntiān tàiyáng zhēnhǎo.","hv":"thái dương"},{"hz":"提高","py":"tígāo","vi":"Nâng cao","exVi":"Luyện nghe nhiều giúp nâng cao trình độ.","exZh":"多听能提高听力水平。","exPy":"Duō tīng néng tígāo tīnglì shuǐpíng.","hv":"đề cao"},{"hz":"同意","py":"tóngyì","vi":"Đồng ý","exVi":"Tôi hoàn toàn đồng ý với bạn.","exZh":"我完全同意你的看法。","exPy":"Wǒ wánquán tóngyì nǐde kànfǎ.","hv":"đồng ý"},{"hz":"头发","py":"tóufa","vi":"Tóc","exVi":"Tóc của cô ấy dài và đen.","exZh":"她的头发又长又黑。","exPy":"Tāde tóufa yòu cháng yòu hēi.","hv":"đầu phát"},{"hz":"图书馆","py":"túshūguǎn","vi":"Thư viện","exVi":"Tôi đang đọc sách ở thư viện.","exZh":"我在图书馆看书。","exPy":"Wǒzài túshū guǎn kànshū.","hv":"đồ thư quán"},{"hz":"完成","py":"wánchéng","vi":"Hoàn thành","exVi":"Tôi đã hoàn thành nhiệm vụ rồi.","exZh":"我已经完成任务了。","exPy":"Wǒ yǐjīng wánchéng rènwù le.","hv":"hoàn thành"},{"hz":"碗","py":"wǎn","vi":"Cái bát","exVi":"Cho tôi một bát cơm nhé.","exZh":"请给我一碗米饭。","exPy":"Qǐng gěi wǒ yīwǎn mǐfàn.","hv":"oản"},{"hz":"万","py":"wàn","vi":"Vạn (10.000)","exVi":"Chiếc xe này mười vạn tệ.","exZh":"这辆车十万块钱。","exPy":"Zhè liàng chē shíwànkuài qián.","hv":"vạn"},{"hz":"忘记","py":"wàngjì","vi":"Quên","exVi":"Tôi quên mang điện thoại rồi.","exZh":"我忘记带手机了。","exPy":"Wǒ wàngjì dài shǒujī le.","hv":"vong ký"},{"hz":"为了","py":"wèile","vi":"Để, vì","exVi":"Để học tốt tiếng Hán, tôi luyện nói mỗi ngày.","exZh":"为了学好汉语，我每天练习口语。","exPy":"Wèile xuéhǎo Hànyǔ, wǒ měitiān liànxí kǒuyǔ.","hv":"vị liễu"},{"hz":"位","py":"wèi","vi":"Vị (lượng từ lịch sự cho người)","exVi":"Vị này là giáo sư Trương.","exZh":"这位是张教授。","exPy":"Zhèwèi shì zhāng jiāoshòu.","hv":"vị"},{"hz":"文化","py":"wénhuà","vi":"Văn hóa","exVi":"Tôi rất hứng thú với văn hóa phương Đông.","exZh":"我对东方文化很感兴趣。","exPy":"Wǒ duì dōngfāng wénhuà hěn gǎn xìngqù.","hv":"văn hóa"},{"hz":"西","py":"xī","vi":"Phía Tây","exVi":"Mặt trời lặn ở phía Tây.","exZh":"太阳从西边落下去。","exPy":"Tàiyáng cóng xībian luòxià qù.","hv":"tây"},{"hz":"习惯","py":"xíguàn","vi":"Thói quen, quen","exVi":"Tôi đã quen với cuộc sống ở đây rồi.","exZh":"我已经习惯这里的生活了。","exPy":"Wǒ yǐjīng xíguàn zhèlǐ de shēnghuó le.","hv":"tập quán"},{"hz":"洗澡","py":"xǐzǎo","vi":"Tắm","exVi":"Đi làm về tôi tắm rửa rồi ăn cơm.","exZh":"下班回家我先洗个澡再吃饭。","exPy":"Xiàbān huí jiā wǒxiān xǐ gè zǎo zài chīfàn.","hv":"tẩy tảo"},{"hz":"夏","py":"xià","vi":"Mùa hè","exVi":"Mùa hè tôi thích đi biển bơi lội.","exZh":"夏天我喜欢去海边游泳。","exPy":"Xiàtiān wǒ xǐhuan qù hǎibiān yóu yǒng.","hv":"hạ"},{"hz":"香蕉","py":"xiāngjiāo","vi":"Quả chuối","exVi":"Chuối rất tốt cho sức khỏe.","exZh":"吃香蕉对身体很好。","exPy":"Chī xiāngjiāo duì shēntǐ hěnhǎo.","hv":"hương tiêu"},{"hz":"相信","py":"xiāngxìn","vi":"Tin tưởng","exVi":"Tôi tin bạn nhất định làm được.","exZh":"我相信你一定能做到。","exPy":"Wǒ xiāngxìn nǐ yīdìngnéng zuòdào.","hv":"tương tín"},{"hz":"向","py":"xiàng","vi":"Hướng về","exVi":"Đi thẳng về phía trước rồi rẽ trái.","exZh":"向前走再向左转。","exPy":"Xiàngqiánzǒu zài xiàngzuǒ zhuǎn.","hv":"hướng"},{"hz":"像","py":"xiàng","vi":"Giống như","exVi":"Cô ấy trông rất giống mẹ.","exZh":"她长得真像她妈妈。","exPy":"Tā chángde zhēnxiàng tā māma.","hv":"tượng"},{"hz":"校长","py":"xiàozhǎng","vi":"Hiệu trưởng","exVi":"Hiệu trưởng đang phát biểu.","exZh":"校长正在讲话。","exPy":"Xiàozhǎng zhèngzài jiǎnghuà.","hv":"hiệu trưởng"},{"hz":"鞋","py":"xié","vi":"Giày","exVi":"Đôi giày thể thao này đẹp quá.","exZh":"这双运动鞋真好看。","exPy":"Zhè shuāng yùndòng xié zhēnhǎo kàn.","hv":"hài"},{"hz":"新闻","py":"xīnwén","vi":"Tin tức","exVi":"Sáng nào bố tôi cũng xem tin tức.","exZh":"爸爸每天早上都看新闻。","exPy":"Bàba měitiān zǎoshang dōu kàn xīnwén.","hv":"tân văn"},{"hz":"信","py":"xìn","vi":"Thư / Tin","exVi":"Tôi nhận được thư của bạn rồi.","exZh":"我收到你的信了。","exPy":"Wǒ shōudào nǐde xìn le.","hv":"tín"},{"hz":"行李箱","py":"xínglixiāng","vi":"Vali","exVi":"Vali của tôi nặng quá.","exZh":"我的行李箱太重了。","exPy":"Wǒde xínglixiāng tàizhòng le.","hv":"hàng lý tương"},{"hz":"兴趣","py":"xìngqù","vi":"Hứng thú, sở thích","exVi":"Tôi có hứng thú lớn với âm nhạc.","exZh":"我对音乐很感兴趣。","exPy":"Wǒ duì yīnyuè hěn gǎn xìngqù.","hv":"hứng thú"},{"hz":"需要","py":"xūyào","vi":"Cần","exVi":"Bạn có cần tôi giúp gì không?","exZh":"你需要我帮忙吗？","exPy":"Nǐ xūyào wǒ bāng máng ma?","hv":"nhu yếu"},{"hz":"选择","py":"xuǎnzé","vi":"Lựa chọn","exVi":"Đây là lựa chọn đúng đắn nhất.","exZh":"这是最正确的选择。","exPy":"Zhè shì zuì zhèngquè de xuǎnzé.","hv":"tuyển trạch"},{"hz":"要求","py":"yāoqiú","vi":"Yêu cầu","exVi":"Thầy giáo yêu cầu chúng tôi đọc to.","exZh":"老师要求我们大声读。","exPy":"Lǎoshī yāoqiú wǒmen dàshēng dú.","hv":"yếu cầu"},{"hz":"爷爷","py":"yéye","vi":"Ông nội","exVi":"Ông nội thích uống trà vào buổi sáng.","exZh":"爷爷喜欢早上喝茶。","exPy":"Yéye xǐhuan zǎoshang hēchá.","hv":"gia gia"},{"hz":"一共","py":"yígòng","vi":"Tổng cộng","exVi":"Tất cả hết bao nhiêu tiền?","exZh":"一共多少钱？","exPy":"Yígòng duōshǎoqián?","hv":"nhất cộng"},{"hz":"以后","py":"yǐhòu","vi":"Sau này, sau khi","exVi":"Sau khi tan làm chúng ta đi ăn nhé.","exZh":"下班以后我们去吃饭吧。","exPy":"Xiàbān yǐhòu wǒmen qù chīfàn ba.","hv":"dĩ hậu"},{"hz":"以为","py":"yǐwéi","vi":"Tưởng rằng","exVi":"Tôi cứ tưởng bạn về nhà rồi.","exZh":"我以为你回家了。","exPy":"Wǒ yǐwéi nǐ huí jiā le.","hv":"dĩ vị"},{"hz":"一般","py":"yìbān","vi":"Bình thường, thông thường","exVi":"Buổi tối tôi thường đi ngủ lúc mười giờ.","exZh":"晚上我一般十点睡觉。","exPy":"Wǎnshang wǒ yìbān shí diǎn shuìjiào.","hv":"nhất ban"},{"hz":"一边","py":"yìbiān","vi":"Vừa... (làm 2 việc cùng lúc)","exVi":"Anh ấy vừa nghe nhạc vừa làm bài.","exZh":"他一边听音乐一边写作业。","exPy":"Tā yìbiān tīng yīnyuè yìbiān xiězuò yè.","hv":"nhất biên"},{"hz":"应该","py":"yīnggāi","vi":"Nên","exVi":"Bạn nên nghỉ ngơi nhiều hơn.","exZh":"你应该多休息。","exPy":"Nǐ yīnggāi duō xiūxi.","hv":"ứng cai"},{"hz":"有名","py":"yǒumíng","vi":"Nổi tiếng","exVi":"Món vịt quay Bắc Kinh rất nổi tiếng.","exZh":"北京烤鸭非常有名。","exPy":"Běijīng kǎoyā fēicháng yǒumíng.","hv":"hữu danh"}];
+
+const Q=[{"q":"Từ \"敢\" (gǎn) có nghĩa là gì?","opts":["vùng lân cận","Dám","Phía Tây","Tưởng rằng"],"ans":1,"exp":"敢 (gǎn) nghĩa là \"Dám\". Ví dụ: 你敢说汉语吗？"},{"q":"Chữ Hán nào mang nghĩa \"Khác, những cái khác\"?","opts":["其他","超市","啤酒","双"],"ans":0,"exp":"\"Khác, những cái khác\" là 其他 (qítā). Ví dụ: 你还有其他问题吗？"},{"q":"Phiên âm chuẩn của từ \"啤酒\" là gì?","opts":["wèile","dǎsuàn","píjiǔ","de"],"ans":2,"exp":"啤酒 đọc là \"píjiǔ\" (Bia)."},{"q":"Từ \"分\" (fēn) có nghĩa là gì?","opts":["Phút, điểm, chia","rõ ràng, dễ hiểu","Kế hoạch; dự định","Phía Tây"],"ans":0,"exp":"分 (fēn) nghĩa là \"Phút, điểm, chia\". Ví dụ: 这次考试我得了九十分。"},{"q":"Chữ Hán nào mang nghĩa \"Đèn\"?","opts":["练习","认为","公园","灯"],"ans":3,"exp":"\"Đèn\" là 灯 (dēng). Ví dụ: 天黑了，开灯吧。"},{"q":"Phiên âm chuẩn của từ \"鸟\" là gì?","opts":["jié hūn","niǎo","zhòngyào","màozi"],"ans":1,"exp":"鸟 đọc là \"niǎo\" (Con chim)."},{"q":"Từ \"短\" (duǎn) có nghĩa là gì?","opts":["Kết thúc","Ngắn","(cái) cuối cùng","Điều hòa"],"ans":1,"exp":"短 (duǎn) nghĩa là \"Ngắn\". Ví dụ: 这件衣服有点儿短。"},{"q":"Chữ Hán nào mang nghĩa \"Ngoài ra, trừ\"?","opts":["除了","熊猫","体育","声音"],"ans":0,"exp":"\"Ngoài ra, trừ\" là 除了 (chúle). Ví dụ: 除了汉语，我还学英语。"},{"q":"Phiên âm chuẩn của từ \"船\" là gì?","opts":["rèqíng","lǐwù","chuán","jiéshù"],"ans":2,"exp":"船 đọc là \"chuán\" (Thuyền, tàu thủy)."},{"q":"Từ \"比较\" (bǐjiào) có nghĩa là gì?","opts":["tương đối, khá","môi trường","Khát","Thư / Tin"],"ans":0,"exp":"比较 (bǐjiào) nghĩa là \"tương đối, khá\". Ví dụ: 今天天气比较冷。"},{"q":"Chữ Hán nào mang nghĩa \"Âm thanh, giọng nói\"?","opts":["声音","爬山","新闻","水平"],"ans":0,"exp":"\"Âm thanh, giọng nói\" là 声音 (shēngyīn). Ví dụ: 她的声音很好听。"},{"q":"Phiên âm chuẩn của từ \"关心\" là gì?","opts":["zhòngyào","shuāyá","páshān","guānxīn"],"ans":3,"exp":"关心 đọc là \"guānxīn\" (Quan tâm)."},{"q":"Từ \"努力\" (nǔlì) có nghĩa là gì?","opts":["Hăng hái, tích cực","Mùa hè","Chiếc","ngủ được"],"ans":0,"exp":"努力 (nǔlì) nghĩa là \"Hăng hái, tích cực\". Ví dụ: 他工作很努力。"},{"q":"Chữ Hán nào mang nghĩa \"vô cùng, rất\"?","opts":["特别","决定","秋","一直"],"ans":0,"exp":"\"vô cùng, rất\" là 特别 (tèbié). Ví dụ: 这个菜特别好吃。"},{"q":"Phiên âm chuẩn của từ \"难过\" là gì?","opts":["huānyíng","nánguò","jiérì","zuìhòu"],"ans":1,"exp":"难过 đọc là \"nánguò\" (Buồn bã)."},{"q":"Từ \"东\" (dōng) có nghĩa là gì?","opts":["đổi, thay thế","Quả nho","đồng nghiệp","Phía Đông"],"ans":3,"exp":"东 (dōng) nghĩa là \"Phía Đông\". Ví dụ: 太阳从东边升起。"},{"q":"Chữ Hán nào mang nghĩa \"Lớp\"?","opts":["帮忙","司机","短","年级"],"ans":3,"exp":"\"Lớp\" là 年级 (niánjí). Ví dụ: 我是三年级的学生。"},{"q":"Phiên âm chuẩn của từ \"必须\" là gì?","opts":["bàngōngshì","huánjìng","lǜ","bìxū"],"ans":3,"exp":"必须 đọc là \"bìxū\" (Phải, cần phải)."},{"q":"Từ \"认为\" (rènwéi) có nghĩa là gì?","opts":["Mặt trời","Sau đó","Cho rằng","Chỉ"],"ans":2,"exp":"认为 (rènwéi) nghĩa là \"Cho rằng\". Ví dụ: 我认为这个主意很好。"},{"q":"Chữ Hán nào mang nghĩa \"Bánh kem\"?","opts":["带","角","睡着","蛋糕"],"ans":3,"exp":"\"Bánh kem\" là 蛋糕 (dàngāo). Ví dụ: 这是你的生日蛋糕。"},{"q":"Phiên âm chuẩn của từ \"记得\" là gì?","opts":["jìde","kùzi","yìzhí","huài"],"ans":0,"exp":"记得 đọc là \"jìde\" (Nhớ)."},{"q":"Từ \"为了\" (wèile) có nghĩa là gì?","opts":["Giải quyết","Để, vì","Khác, những cái khác","đón"],"ans":1,"exp":"为了 (wèile) nghĩa là \"Để, vì\". Ví dụ: 为了学好汉语，我每天练习口语。"},{"q":"Chữ Hán nào mang nghĩa \"Email, thư điện tử\"?","opts":["留学","电子邮件","害怕","个子"],"ans":1,"exp":"\"Email, thư điện tử\" là 电子邮件 (diànzǐ yóujiàn). Ví dụ: 我给你发了电子邮件。"},{"q":"Phiên âm chuẩn của từ \"一会儿\" là gì?","opts":["yíhuìr","dìtiě","bàn","nán"],"ans":0,"exp":"一会儿 đọc là \"yíhuìr\" (chốc lát, một lát)."},{"q":"Từ \"太阳\" (tàiyáng) có nghĩa là gì?","opts":["Mặt trời","Chú","tầng","yên tĩnh"],"ans":0,"exp":"太阳 (tàiyáng) nghĩa là \"Mặt trời\". Ví dụ: 今天太阳真好。"},{"q":"Chữ Hán nào mang nghĩa \"mắt kính\"?","opts":["眼镜","感兴趣","盘子","选择"],"ans":0,"exp":"\"mắt kính\" là 眼镜 (yǎnjìng). Ví dụ: 我买了一副新眼镜。"},{"q":"Phiên âm chuẩn của từ \"只\" là gì?","opts":["qíguài","zhǐ","huídá","nán"],"ans":1,"exp":"只 đọc là \"zhǐ\" (Chỉ)."},{"q":"Từ \"关\" (guān) có nghĩa là gì?","opts":["Tủ lạnh","Đóng, tắt","Đứng","Câu"],"ans":1,"exp":"关 (guān) nghĩa là \"Đóng, tắt\". Ví dụ: 出去的时候记得关灯。"},{"q":"Chữ Hán nào mang nghĩa \"Cái đĩa\"?","opts":["提高","突然","可爱","盘子"],"ans":3,"exp":"\"Cái đĩa\" là 盘子 (pánzi). Ví dụ: 盘子里有几个苹果。"},{"q":"Phiên âm chuẩn của từ \"衬衫\" là gì?","opts":["yāoqiú","xìngqù","chènshān","gùshi"],"ans":2,"exp":"衬衫 đọc là \"chènshān\" (Áo sơ mi)."},{"q":"Từ \"以前\" (yǐqián) có nghĩa là gì?","opts":["Khách","Kỳ lạ","hài lòng, vừa ý","trước đây, trước kia"],"ans":3,"exp":"以前 (yǐqián) nghĩa là \"trước đây, trước kia\". Ví dụ: 我以前没见过他。"},{"q":"Chữ Hán nào mang nghĩa \"Biểu thị, bày tỏ\"?","opts":["表示","决定","楼","年级"],"ans":0,"exp":"\"Biểu thị, bày tỏ\" là 表示 (biǎoshì). Ví dụ: 我表示感谢。"},{"q":"Phiên âm chuẩn của từ \"生气\" là gì?","opts":["liànxí","shēngqì","yínháng","kě'ài"],"ans":1,"exp":"生气 đọc là \"shēngqì\" (Tức giận)."},{"q":"Từ \"根据\" (gēnjù) có nghĩa là gì?","opts":["Sau này","Dựa theo, căn cứ vào","Đồng","Thói quen, quen"],"ans":1,"exp":"根据 (gēnjù) nghĩa là \"Dựa theo, căn cứ vào\". Ví dụ: 根据计划，我们明天出发。"},{"q":"Chữ Hán nào mang nghĩa \"Quần\"?","opts":["裤子","花园","国家","一样"],"ans":0,"exp":"\"Quần\" là 裤子 (kùzi). Ví dụ: 我买了一条裤子。"},{"q":"Phiên âm chuẩn của từ \"表演\" là gì?","opts":["jīngcháng","bàn","kuàizi","biǎoyǎn"],"ans":3,"exp":"表演 đọc là \"biǎoyǎn\" (Biểu diễn)."},{"q":"Từ \"同意\" (tóngyì) có nghĩa là gì?","opts":["Đồng ý","Đi qua, trải qua","Tòa nhà, lầu","Hứng thú, sở thích"],"ans":0,"exp":"同意 (tóngyì) nghĩa là \"Đồng ý\". Ví dụ: 我完全同意你的看法。"},{"q":"Chữ Hán nào mang nghĩa \"đổi, thay thế\"?","opts":["检查","换","旧","马"],"ans":1,"exp":"\"đổi, thay thế\" là 换 (huàn). Ví dụ: 我想去银行换钱。"},{"q":"Phiên âm chuẩn của từ \"舒服\" là gì?","opts":["shūfu","bàngōngshì","nǔlì","kělè"],"ans":0,"exp":"舒服 đọc là \"shūfu\" (Dễ chịu)."},{"q":"Từ \"新鲜\" (xīnxiān) có nghĩa là gì?","opts":["(cái) cuối cùng","Tươi","Đất nước, quốc gia","Hoặc"],"ans":1,"exp":"新鲜 (xīnxiān) nghĩa là \"Tươi\". Ví dụ: 这些水果很新鲜。"},{"q":"Chữ Hán nào mang nghĩa \"Luyện tập\"?","opts":["蛋糕","久","练习","聊天"],"ans":2,"exp":"\"Luyện tập\" là 练习 (liànxí). Ví dụ: 学外语需要多练习。"},{"q":"Phiên âm chuẩn của từ \"多么\" là gì?","opts":["duōme","gùshi","tàiyáng","xiǎoxīn"],"ans":0,"exp":"多么 đọc là \"duōme\" (Biết bao, thật là)."},{"q":"Từ \"城市\" (chéngshì) có nghĩa là gì?","opts":["rời khỏi, tách khỏi","Khách","Thành phố","Trẻ trung"],"ans":2,"exp":"城市 (chéngshì) nghĩa là \"Thành phố\". Ví dụ: 河内是一个美丽的城市。"},{"q":"Chữ Hán nào mang nghĩa \"Quan hệ\"?","opts":["越","关系","容易","锻炼"],"ans":1,"exp":"\"Quan hệ\" là 关系 (guānxi). Ví dụ: 他们俩的关系很好。"},{"q":"Phiên âm chuẩn của từ \"容易\" là gì?","opts":["niánqīng","róngyì","shàngwǎng","jīnglǐ"],"ans":1,"exp":"容易 đọc là \"róngyì\" (Dễ, dễ dàng)."},{"q":"Từ \"低\" (dī) có nghĩa là gì?","opts":["Phát hiện","mười lăm phút","có hứng thú, thích","Thấp"],"ans":3,"exp":"低 (dī) nghĩa là \"Thấp\". Ví dụ: 今天气温很低。"},{"q":"Chữ Hán nào mang nghĩa \"Mùa hè\"?","opts":["段","数学","夏天","才"],"ans":2,"exp":"\"Mùa hè\" là 夏天 (xiàtiān). Ví dụ: 夏天天气很热。"},{"q":"Phiên âm chuẩn của từ \"认真\" là gì?","opts":["rènwéi","niánjí","rènzhēn","lóu"],"ans":2,"exp":"认真 đọc là \"rènzhēn\" (Chăm chỉ, nghiêm túc)."},{"q":"Từ \"包\" (bāo) có nghĩa là gì?","opts":["Túi, gói","Bánh mì","Cùng, với","Trả lại"],"ans":0,"exp":"包 (bāo) nghĩa là \"Túi, gói\". Ví dụ: 你的包里有什么？"},{"q":"Chữ Hán nào mang nghĩa \"Động vật\"?","opts":["动物","瘦","电梯","香蕉"],"ans":0,"exp":"\"Động vật\" là 动物 (dòngwù). Ví dụ: 妹妹很喜欢小动物。"},{"q":"Phiên âm chuẩn của từ \"叔叔\" là gì?","opts":["shūshu","qīngchu","xiàozhǎng","yǐqián"],"ans":0,"exp":"叔叔 đọc là \"shūshu\" (Chú)."},{"q":"Từ \"地方\" (dìfang) có nghĩa là gì?","opts":["chỗ, nơi","Tài xế","Mang theo","Cái mũ"],"ans":0,"exp":"地方 (dìfang) nghĩa là \"chỗ, nơi\". Ví dụ: 这是什么地方？"},{"q":"Chữ Hán nào mang nghĩa \"Chiếc\"?","opts":["辆","几乎","黑板","安静"],"ans":0,"exp":"\"Chiếc\" là 辆 (liàng). Ví dụ: 这辆车很漂亮。"},{"q":"Phiên âm chuẩn của từ \"南\" là gì?","opts":["hēibǎn","tóngshì","zhōumò","nán"],"ans":3,"exp":"南 đọc là \"nán\" (Phía Nam)."},{"q":"Từ \"附近\" (fùjìn) có nghĩa là gì?","opts":["thấp","Bánh mì","vóc dáng, thân hình","vùng lân cận"],"ans":3,"exp":"附近 (fùjìn) nghĩa là \"vùng lân cận\". Ví dụ: 我家附近有一个超市。"},{"q":"Chữ Hán nào mang nghĩa \"Chăm sóc\"?","opts":["聊天","了解","秘书","照顾"],"ans":3,"exp":"\"Chăm sóc\" là 照顾 (zhàogù). Ví dụ: 请照顾好自己。"},{"q":"Phiên âm chuẩn của từ \"重要\" là gì?","opts":["zhòngyào","shù","yīnyuè","píjiǔ"],"ans":0,"exp":"重要 đọc là \"zhòngyào\" (quan trọng)."},{"q":"Từ \"睡着\" (shuì zháo) có nghĩa là gì?","opts":["Góc, hào (tiền)","lớp","Bình thường, thông thường","ngủ được"],"ans":3,"exp":"睡着 (shuì zháo) nghĩa là \"ngủ được\". Ví dụ: 昨晚我很快就睡着了。"},{"q":"Chữ Hán nào mang nghĩa \"Càng\"?","opts":["越","西","角","明白"],"ans":0,"exp":"\"Càng\" là 越 (yuè). Ví dụ: 他越来越高。"},{"q":"Phiên âm chuẩn của từ \"北方\" là gì?","opts":["běifāng","dāngrán","píjiǔ","dōng"],"ans":0,"exp":"北方 đọc là \"běifāng\" (Phía bắc, miền bắc)."},{"q":"Từ \"帮忙\" (bāng máng) có nghĩa là gì?","opts":["giúp, giúp đỡ","Ngắn","yên tâm","Thông minh"],"ans":0,"exp":"帮忙 (bāng máng) nghĩa là \"giúp, giúp đỡ\". Ví dụ: 你能帮我一个忙吗？"},{"q":"Chữ Hán nào mang nghĩa \"Con ngựa\"?","opts":["发现","马","关心","角"],"ans":1,"exp":"\"Con ngựa\" là 马 (mǎ). Ví dụ: 草原上有很多马。"},{"q":"Phiên âm chuẩn của từ \"秘书\" là gì?","opts":["yuè","fàng","yéye","mìshū"],"ans":3,"exp":"秘书 đọc là \"mìshū\" (Thư ký)."},{"q":"Từ \"故事\" (gùshi) có nghĩa là gì?","opts":["tầng","Bảng đen","Câu chuyện","liền, ngay lập tức"],"ans":2,"exp":"故事 (gùshi) nghĩa là \"Câu chuyện\". Ví dụ: 这个故事很有意思。"},{"q":"Chữ Hán nào mang nghĩa \"Bà nội\"?","opts":["其他","奶奶","层","比较"],"ans":1,"exp":"\"Bà nội\" là 奶奶 (nǎinai). Ví dụ: 奶奶今年七十岁了。"},{"q":"Phiên âm chuẩn của từ \"接\" là gì?","opts":["yǒumíng","jiē","rúguǒ","yuán"],"ans":1,"exp":"接 đọc là \"jiē\" (đón)."},{"q":"Từ \"主要\" (zhǔyào) có nghĩa là gì?","opts":["Nhiệt tình","chủ yếu","Nên","Đánh răng"],"ans":1,"exp":"主要 (zhǔyào) nghĩa là \"chủ yếu\". Ví dụ: 这个问题主要是因为..."},{"q":"Chữ Hán nào mang nghĩa \"Bản đồ\"?","opts":["用","地图","锻炼","满意"],"ans":1,"exp":"\"Bản đồ\" là 地图 (dìtú). Ví dụ: 我有一张地图。"},{"q":"Phiên âm chuẩn của từ \"啊\" là gì?","opts":["a","hēibǎn","jīngcháng","gǎnmào"],"ans":0,"exp":"啊 đọc là \"a\" (Trợ từ)."},{"q":"Từ \"面包\" (miànbāo) có nghĩa là gì?","opts":["Bánh mì","Về (vấn đề gì)","vô cùng, rất","Bảng đen"],"ans":0,"exp":"面包 (miànbāo) nghĩa là \"Bánh mì\". Ví dụ: 我吃面包。"},{"q":"Chữ Hán nào mang nghĩa \"Tai\"?","opts":["口","耳朵","分","秋"],"ans":1,"exp":"\"Tai\" là 耳朵 (ěrduo). Ví dụ: 兔子的耳朵很长。"},{"q":"Phiên âm chuẩn của từ \"脸\" là gì?","opts":["guǒzhī","dìfang","yígòng","liǎn"],"ans":3,"exp":"脸 đọc là \"liǎn\" (Khuôn mặt)."},{"q":"Từ \"站\" (zhàn) có nghĩa là gì?","opts":["Chú","Đứng","đón","Tin tức"],"ans":1,"exp":"站 (zhàn) nghĩa là \"Đứng\". Ví dụ: 请站起来。"},{"q":"Chữ Hán nào mang nghĩa \"giải thích, nói\"?","opts":["奇怪","礼物","发烧","讲"],"ans":3,"exp":"\"giải thích, nói\" là 讲 (jiǎng). Ví dụ: 老师在讲故事。"},{"q":"Phiên âm chuẩn của từ \"春\" là gì?","opts":["tóngyì","tiáo","mìshū","chūn"],"ans":3,"exp":"春 đọc là \"chūn\" (Mùa xuân)."},{"q":"Từ \"刮风\" (guāfēng) có nghĩa là gì?","opts":["Tiếng phổ thông","Gió thổi","Cho rằng","Giám đốc"],"ans":1,"exp":"刮风 (guāfēng) nghĩa là \"Gió thổi\". Ví dụ: 外面刮大风了。"},{"q":"Chữ Hán nào mang nghĩa \"Trò chơi\"?","opts":["游戏","楼","其实","腿"],"ans":0,"exp":"\"Trò chơi\" là 游戏 (yóuxì). Ví dụ: 他喜欢玩游戏。"},{"q":"Phiên âm chuẩn của từ \"才\" là gì?","opts":["mǎnyì","chúle","cái","guānxīn"],"ans":2,"exp":"才 đọc là \"cái\" (Mới (nhấn mạnh muộn))."},{"q":"Từ \"帽子\" (màozi) có nghĩa là gì?","opts":["coca-cola","Mang theo","Hăng hái, tích cực","Cái mũ"],"ans":3,"exp":"帽子 (màozi) nghĩa là \"Cái mũ\". Ví dụ: 这顶帽子戴着很合适。"},{"q":"Chữ Hán nào mang nghĩa \"Người khác\"?","opts":["别人","经理","越","舒服"],"ans":0,"exp":"\"Người khác\" là 别人 (biérén). Ví dụ: 别打扰别人。"},{"q":"Phiên âm chuẩn của từ \"为\" là gì?","opts":["ānjìng","è","dàngāo","wèi"],"ans":3,"exp":"为 đọc là \"wèi\" (Cho)."},{"q":"Từ \"菜单\" (càidān) có nghĩa là gì?","opts":["Thực đơn","Luôn luôn","Gầy, gầy còm","Gần đây"],"ans":0,"exp":"菜单 (càidān) nghĩa là \"Thực đơn\". Ví dụ: 请给我看看菜单。"},{"q":"Chữ Hán nào mang nghĩa \"già, cũ\"?","opts":["脸","老","出现","蛋糕"],"ans":1,"exp":"\"già, cũ\" là 老 (lǎo). Ví dụ: 我的爷爷很老了。"},{"q":"Phiên âm chuẩn của từ \"满意\" là gì?","opts":["cānjiā","yóuxì","niǎo","mǎnyì"],"ans":3,"exp":"满意 đọc là \"mǎnyì\" (hài lòng, vừa ý)."},{"q":"Từ \"刻\" (kè) có nghĩa là gì?","opts":["mười lăm phút","môn Lịch Sử","cưỡi, đi","Nâng cao"],"ans":0,"exp":"刻 (kè) nghĩa là \"mười lăm phút\". Ví dụ: 现在是十点一刻。"},{"q":"Chữ Hán nào mang nghĩa \"Trợ từ kết cấu (trạng ngữ)\"?","opts":["一直","新鲜","地","地方"],"ans":2,"exp":"\"Trợ từ kết cấu (trạng ngữ)\" là 地 (de). Ví dụ: 她高兴地笑了。"},{"q":"Phiên âm chuẩn của từ \"太太\" là gì?","opts":["biǎoshì","yīnyuè","gǎn xìngqù","tàitai"],"ans":3,"exp":"太太 đọc là \"tàitai\" (Bà)."},{"q":"Từ \"办公室\" (bàngōngshì) có nghĩa là gì?","opts":["Người khác","Màu vàng","gặp, gặp nhau","Văn phòng"],"ans":3,"exp":"办公室 (bàngōngshì) nghĩa là \"Văn phòng\". Ví dụ: 他在办公室里。"},{"q":"Chữ Hán nào mang nghĩa \"No\"?","opts":["分","饱","结婚","蛋糕"],"ans":1,"exp":"\"No\" là 饱 (bǎo). Ví dụ: 我吃饱了。"},{"q":"Phiên âm chuẩn của từ \"试\" là gì?","opts":["gēnjù","shì","chídào","gùshi"],"ans":1,"exp":"试 đọc là \"shì\" (Thử)."},{"q":"Từ \"担心\" (dānxīn) có nghĩa là gì?","opts":["lo lắng","nhất định, chắc chắn","Sắp xếp","Thường xuyên"],"ans":0,"exp":"担心 (dānxīn) nghĩa là \"lo lắng\". Ví dụ: 别为我担心。"},{"q":"Chữ Hán nào mang nghĩa \"Hơn nữa, mà còn\"?","opts":["而且","城市","以为","疼"],"ans":0,"exp":"\"Hơn nữa, mà còn\" là 而且 (érqiě). Ví dụ: 这个菜很便宜，而且很好吃。"},{"q":"Phiên âm chuẩn của từ \"铅笔\" là gì?","opts":["qiānbǐ","huānyíng","miànbāo","jiémù"],"ans":0,"exp":"铅笔 đọc là \"qiānbǐ\" (Bút chì)."},{"q":"Từ \"草\" (cǎo) có nghĩa là gì?","opts":["yên tâm","Đũa","Cỏ","sợ"],"ans":2,"exp":"草 (cǎo) nghĩa là \"Cỏ\". Ví dụ: 这里的草很绿。"},{"q":"Chữ Hán nào mang nghĩa \"môi trường\"?","opts":["环境","葡萄","又","地图"],"ans":0,"exp":"\"môi trường\" là 环境 (huánjìng). Ví dụ: 这里的环境很美。"},{"q":"Phiên âm chuẩn của từ \"一直\" là gì?","opts":["tiáo","kū","rèqíng","yìzhí"],"ans":3,"exp":"一直 đọc là \"yìzhí\" (Suốt, liên tục)."},{"q":"Từ \"差\" (chà) có nghĩa là gì?","opts":["kém, thiếu","Váy","thấp","Trợ từ kết cấu (trạng ngữ)"],"ans":0,"exp":"差 (chà) nghĩa là \"kém, thiếu\". Ví dụ: 现在差五分十二点。"},{"q":"Chữ Hán nào mang nghĩa \"Tiếng phổ thông\"?","opts":["普通话","以后","南","安静"],"ans":0,"exp":"\"Tiếng phổ thông\" là 普通话 (pǔtōnghuà). Ví dụ: 你的普通话说得真标准！"},{"q":"Phiên âm chuẩn của từ \"干净\" là gì?","opts":["jiē","guānxi","juédìng","gānjìng"],"ans":3,"exp":"干净 đọc là \"gānjìng\" (Sạch sẽ)."},{"q":"Từ \"邻居\" (línjū) có nghĩa là gì?","opts":["mắt kính","Hàng xóm","Hăng hái, tích cực","Đóng, tắt"],"ans":1,"exp":"邻居 (línjū) nghĩa là \"Hàng xóm\". Ví dụ: 我们的邻居非常友好。"}];
+const CAT_NAMES={A:"Nghĩa từ vựng",B:"Phiên âm Pinyin",C:"Hán tự từ Pinyin",D:"Điền từ vào câu",E:"Sắp xếp câu",F:"Dịch Việt→Trung",G:"Dịch Trung→Việt",H:"Đúng/Sai ngữ pháp",I:"Hội thoại"};
+
+/* UTILS */
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function speakText(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=0.85;window.speechSynthesis.speak(u)}
+
+let curMode='flash';
+function switchMode(m){
+  curMode=m;
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',['flash','table','quiz'][i]===m));
+  document.querySelectorAll('.mode-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+m).classList.add('active');
+  
+  if(m==='flash')initFC();
+  if(m==='table')initTable();
+  if(m==='quiz')initQuiz();
+  updateDash();
+}
+
+/* DASHBOARD */
+function updateDash(){
+  const title=document.getElementById('dash-title'),count=document.getElementById('dash-count'),fill=document.getElementById('dash-fill'),btns=document.getElementById('dash-btns');
+  btns.innerHTML='';
+  if(curMode==='flash'){
+    title.textContent='Flashcard Ôn Từ';
+    count.textContent=(fcIdx+1)+'/'+fcDeck.length;
+    fill.style.width=((fcIdx)/Math.max(1,fcDeck.length)*100)+'%';
+    btns.innerHTML=`<button class="btn btn-outline" onclick="initFC()">🔄 Luyện Lại (Toàn bộ)</button>`;
+  } else if(curMode==='table'){
+    title.textContent='Bảng Từ Vựng HSK3';
+    count.textContent=tbCorrect+'/'+(D.length*2);
+    fill.style.width=(tbCorrect/(D.length*2)*100)+'%';
+    btns.innerHTML=`<button class="btn btn-outline" onclick="toggleCol('hz')">👁 Hán tự</button><button class="btn btn-outline" onclick="toggleCol('py')">👁 Pinyin</button><button class="btn btn-outline" onclick="toggleCol('vi')">👁 Nghĩa</button>`;
+  } else if(curMode==='quiz'){
+    title.textContent='Kiểm Tra (Điểm: '+quizScore+')';
+    count.textContent=qIdx+'/'+qDeck.length;
+    fill.style.width=(qIdx/Math.max(1,qDeck.length)*100)+'%';
+    btns.innerHTML=`<button class="btn btn-outline" style="color:var(--danger);border-color:var(--danger)" onclick="initQuiz()">⏹ Dừng/Làm Lại</button>`;
+  }
+}
+
+/* 1. FLASHCARD */
+let fcDeck=[], fcUnknownDeck=[], fcHistory=[], fcIdx=0, fcFlipped=false, fcKnown=0, fcType='hz2vi';
+function initFC(){
+  fcDeck=shuffle(D);
+  fcUnknownDeck=[];
+  fcHistory=[];
+  fcIdx=0;
+  fcKnown=0;
+  fcFlipped=false;
+  renderFC();
+}
+function initFCUnknown(){
+  if(fcUnknownDeck.length===0) return;
+  fcDeck=shuffle(fcUnknownDeck);
+  fcUnknownDeck=[];
+  fcHistory=[];
+  fcIdx=0;
+  fcKnown=0;
+  fcFlipped=false;
+  renderFC();
+}
+function setFcType(t){ fcType=t; renderFC(); }
+function toggleCardFlip(){ fcFlipped=!fcFlipped; renderFC(); }
+function fcPick(isKnown){
+  fcFlipped=false;
+  fcHistory.push({known:isKnown});
+  if(isKnown) {
+    fcKnown++;
+  } else {
+    fcUnknownDeck.push(fcDeck[fcIdx]);
+  }
+  fcIdx++;
+  renderFC();
+}
+function fcPrev(){
+  if(fcIdx<=0 || fcHistory.length===0) return;
+  fcIdx--;
+  fcFlipped=false;
+  const last=fcHistory.pop();
+  if(last.known){
+    fcKnown=Math.max(0, fcKnown-1);
+  } else {
+    fcUnknownDeck.pop();
+  }
+  renderFC();
+}
+
+function renderFC(){
+  const area=document.getElementById('fc-area');
+  if(fcIdx>=fcDeck.length){
+    const unknownCount = fcDeck.length - fcKnown;
+    const isPerfect = (unknownCount === 0);
+    area.innerHTML=`
+      <div style="text-align:center;padding:40px;background:rgba(255,255,255,0.95);border-radius:24px;box-shadow:var(--shadow)">
+        <h2 style="color:var(--primary);margin-bottom:24px;font-size:2rem">Hoàn thành bộ thẻ!</h2>
+        <div style="font-size:1.5rem;font-weight:800;color:var(--text);margin-bottom:16px">
+          ✅ Đã thuộc: <span style="color:var(--success)">${fcKnown}</span>
+          <span style="color:var(--border);margin:0 12px">|</span>
+          ❌ Chưa thuộc: <span style="color:var(--danger)">${unknownCount}</span>
+        </div>
+        <p style="color:var(--text-muted);font-weight:600;margin-bottom:32px;font-size:1.1rem">Bạn đã nắm vững ${Math.round(fcKnown/fcDeck.length*100)}% danh sách này.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-outline" style="padding:12px 24px" onclick="initFC()">🔄 Học Lại Từ Đầu (Toàn bộ)</button>
+          ${isPerfect ? '' : `<button class="btn" style="background:var(--warning);padding:12px 24px" onclick="initFCUnknown()">Luyện Lại ${unknownCount} Từ Chưa Thuộc</button>`}
+        </div>
+      </div>`;
+    updateDash();return;
+  }
+  const w=fcDeck[fcIdx];
+  area.innerHTML=`
+    <div class="fc-stats">Đã thuộc: ${fcKnown} &nbsp;|&nbsp; Chưa thuộc: ${fcUnknownDeck.length} &nbsp;|&nbsp; Còn lại: ${fcDeck.length - fcIdx}</div>
+    <div class="fc-tabs">
+      <button class="fc-tab ${fcType==='hz2vi'?'active':''}" onclick="setFcType('hz2vi')">Hán → Việt</button>
+      <button class="fc-tab ${fcType==='vi2hz'?'active':''}" onclick="setFcType('vi2hz')">Việt → Hán</button>
+      <button class="fc-tab ${fcType==='py2hz'?'active':''}" onclick="setFcType('py2hz')">Pinyin → Hán</button>
+    </div>
+    <div class="fc-card ${fcFlipped?'flipped':''}" onclick="toggleCardFlip()">
+      <div class="fc-inner">
+        <div class="fc-face">
+          ${fcType==='hz2vi'?`<div class="fc-hz">${w.hz}</div><button class="btn-icon" onclick="event.stopPropagation();speakText('${w.hz}')">🔊 Phát âm</button>`:
+            fcType==='vi2hz'?`<div class="fc-hz" style="font-size:2.5rem;color:var(--primary)">${w.vi}</div>`:
+            `<div class="fc-hz" style="font-size:2.5rem;color:var(--warning)">${w.py}</div><button class="btn-icon" onclick="event.stopPropagation();speakText('${w.hz}')" style="margin-top:12px">🔊 Phát âm</button>`}
+          <div class="fc-hint">Chạm để lật thẻ</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-hz" style="font-size:3.5rem;margin-bottom:4px">${w.hz}</div>
+          <div class="fc-py">${w.py}</div>
+          <div style="font-size:0.95rem;font-weight:800;color:#8b5a2b;margin-bottom:6px;">Hán Việt: ${w.hv}</div>
+          <div class="fc-vi">${w.vi}</div>
+          <div class="fc-ex"><div>${w.exZh}</div><div style="font-size:0.95rem;font-weight:700;color:var(--warning);margin:4px 0 5px;">${w.exPy}</div><div style="font-size:0.95rem;color:var(--text-muted);">${w.exVi}</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button class="fc-btn" style="background:#64748b;color:white;opacity:${fcIdx===0?'0.45':'1'};" ${fcIdx===0?'disabled':''} onclick="fcPrev()">⬅️ Quay lại</button>
+      <button class="fc-btn fc-btn-no" onclick="fcPick(false)">❌ Chưa Thuộc</button>
+      <button class="fc-btn fc-btn-yes" onclick="fcPick(true)">✅ Đã Thuộc</button>
+    </div>`;
+  updateDash();
+}
+
+/* 2. TABLE */
+let tbGrp='all',tbCorrect=0,tState={hz:true,py:true,vi:true};
+function initTable(){ calcTbCorrect(); renderTbFilters(); renderTable(); updateDash(); }
+function calcTbCorrect(){
+  let c=0;
+  D.forEach((w, i)=>{
+    const cs=w.exZh.replace(/[。，！？、：；（）""''\"'\s]/g,'');
+    let vHz = (localStorage.getItem(`hsk3_hz_${i}`) || '').replace(/[。，！？、：；（）""''\"'\s]/g,'');
+    let vEx = (localStorage.getItem(`hsk3_ex_${i}`) || '').replace(/[。，！？、：；（）""''\"'\s]/g,'');
+    if(vHz===w.hz) c++;
+    if(vEx===cs) c++;
+  });
+  tbCorrect = c;
+}
+function renderTbFilters(){
+  const c=document.getElementById('tbl-filters');
+  const grps=[{k:'all',l:'Tất cả (300)'},{k:'g1',l:'1-30'},{k:'g2',l:'31-60'},{k:'g3',l:'61-90'},{k:'g4',l:'91-120'},{k:'g5',l:'121-150'},{k:'g6',l:'151-180'},{k:'g7',l:'181-210'},{k:'g8',l:'211-240'},{k:'g9',l:'241-270'},{k:'g10',l:'271-300'}];
+  c.innerHTML=grps.map(g=>`<button class="tbl-filter ${tbGrp===g.k?'active':''}" onclick="tbGrp='${g.k}';renderTbFilters();renderTable()">${g.l}</button>`).join('');
+}
+function renderTable(){
+  let data=D, offset=0; if(tbGrp!=='all'){const n=parseInt(tbGrp[1])-1; offset=n*30; data=D.slice(offset,offset+30);}
+  const tbody=document.getElementById('tbl-body');
+  tbody.innerHTML=data.map((w, i)=>{
+    const actualIdx = offset + i;
+    const cs=w.exZh.replace(/[。，！？、：；（）""''\"'\s]/g,'');
+    
+    let savedHz = localStorage.getItem(`hsk3_hz_${actualIdx}`) || '';
+    let savedEx = localStorage.getItem(`hsk3_ex_${actualIdx}`) || '';
+    
+    let hzClass = "inp inp-hz", exClass = "inp inp-ex";
+    if(savedHz.trim()){
+       if(savedHz.replace(/[。，！？、：；（）""''\"'\s]/g,'') === w.hz) hzClass += " correct";
+       else hzClass += " wrong";
+    }
+    if(savedEx.trim()){
+       if(savedEx.replace(/[。，！？、：；（）""''\"'\s]/g,'') === cs) exClass += " correct";
+       else exClass += " wrong";
+    }
+
+    return `<tr>
+      <td><div class="flex-row t-hz js-hz"><button class="btn-icon" onclick="speakText('${w.hz}')">🔊</button>${w.hz}</div></td>
+      <td class="t-py js-py">${w.py}</td><td class="t-vi js-vi">${w.vi}<div style="font-size:0.78rem;color:#8b5a2b;font-weight:700;margin-top:2px;">HV: ${w.hv}</div></td>
+      <td><input type="text" class="${hzClass}" data-idx="${actualIdx}" data-correct="${w.hz}" value="${savedHz}" placeholder="Gõ Hán tự..."></td>
+      <td><div class="flex-row"><input type="text" class="${exClass}" data-idx="${actualIdx}" data-correct="${cs}" value="${savedEx}" placeholder="${w.exVi}"><button class="btn-icon" onclick="speakText('${w.exZh}')">🔊</button></div></td>
+    </tr>`;
+  }).join('');
+  
+  const inps=Array.from(document.querySelectorAll('.inp'));
+  inps.forEach((inp,idx)=>{
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();valInp(inp);if(inps[idx+1])inps[idx+1].focus()}});
+    inp.addEventListener('blur',()=>valInp(inp));
+  });
+}
+function valInp(inp){
+  const isHz = inp.classList.contains('inp-hz');
+  const actualIdx = inp.dataset.idx;
+  const key = isHz ? `hsk3_hz_${actualIdx}` : `hsk3_ex_${actualIdx}`;
+  localStorage.setItem(key, inp.value);
+
+  if(!inp.value.trim()){
+    inp.classList.remove('correct','wrong');
+  } else {
+    const t=inp.dataset.correct, v=inp.value.replace(/[。，！？、：；（）""''\"'\s]/g,'');
+    if(v===t){ inp.classList.remove('wrong'); inp.classList.add('correct'); }
+    else { inp.classList.remove('correct'); inp.classList.add('wrong'); }
+  }
+  calcTbCorrect();
+  updateDash();
+}
+function toggleCol(t){tState[t]=!tState[t];document.querySelectorAll('.js-'+t).forEach(c=>c.classList.toggle('blur',!tState[t]))}
+
+/* 3. QUIZ (Timer 7s/15s, Scoring +/-1) */
+let qDeck=[],qIdx=0,qAns=false,qResults=[],quizScore=0;
+let qTimer=null,qTimeLeft=0,qTotalTime=0;
+
+function initQuiz(){
+  qDeck=Q.map((q,i)=>{
+    const arr=[0,1,2,3], sf=shuffle(arr);
+    return {...q, opts:sf.map(j=>q.opts[j]), ans:sf.indexOf(q.ans), oId:i};
+  });
+  qDeck=shuffle(qDeck);
+  qIdx=0; qResults=[]; quizScore=0; qAns=false; clearTimer();
+  renderQuiz();
+}
+function clearTimer(){if(qTimer)clearInterval(qTimer);qTimer=null}
+function startTimer(){
+  clearTimer();
+  const q=qDeck[qIdx];
+  qTotalTime = ['A','B','C'].includes(q.cat) ? 10 : 20;
+  qTimeLeft = qTotalTime;
+  updateTimerUI();
+  
+  qTimer=setInterval(()=>{
+    qTimeLeft -= 0.1;
+    if(qTimeLeft<=0){
+      qTimeLeft=0;
+      updateTimerUI();
+      clearTimer();
+      forceSkip();
+    } else {
+      updateTimerUI();
+    }
+  }, 100);
+}
+function updateTimerUI(){
+  const fill=document.getElementById('q-timer-fill'), text=document.getElementById('q-time-txt');
+  if(!fill || !text)return;
+  const pct = (qTimeLeft/qTotalTime)*100;
+  fill.style.width=pct+'%';
+  text.textContent=Math.ceil(qTimeLeft)+'s';
+  if(qTimeLeft<=3){fill.classList.add('warn');text.style.color='var(--danger)'}
+}
+function forceSkip(){
+  if(qAns)return; qAns=true;
+  quizScore--; qResults.push({idx:qDeck[qIdx].oId, ok:false, pick:-1});
+  showFeedback(false, -1, true);
+}
+function pickAns(i){
+  if(qAns)return; qAns=true; clearTimer();
+  const ok = (i===qDeck[qIdx].ans);
+  if(ok) quizScore++; else quizScore--;
+  qResults.push({idx:qDeck[qIdx].oId, ok, pick:i});
+  showFeedback(ok, i, false);
+}
+function qNext(){
+  qIdx++;
+  renderQuiz();
+}
+function showFeedback(ok, pick, timeout){
+  const q=qDeck[qIdx];
+  document.querySelectorAll('.q-opt').forEach((el,j)=>{
+    el.style.pointerEvents='none';
+    if(j===q.ans) el.classList.add('ok');
+    else if(j===pick && !ok) el.classList.add('no');
+  });
+  const fb=document.getElementById('q-fb');
+  fb.className='q-fb '+(ok?'ok':'no');
+  if(timeout){
+    fb.innerHTML=`<div class="q-fb-title">⏱ Hết giờ! (-1 điểm)</div>Đáp án đúng: <b>${q.opts[q.ans]}</b><br><br>💡 Giải thích: ${q.exp}`;
+  } else if(ok){
+    fb.innerHTML=`<div class="q-fb-title">✅ Chính xác! (+1 điểm)</div>💡 Giải thích: ${q.exp}`;
+  } else {
+    fb.innerHTML=`<div class="q-fb-title">❌ Sai rồi! (-1 điểm)</div>Đáp án đúng: <b>${q.opts[q.ans]}</b><br><br>💡 Giải thích: ${q.exp}`;
+  }
+  document.getElementById('q-next').style.display='block';
+  updateDash();
+}
+
+function renderQuiz(){
+  const area=document.getElementById('quiz-area');
+  if(qIdx>=qDeck.length){renderRes(area);return}
+  const q=qDeck[qIdx]; qAns=false;
+  
+  area.innerHTML=`
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-meta">Câu ${qIdx+1}/${qDeck.length} • Chuyên đề: ${CAT_NAMES[q.cat]}</div>
+        <div class="q-score-badge ${quizScore<0?'neg':''}">${quizScore} Điểm</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700;font-size:1rem;color:var(--text)">
+        <span>Thời gian</span><span id="q-time-txt"></span>
+      </div>
+      <div class="q-timer"><div class="q-timer-fill" id="q-timer-fill"></div></div>
+      <div class="q-question">${q.q}</div>
+      <div class="q-opts">
+        ${q.opts.map((o,i)=>`<div class="q-opt" onclick="pickAns(${i})"><span class="letter">${'ABCD'[i]}</span>${o}</div>`).join('')}
+      </div>
+      <div class="q-fb" id="q-fb"></div>
+      <button class="btn" id="q-next" style="display:none;width:100%;margin-top:24px;padding:18px;font-size:1.15rem" onclick="qNext()">Tiếp tục →</button>
+    </div>`;
+  updateDash();
+  startTimer();
+}
+
+function renderRes(area){
+  clearTimer();
+  const maxScore = qDeck.length, okCnt = qResults.filter(r=>r.ok).length;
+  let msg = 'Cần cố gắng nhiều hơn nữa!';
+  if(quizScore > maxScore*0.8) msg='Tuyệt vời! Bạn là cao thủ HSK3!';
+  else if(quizScore > maxScore*0.5) msg='Rất tốt! Bạn nắm vững kiến thức khá chắc.';
+  else if(quizScore > 0) msg='Khá! Hãy luyện tập thêm để cải thiện tốc độ.';
+  
+  const cats={};
+  qResults.forEach(r=>{
+    const q=Q[r.idx];
+    if(!cats[q.cat]) cats[q.cat]={ok:0, t:0};
+    cats[q.cat].t++; if(r.ok) cats[q.cat].ok++;
+  });
+  
+  const catHtml = Object.keys(CAT_NAMES).filter(k=>cats[k]).map(k=>{
+    const c=cats[k]; return `<div class="r-cat"><div class="r-cat-name">${CAT_NAMES[k]}</div><div class="r-cat-val">${c.ok}/${c.t}</div></div>`;
+  }).join('');
+  
+  const wrongs = qResults.filter(r=>!r.ok).map(r=>{
+    const q=Q[r.idx];
+    return `<div class="w-item">
+      <div class="w-q">${q.q}</div>
+      ${r.pick>=0?`<div class="w-ans wrong">❌ Bạn chọn: ${q.opts[r.pick]}</div>`:`<div class="w-ans wrong">⏱ Hết giờ (Không chọn)</div>`}
+      <div class="w-ans right">✅ Đáp án đúng: ${q.opts[q.ans]}</div>
+      <div class="w-exp">💡 ${q.exp}</div>
+    </div>`;
+  }).join('');
+  
+  area.innerHTML=`
+    <div class="res-card">
+      <div class="res-header">
+        <h2 style="color:var(--text);margin-bottom:12px">Kết Quả Cuối Cùng</h2>
+        <div class="res-score ${quizScore<0?'neg':''}">${quizScore}</div>
+        <div style="font-weight:700;color:var(--text-muted);margin-top:12px">Tổng điểm (Tối đa: ${maxScore})</div>
+        <div class="res-msg">${msg}</div>
+        <div style="margin-top:20px;font-weight:800;color:var(--success);font-size:1.1rem">✅ Đúng: ${okCnt}/${maxScore} câu</div>
+      </div>
+      <div class="res-grid">${catHtml}</div>
+      <button class="btn" style="width:100%;padding:18px;font-size:1.2rem;background:var(--warning)" onclick="initQuiz()">🔄 Thi Lại</button>
+    </div>
+    ${wrongs.length?`<div class="res-card" style="padding:24px"><h3 style="margin-bottom:20px;color:var(--danger)">Phân Tích Câu Sai (${wrongs.length} câu)</h3>${wrongs}</div>`:''}
+  `;
+  updateDash();
+}
+
+/* INIT */
+document.addEventListener('DOMContentLoaded', ()=>switchMode('flash'));
+</script>
+</body>
+</html>
